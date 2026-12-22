@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_dashboard">डैशबोर्ड</string>
+    <string name="nav_history">इतिहास</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="nav_debug">डीबग</string>
+
+    <!-- Common actions -->
+    <string name="action_next">आगे</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_test_announcement">आवाज़ जाँचें</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">हर UPI भुगतान सुनें</string>
+    <string name="onboarding_welcome_body">GPay, PhonePe, Paytm, BHIM और अन्य ऐप पर मिलने वाले पैसे की घोषणा Kural Pay भेजने वाले के नाम के साथ करता है।</string>
+    <string name="onboarding_access_title">नोटिफ़िकेशन एक्सेस की अनुमति दें</string>
+    <string name="onboarding_access_body">Kural Pay केवल आपके चुने हुए UPI ऐप्स की भुगतान सूचनाएँ पढ़ता है। सब कुछ इसी फ़ोन पर रहता है और कभी अपलोड नहीं होता।</string>
+    <string name="onboarding_battery_title">Kural Pay को चालू रखें</string>
+    <string name="onboarding_battery_body">फ़ोन निष्क्रिय होने पर भी घोषणाएँ बंद न हों, इसके लिए Kural Pay को बैटरी ऑप्टिमाइज़ेशन से छूट दें।</string>
+    <string name="onboarding_autostart_title">ऑटोस्टार्ट चालू करें</string>
+    <string name="onboarding_autostart_body">कुछ फ़ोन (Xiaomi, Oppo, Vivo, Realme, Samsung) बैकग्राउंड ऐप्स बंद कर देते हैं। हम आपके फ़ोन के लिए सही सेटिंग दिखाएँगे।</string>
+    <string name="onboarding_voice_title">अपनी आवाज़ चुनें</string>
+    <string name="onboarding_voice_body">घोषणाओं के लिए भाषा चुनें। आप इसे कभी भी सेटिंग्स में बदल सकते हैं।</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_today_total">आज का कुल</string>
+    <plurals name="dashboard_payment_count">
+        <item quantity="one">%d भुगतान</item>
+        <item quantity="other">%d भुगतान</item>
+    </plurals>
+    <string name="dashboard_recent">हाल के भुगतान</string>
+    <string name="dashboard_empty_title">अभी कोई भुगतान नहीं</string>
+    <string name="dashboard_empty_body">आज मिलने वाले भुगतान यहाँ दिखेंगे और ज़ोर से बोले जाएँगे।</string>
+    <string name="health_not_set_up">अभी सुन नहीं रहा</string>
+    <string name="health_not_set_up_hint">भुगतान सुनना शुरू करने के लिए सेटअप पूरा करें</string>
+
+    <!-- History -->
+    <string name="history_empty_title">अभी कोई इतिहास नहीं</string>
+    <string name="history_empty_body">Kural Pay द्वारा सुना गया हर भुगतान यहाँ, केवल आपके फ़ोन पर, सहेजा जाता है।</string>
+
+    <!-- Settings -->
+    <string name="settings_section_voice">आवाज़</string>
+    <string name="settings_section_voice_desc">भाषा, गति, पिच और वॉल्यूम</string>
+    <string name="settings_section_filters">फ़िल्टर</string>
+    <string name="settings_section_filters_desc">न्यूनतम राशि और शांत समय</string>
+    <string name="settings_section_apps">UPI ऐप्स</string>
+    <string name="settings_section_apps_desc">चुनें कि किन ऐप्स को सुनना है</string>
+    <string name="settings_section_reliability">विश्वसनीयता</string>
+    <string name="settings_section_reliability_desc">बैटरी, ऑटोस्टार्ट और स्टेटस नोटिफ़िकेशन</string>
+    <string name="settings_section_privacy">गोपनीयता</string>
+    <string name="settings_section_privacy_desc">इतिहास मिटाएँ और गोपनीयता नीति</string>
+
+    <!-- Debug -->
+    <string name="debug_title">डीबग टूल</string>
+    <string name="debug_body">पार्सर टेस्टर, भुगतान सिम्युलेटर और रॉ सैंपल लॉग।</string>
+</resources>

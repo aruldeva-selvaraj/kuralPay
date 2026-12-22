@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base app theme. Compose draws all UI; this only sets window defaults. -->
+    <style name="Theme.KuralPay" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Launch theme used by androidx.core:core-splashscreen. -->
+    <style name="Theme.KuralPay.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/kural_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.KuralPay</item>
+    </style>
+</resources>

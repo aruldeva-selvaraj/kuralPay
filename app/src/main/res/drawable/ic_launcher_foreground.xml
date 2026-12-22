@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Placeholder Kural Pay mark: a rupee sign with sound waves, inside the 66dp
+  adaptive-icon safe zone. Replaced by the final icon in Phase 9.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rupee sign: two bars, bowl, diagonal leg -->
+    <path
+        android:pathData="M32,36 L56,36 M32,45 L56,45 M36,36 C52,36 52,54 34,54 L52,74"
+        android:strokeWidth="5"
+        android:strokeColor="@color/kural_icon_foreground"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Sound waves -->
+    <path
+        android:pathData="M64,46 A8,8 0 0,1 64,62"
+        android:strokeWidth="4"
+        android:strokeColor="@color/kural_amber"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M70,39 A15,15 0 0,1 70,69"
+        android:strokeWidth="4"
+        android:strokeColor="@color/kural_amber"
+        android:strokeLineCap="round" />
+</vector>

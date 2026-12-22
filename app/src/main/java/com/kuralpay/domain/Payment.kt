@@ -1,0 +1,35 @@
+package com.kuralpay.domain
+
+import java.math.BigDecimal
+
+/**
+ * A single incoming UPI payment detected by Kural Pay.
+ *
+ * @property amount Amount credited, always positive.
+ * @property senderName Display name of the payer, if the source exposed one.
+ * @property senderVpa Payer's UPI ID (e.g. `ramesh@okaxis`), if present.
+ * @property utr 12-digit UPI reference number, if present. Used for deduplication.
+ * @property rawText Original notification or SMS text, kept for debugging and replay.
+ * @property timestamp Epoch millis when the payment was detected.
+ * @property announced Whether the payment was spoken aloud.
+ */
+data class Payment(
+    val id: Long = 0,
+    val amount: BigDecimal,
+    val senderName: String?,
+    val senderVpa: String?,
+    val utr: String?,
+    val sourceApp: SourceApp,
+    val sourceType: SourceType,
+    val rawText: String,
+    val timestamp: Long,
+    val announced: Boolean = false,
+) {
+    /** Best available label for the payer: name, then VPA username, else null. */
+    val displaySender: String?
+        get() = senderName?.takeIf { it.isNotBlank() }
+            ?: senderVpa?.substringBefore('@')?.takeIf { it.isNotBlank() }
+}
+
+/** Where the payment signal came from. */
+enum class SourceType { NOTIFICATION, SMS }

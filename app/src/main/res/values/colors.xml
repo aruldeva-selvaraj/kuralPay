@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kural_green">#0B6E4F</color>
+    <color name="kural_icon_foreground">#FFFFFF</color>
+    <color name="kural_amber">#FFB94D</color>
+</resources>

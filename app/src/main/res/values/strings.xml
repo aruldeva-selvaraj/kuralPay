@@ -14,6 +14,13 @@
     <string name="action_skip">Skip</string>
     <string name="action_get_started">Get started</string>
     <string name="action_test_announcement">Test voice</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_replay">Replay announcement</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Hear every UPI payment</string>
@@ -24,6 +31,15 @@
     <string name="onboarding_battery_body">Let Kural Pay ignore battery optimization so announcements don\'t stop when your phone is idle.</string>
     <string name="onboarding_autostart_title">Turn on autostart</string>
     <string name="onboarding_autostart_body">Some phones (Xiaomi, Oppo, Vivo, Realme, Samsung) stop background apps. We\'ll show you the exact setting for your phone.</string>
+    <string name="onboarding_access_button">Open notification access</string>
+    <string name="access_disclosure_title">Allow Kural Pay to read payment notifications?</string>
+    <string name="access_disclosure_text">To announce payments, Kural Pay needs notification access.\n\nWhat it reads: notifications from the UPI and bank apps you turn on in Settings › UPI apps. From payment notifications it keeps the amount, sender name, UPI ID, reference number and the notification text.\n\nWhy: to speak each payment aloud and show your payment history.\n\nWhere it goes: nowhere. Everything stays on this phone. Kural Pay has no internet permission and never shares or uploads your data. Notifications from other apps are ignored and not stored.\n\nYou can turn this off at any time in your phone\'s notification access settings.</string>
+    <string name="action_agree_continue">Agree and continue</string>
+    <string name="action_not_now">Not now</string>
+    <string name="onboarding_access_granted">Notification access granted</string>
+    <string name="onboarding_battery_button">Allow background use</string>
+    <string name="onboarding_battery_done">Battery optimization is off for Kural Pay</string>
+    <string name="onboarding_autostart_button">Show me how</string>
     <string name="onboarding_voice_title">Choose your voice</string>
     <string name="onboarding_voice_body">Pick the language for announcements. You can change it any time in Settings.</string>
 
@@ -39,14 +55,159 @@
         <item quantity="other">%d payments</item>
     </plurals>
     <string name="dashboard_recent">Recent payments</string>
+    <string name="payment_unknown_sender">Unknown sender</string>
+
+    <!-- Voice -->
+    <string name="voice_missing">The %1$s voice isn\'t installed. Announcements will be in English until you install it.</string>
+    <string name="voice_unavailable">No text-to-speech engine found. Install Google Speech Services to hear announcements.</string>
+    <string name="action_install_voice">Install voice</string>
     <string name="dashboard_empty_title">No payments yet</string>
     <string name="dashboard_empty_body">Payments you receive today will appear here and be announced aloud.</string>
-    <string name="health_not_set_up">Not listening yet</string>
-    <string name="health_not_set_up_hint">Finish setup to start hearing payments</string>
+
+    <!-- Listener health -->
+    <string name="health_active">Listening for payments</string>
+    <string name="health_active_hint">Connected since %1$s</string>
+    <string name="health_no_permission">Notification access is off</string>
+    <string name="health_no_permission_hint">Tap to let Kural Pay read payment notifications</string>
+    <string name="health_disconnected">Listener stopped</string>
+    <string name="health_disconnected_hint">Tap to reconnect</string>
+
+    <!-- Dashboard chart -->
+    <string name="dashboard_last_7_days">Last 7 days</string>
+    <string name="dashboard_chart_selected">%1$s · %2$s</string>
+    <string name="dashboard_chart_cd">Amount received each day: %1$s</string>
 
     <!-- History -->
     <string name="history_empty_title">No history yet</string>
     <string name="history_empty_body">Every payment Kural Pay hears is saved here, on your phone only.</string>
+    <string name="history_search">Search name, UPI ID, amount or UTR</string>
+    <string name="history_all_dates">All dates</string>
+    <string name="history_export">Export CSV</string>
+    <string name="history_export_done">Exported %1$d payments</string>
+    <string name="history_export_failed">Export failed</string>
+    <string name="history_no_results">No payments match these filters</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_other_apps">Other apps</string>
+
+    <!-- Payment detail -->
+    <string name="detail_upi_id">UPI ID</string>
+    <string name="detail_utr">UPI ref (UTR)</string>
+    <string name="detail_app">App</string>
+    <string name="detail_time">Time</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_announced">Announced</string>
+    <string name="detail_not_announced">Not announced (filtered, quiet hours or voice off)</string>
+    <string name="detail_raw">Original notification</string>
+
+    <!-- Settings: voice -->
+    <string name="settings_announcements_enabled">Announce payments</string>
+    <string name="settings_announcements_enabled_desc">Speak every incoming payment aloud</string>
+    <string name="settings_language">Voice language</string>
+    <string name="settings_speech_rate">Speaking speed</string>
+    <string name="settings_pitch">Voice pitch</string>
+    <string name="settings_volume_boost">Volume boost</string>
+    <string name="settings_volume_boost_desc">Raise media volume to at least this level while announcing</string>
+    <string name="settings_volume_boost_off">Off</string>
+    <string name="settings_repeat">Repeat twice</string>
+    <string name="settings_repeat_desc">Say each announcement two times</string>
+    <string name="settings_say_app">Say the app name</string>
+    <string name="settings_say_app_desc">For example \"… on Google Pay\"</string>
+
+    <!-- Settings: filters -->
+    <string name="settings_min_amount">Minimum amount</string>
+    <string name="settings_min_amount_desc">Payments below this amount are saved but not spoken. 0 announces everything.</string>
+    <string name="settings_min_amount_label">Amount</string>
+    <string name="settings_quiet_hours">Quiet hours</string>
+    <string name="settings_quiet_hours_desc">Don\'t speak during these hours. Payments are still saved.</string>
+    <string name="settings_quiet_start">Starts</string>
+    <string name="settings_quiet_end">Ends</string>
+
+    <!-- Settings: apps -->
+    <string name="settings_apps_desc">Kural Pay only reads notifications from the apps turned on here.</string>
+    <string name="settings_apps_not_installed">Not installed</string>
+    <string name="settings_apps_other">Other apps</string>
+    <string name="settings_apps_add">Add an app (for example, your bank)</string>
+    <string name="settings_apps_pick_title">Choose an app</string>
+
+    <!-- Settings: reliability -->
+    <string name="reliability_battery_title">Battery optimization</string>
+    <string name="reliability_battery_ok">Unrestricted: announcements keep working in the background</string>
+    <string name="reliability_battery_bad">Optimized: Android may stop Kural Pay. Tap to fix.</string>
+    <string name="reliability_autostart_title">Autostart on %1$s</string>
+    <string name="reliability_autostart_desc">Some phones stop background apps. Tap for the steps for your phone.</string>
+    <string name="reliability_status_notification">Status notification</string>
+    <string name="reliability_status_notification_desc">Show a quiet notification while Kural Pay is listening, so you can see if it stops</string>
+    <string name="reliability_reconnect">Reconnect listener</string>
+    <string name="reliability_reconnect_desc">Use this if announcements have stopped</string>
+    <string name="reliability_access_title">Notification access</string>
+    <string name="reliability_access_desc">Open the system screen to check that Kural Pay is allowed</string>
+    <string name="dashboard_battery_warning">Battery optimization is on, so Android may stop announcements. Tap to fix.</string>
+
+    <!-- Autostart guides -->
+    <string name="autostart_dialog_title">Keep Kural Pay running on %1$s</string>
+    <string name="autostart_open">Open settings</string>
+    <string name="autostart_steps_xiaomi">1. Security app › Permissions › Autostart › turn on Kural Pay.\n2. Settings › Apps › Kural Pay › Battery saver › No restrictions.\n3. In Recent apps, pull down on Kural Pay to lock it.</string>
+    <string name="autostart_steps_oppo">1. Settings › Apps › Kural Pay › Battery usage › allow background activity and auto launch.\n2. Turn off \"Optimize battery use\" for Kural Pay.\n3. In Recent apps, lock Kural Pay.</string>
+    <string name="autostart_steps_vivo">1. i Manager › App manager › Autostart › turn on Kural Pay.\n2. Settings › Battery › Background power consumption › allow Kural Pay.\n3. In Recent apps, lock Kural Pay.</string>
+    <string name="autostart_steps_samsung">1. Settings › Battery › Background usage limits › Never sleeping apps › add Kural Pay.\n2. Settings › Apps › Kural Pay › Battery › Unrestricted.</string>
+    <string name="autostart_steps_huawei">1. Phone Manager › App launch › Kural Pay › turn off \"Manage automatically\", then allow Auto-launch, Secondary launch and Run in background.\n2. In Recent apps, lock Kural Pay.</string>
+    <string name="autostart_steps_generic">1. Settings › Apps › Kural Pay › Battery › Unrestricted (or \"Don\'t optimize\").\n2. If your phone has an Autostart or Background activity setting, allow Kural Pay.\n3. Lock Kural Pay in Recent apps if your phone supports it.</string>
+
+    <!-- Status notification -->
+    <string name="status_channel_name">Listener status</string>
+    <string name="status_listening">Listening for payments</string>
+    <string name="status_stopped">Stopped listening. Tap to fix.</string>
+    <string name="status_no_access">Notification access is off. Tap to fix.</string>
+
+    <!-- Settings: bank SMS (full flavor) -->
+    <string name="settings_section_sms">Bank SMS backup</string>
+    <string name="settings_section_sms_desc">Also detect payments from bank SMS</string>
+    <string name="sms_enable">Read bank SMS</string>
+    <string name="sms_enable_desc">Announce credits from bank SMS, for payments with no UPI app notification</string>
+    <string name="sms_disclosure_title">Allow Kural Pay to read SMS?</string>
+    <string name="sms_disclosure_text">Kural Pay will check incoming SMS from bank sender IDs (such as AX-HDFCBK) for money received, and announce it.\n\nMessages from people and other senders are ignored and never stored. Nothing leaves your phone.</string>
+    <string name="sms_permission_denied">SMS permission was denied. Allow it in App info to use this feature.</string>
+    <string name="sms_how_it_works">• Only bank sender IDs are read. Messages from phone numbers are ignored, so a fake SMS from a person can\'t trigger an announcement.\n• If the same payment was already announced from a UPI app, the SMS is matched to it and not announced again.\n• Bank SMS often show only the UPI ID; Kural Pay uses names it learned from earlier payments.</string>
+    <string name="action_continue">Continue</string>
+
+    <!-- Settings: privacy -->
+    <string name="privacy_policy_text">Kural Pay works entirely on this phone.\n\n• It reads notifications only from the UPI apps you turn on in Settings › UPI apps, and only to detect money you receive.\n• Payment details (amount, sender name, UPI ID, reference number and the notification text) are stored only in this app\'s private storage on this phone.\n• Kural Pay has no internet permission. Nothing is uploaded, shared or backed up to the cloud.\n• Uninstalling the app or using \"Clear payment history\" deletes the saved payments.</string>
+    <string name="settings_clear_history">Clear payment history</string>
+    <string name="settings_clear_history_desc">Delete all saved payments from this phone</string>
+    <string name="settings_clear_history_confirm">Delete all saved payments? This can\'t be undone.</string>
+    <string name="settings_history_cleared">Payment history cleared</string>
+    <string name="about_version">Kural Pay version %1$s</string>
+
+    <!-- About -->
+    <string name="settings_section_about">About Kural Pay</string>
+    <string name="settings_section_about_desc">Features, how it works and version</string>
+    <string name="about_tagline">Hear every UPI payment you receive, out loud.</string>
+    <string name="about_name_meaning">\"Kural\" (குரல்) means \"voice\" in Tamil.</string>
+    <string name="about_how_title">How it works</string>
+    <string name="about_step_1">Money arrives in your UPI or bank app, which shows a notification.</string>
+    <string name="about_step_2">Kural Pay reads that notification on your phone and finds the amount and sender.</string>
+    <string name="about_step_3">It plays a chime and speaks the payment aloud, then saves it to your history.</string>
+    <string name="about_features_title">Features</string>
+    <string name="about_f_voice_title">Voice announcements</string>
+    <string name="about_f_voice_body">Every payment is spoken aloud with the sender\'s name and amount, in Tamil, Hindi or English, including paise.</string>
+    <string name="about_f_apps_title">Works with your payment apps</string>
+    <string name="about_f_apps_body">Supports popular UPI apps out of the box, and you can add your bank\'s app. You choose exactly which apps Kural Pay listens to.</string>
+    <string name="about_f_dedup_title">Never announced twice</string>
+    <string name="about_f_dedup_body">When one payment shows up in two apps, Kural Pay recognises it by reference number, amount and sender, and speaks it only once. Two different customers paying the same amount are still counted separately.</string>
+    <string name="about_f_dashboard_title">Today at a glance</string>
+    <string name="about_f_dashboard_body">See today\'s total, the number of payments, a live list of who paid, and a 7-day chart.</string>
+    <string name="about_f_history_title">History and export</string>
+    <string name="about_f_history_body">Search by name, UPI ID, amount or reference number, filter by app and date, replay any announcement, and export to a CSV file for your accounts.</string>
+    <string name="about_f_control_title">Your rules</string>
+    <string name="about_f_control_body">Set quiet hours, a minimum amount, volume boost, speaking speed and pitch, repeat twice, and whether to say the app name.</string>
+    <string name="about_f_reliable_title">Keeps listening</string>
+    <string name="about_f_reliable_body">Reconnects after a restart, guides you through battery and autostart settings for your phone, and can show a status notification so you know it\'s working.</string>
+    <string name="about_f_sms_title">Bank SMS backup</string>
+    <string name="about_f_sms_body">Optionally detects credits from bank SMS. Only official bank sender IDs are read, so a fake SMS from a person can\'t trigger an announcement.</string>
+    <string name="about_f_private_title">Private by design</string>
+    <string name="about_f_private_body">No internet permission, no ads, no tracking. Your payments stay on this phone, and you can delete them at any time.</string>
+    <string name="about_disclaimer">Kural Pay is an independent app. It is not affiliated with NPCI or any bank or payment app. It never makes payments and never asks for your UPI PIN or bank details.</string>
 
     <!-- Settings -->
     <string name="settings_section_voice">Voice</string>
@@ -60,7 +221,30 @@
     <string name="settings_section_privacy">Privacy</string>
     <string name="settings_section_privacy_desc">Clear history and privacy policy</string>
 
-    <!-- Debug -->
+    <!-- Debug (debug builds only, so these are English-only) -->
     <string name="debug_title">Debug tools</string>
-    <string name="debug_body">Parser tester, payment simulator and raw sample log.</string>
+    <string name="debug_last_event" translatable="false">Last UPI notification: %1$s</string>
+    <string name="debug_recording_title" translatable="false">Record raw samples</string>
+    <string name="debug_recording_desc" translatable="false">Save the text of every notification from allowlisted UPI apps. Export them to build parser rules.</string>
+    <string name="debug_send_test" translatable="false">Send test payment notification</string>
+    <string name="debug_test_channel_name" translatable="false">Kural Pay test payments</string>
+    <string name="debug_samples_header" translatable="false">Raw samples (%1$d)</string>
+    <string name="debug_export" translatable="false">Export JSON</string>
+    <string name="debug_clear" translatable="false">Clear</string>
+    <string name="debug_no_samples_title" translatable="false">No samples yet</string>
+    <string name="debug_no_samples_body" translatable="false">Turn on recording, then receive a payment or send a test notification.</string>
+    <string name="debug_export_done" translatable="false">Exported %1$d samples</string>
+    <string name="debug_export_failed" translatable="false">Export failed: %1$s</string>
+    <string name="debug_cleared" translatable="false">Samples cleared</string>
+    <string name="debug_test_sent" translatable="false">Test notification sent</string>
+    <string name="debug_notifications_blocked" translatable="false">Notifications are blocked for Kural Pay</string>
+    <string name="debug_parser_title" translatable="false">Parser tester</string>
+    <string name="debug_parser_input" translatable="false">Notification text (title on the first line)</string>
+    <string name="debug_parse_credit" translatable="false">✅ %1$s from %2$s</string>
+    <string name="debug_parse_details" translatable="false">VPA: %1$s · UTR: %2$s · rule: %3$s</string>
+    <string name="debug_parse_rejected" translatable="false">⛔ Ignored (rule: %1$s)</string>
+    <string name="debug_parse_no_match" translatable="false">❔ No rule matched</string>
+    <string name="debug_unknown_sender" translatable="false">unknown sender</string>
+    <string name="debug_simulate_sms" translatable="false">Simulate bank SMS</string>
+    <string name="debug_sms_result" translatable="false">SMS: %1$s</string>
 </resources>

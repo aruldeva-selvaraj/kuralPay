@@ -3,7 +3,10 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">
-            <solid android:color="@color/kural_green" />
+            <gradient
+                android:angle="315"
+                android:endColor="#FF07553D"
+                android:startColor="#FF12936A" />
         </shape>
     </item>
     <item android:drawable="@drawable/ic_launcher_foreground" />

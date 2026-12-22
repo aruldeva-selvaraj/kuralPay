@@ -25,10 +25,14 @@ data class Payment(
     val timestamp: Long,
     val announced: Boolean = false,
 ) {
-    /** Best available label for the payer: name, then VPA username, else null. */
+    /**
+     * Best available label for the payer: name, then the VPA username, else null.
+     * A VPA username that is just a phone number (9876543210@ybl) isn't a useful label.
+     */
     val displaySender: String?
         get() = senderName?.takeIf { it.isNotBlank() }
-            ?: senderVpa?.substringBefore('@')?.takeIf { it.isNotBlank() }
+            ?: senderVpa?.substringBefore('@')
+                ?.takeIf { it.isNotBlank() && !it.all(Char::isDigit) }
 }
 
 /** Where the payment signal came from. */

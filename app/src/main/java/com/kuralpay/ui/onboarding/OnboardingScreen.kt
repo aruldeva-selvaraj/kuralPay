@@ -21,30 +21,43 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BatteryChargingFull
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kuralpay.R
+import com.kuralpay.core.oem.BatteryOptimization
+import com.kuralpay.ui.components.AutostartGuideDialog
+import com.kuralpay.ui.components.rememberNotificationAccessRequest
 import com.kuralpay.domain.VoiceLanguage
+import com.kuralpay.ui.components.labelRes
+import com.kuralpay.ui.theme.HealthColors
 import kotlinx.coroutines.launch
 
 private enum class OnboardingPage(
@@ -60,10 +73,9 @@ private enum class OnboardingPage(
 }
 
 /**
- * First-launch walkthrough. Phase 1: informational pages + language choice.
- * TODO(Phase 2): ACCESS page button -> ACTION_NOTIFICATION_LISTENER_SETTINGS, auto-detect on resume.
- * TODO(Phase 7): BATTERY and AUTOSTART page actions.
- * TODO(Phase 5): "Test announcement" on the VOICE page.
+ * First-launch walkthrough: notification access (detected on resume) and language choice.
+ * The BATTERY page requests the exemption, AUTOSTART shows maker-specific steps,
+ * and VOICE can play a test announcement in the chosen language.
  */
 @Composable
 fun OnboardingScreen(
@@ -73,8 +85,15 @@ fun OnboardingScreen(
     val pages = OnboardingPage.entries
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
+    val accessGranted by viewModel.notificationAccessGranted.collectAsStateWithLifecycle()
+    val batteryUnrestricted by viewModel.batteryUnrestricted.collectAsStateWithLifecycle()
+    var showAutostartGuide by remember { mutableStateOf(false) }
+    val accessRequest = rememberNotificationAccessRequest()
     val isLastPage = pagerState.currentPage == pages.lastIndex
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
     Column(
         modifier = Modifier
@@ -88,13 +107,41 @@ fun OnboardingScreen(
         ) { index ->
             val page = pages[index]
             OnboardingPageContent(page = page) {
-                if (page == OnboardingPage.VOICE) {
-                    LanguagePicker(
-                        selected = selectedLanguage,
-                        onSelect = viewModel::selectLanguage,
+                when (page) {
+                    OnboardingPage.ACCESS -> GrantAction(
+                        granted = accessGranted,
+                        grantedText = stringResource(R.string.onboarding_access_granted),
+                        buttonText = stringResource(R.string.onboarding_access_button),
+                        onClick = accessRequest::request,
                     )
+                    OnboardingPage.BATTERY -> GrantAction(
+                        granted = batteryUnrestricted,
+                        grantedText = stringResource(R.string.onboarding_battery_done),
+                        buttonText = stringResource(R.string.onboarding_battery_button),
+                        onClick = { BatteryOptimization.request(context) },
+                    )
+                    OnboardingPage.AUTOSTART -> OutlinedButton(onClick = { showAutostartGuide = true }) {
+                        Text(stringResource(R.string.onboarding_autostart_button))
+                    }
+                    OnboardingPage.VOICE -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        LanguagePicker(
+                            selected = selectedLanguage,
+                            onSelect = viewModel::selectLanguage,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = viewModel::testVoice) {
+                            Icon(Icons.Filled.RecordVoiceOver, contentDescription = null)
+                            Spacer(Modifier.size(8.dp))
+                            Text(stringResource(R.string.action_test_announcement))
+                        }
+                    }
+                    OnboardingPage.WELCOME -> Unit
                 }
             }
+        }
+
+        if (showAutostartGuide) {
+            AutostartGuideDialog(brand = viewModel.brand, onDismiss = { showAutostartGuide = false })
         }
 
         PageIndicator(
@@ -179,6 +226,29 @@ private fun OnboardingPageContent(
     }
 }
 
+/** Shows a ✓ line once granted, otherwise a button that opens the relevant system screen. */
+@Composable
+private fun GrantAction(
+    granted: Boolean,
+    grantedText: String,
+    buttonText: String,
+    onClick: () -> Unit,
+) {
+    if (granted) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Filled.CheckCircle,
+                contentDescription = null,
+                tint = HealthColors.Active,
+            )
+            Spacer(Modifier.size(8.dp))
+            Text(text = grantedText, style = MaterialTheme.typography.titleSmall)
+        }
+    } else {
+        Button(onClick = onClick) { Text(buttonText) }
+    }
+}
+
 @Composable
 private fun LanguagePicker(
     selected: VoiceLanguage,
@@ -221,11 +291,4 @@ private fun PageIndicator(count: Int, current: Int, modifier: Modifier = Modifie
             )
         }
     }
-}
-
-@StringRes
-private fun VoiceLanguage.labelRes(): Int = when (this) {
-    VoiceLanguage.TAMIL -> R.string.language_tamil
-    VoiceLanguage.HINDI -> R.string.language_hindi
-    VoiceLanguage.ENGLISH -> R.string.language_english
 }

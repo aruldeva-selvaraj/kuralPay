@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -10,17 +12,52 @@ plugins {
 
 android {
     namespace = "com.kuralpay"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.kuralpay"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+    }
+
+    // "play": Google Play build. No restricted permissions at all: no SMS, no
+    //         REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (see docs/PLAY_STORE.md).
+    // "full": sideloaded build with optional bank-SMS backup and the one-tap battery dialog.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "SMS_SUPPORTED", "false")
+            buildConfigField("boolean", "BATTERY_EXEMPTION_DIALOG", "false")
+        }
+        create("full") {
+            dimension = "distribution"
+            versionNameSuffix = "-full"
+            buildConfigField("boolean", "SMS_SUPPORTED", "true")
+            buildConfigField("boolean", "BATTERY_EXEMPTION_DIALOG", "true")
+        }
+    }
+
+    // Release signing reads keystore.properties (git-ignored; see keystore.properties.example).
+    // Without it, release builds are produced unsigned instead of failing.
+    val keystoreFile = rootProject.file("keystore.properties")
+    val keystore = Properties().apply {
+        if (keystoreFile.exists()) keystoreFile.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -35,7 +72,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            signingConfig = signingConfigs.findByName("release")
         }
+    }
+
+    lint {
+        // Fail release builds on real problems (missing translations are tracked separately).
+        checkReleaseBuilds = true
+        abortOnError = true
+        disable += "MissingTranslation"
     }
 
     compileOptions {
@@ -54,6 +99,8 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // android.util.Log etc. return defaults instead of throwing in JVM unit tests.
+        unitTests.isReturnDefaultValues = true
     }
 
     packaging {
@@ -111,6 +158,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.androidx.test.core)
 
     // Instrumented tests
     androidTestImplementation(libs.androidx.test.ext.junit)

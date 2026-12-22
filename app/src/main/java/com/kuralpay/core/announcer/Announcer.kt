@@ -1,0 +1,156 @@
+package com.kuralpay.core.announcer
+
+import android.util.Log
+import com.kuralpay.core.di.ApplicationScope
+import com.kuralpay.core.time.TimeSource
+import com.kuralpay.data.prefs.SettingsRepository
+import com.kuralpay.data.repo.PaymentRepository
+import com.kuralpay.domain.Payment
+import com.kuralpay.domain.Settings
+import com.kuralpay.domain.SourceApp
+import com.kuralpay.domain.SourceType
+import com.kuralpay.domain.VoiceLanguage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.math.BigDecimal
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Whether the chosen announcement voice is usable. */
+sealed interface VoiceStatus {
+    data object Unknown : VoiceStatus
+    data class Ready(val language: VoiceLanguage) : VoiceStatus
+
+    /** The chosen voice isn't installed; English is used instead. */
+    data class Fallback(val requested: VoiceLanguage) : VoiceStatus
+
+    /** No usable text-to-speech engine on the device. */
+    data object Unavailable : VoiceStatus
+}
+
+/**
+ * Speaks payments out loud, one at a time:
+ * audio focus + volume boost -> chime -> sentence (x repeat count) -> restore.
+ *
+ * Requests go through a single queue consumed by one coroutine, so two payments
+ * arriving together are announced back to back, never on top of each other.
+ */
+@Singleton
+class Announcer @Inject constructor(
+    private val settingsRepository: SettingsRepository,
+    private val paymentRepository: PaymentRepository,
+    private val tts: TtsEngine,
+    private val chime: ChimePlayer,
+    private val audio: AudioController,
+    private val time: TimeSource,
+    @ApplicationScope private val scope: CoroutineScope,
+) {
+    private sealed interface Request {
+        data class ForPayment(val payment: Payment) : Request
+        data class Replay(val payment: Payment) : Request
+        data object Test : Request
+    }
+
+    private val queue = Channel<Request>(Channel.UNLIMITED)
+
+    private val _voiceStatus = MutableStateFlow<VoiceStatus>(VoiceStatus.Unknown)
+    val voiceStatus: StateFlow<VoiceStatus> = _voiceStatus.asStateFlow()
+
+    init {
+        scope.launch {
+            for (request in queue) {
+                try {
+                    play(request)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Announcement failed", e)
+                }
+            }
+        }
+    }
+
+    /** Queues [payment] if the settings allow it. @return the decision taken. */
+    suspend fun announce(payment: Payment): AnnounceDecision {
+        val settings = settingsRepository.settings.first()
+        val decision = AnnouncementPolicy.decide(payment, settings, AnnouncementPolicy.minuteOfDay(time.now()))
+        if (decision == AnnounceDecision.ANNOUNCE) queue.send(Request.ForPayment(payment))
+        return decision
+    }
+
+    /** Plays a sample announcement in the current language, ignoring filters and quiet hours. */
+    fun test() {
+        queue.trySend(Request.Test)
+    }
+
+    /** Speaks a stored payment again (History "Replay"), ignoring filters; doesn't change its status. */
+    fun replay(payment: Payment) {
+        queue.trySend(Request.Replay(payment))
+    }
+
+    /** Initialises TTS for the chosen language and updates [voiceStatus]. */
+    suspend fun checkVoice(): VoiceStatus {
+        val language = settingsRepository.settings.first().language
+        return resolveVoice(language).second
+    }
+
+    private suspend fun play(request: Request) {
+        val settings = settingsRepository.settings.first()
+        val (spokenLanguage, _) = resolveVoice(settings.language)
+        val payment = when (request) {
+            is Request.ForPayment -> request.payment
+            is Request.Replay -> request.payment
+            Request.Test -> samplePayment()
+        }
+
+        audio.withFocusAndVolume(settings.volumeBoostPercent) {
+            chime.play()
+            if (spokenLanguage != null) {
+                val text = sentenceFor(payment, spokenLanguage, settings)
+                repeat(settings.repeatCount.coerceIn(1, 2)) { tts.speak(text, settings.speechRate, settings.pitch) }
+            }
+        }
+
+        if (request is Request.ForPayment && payment.id > 0) {
+            paymentRepository.markAnnounced(payment.id)
+        }
+    }
+
+    /** @return the language that will actually be spoken (null = none) and the resulting status. */
+    private suspend fun resolveVoice(requested: VoiceLanguage): Pair<VoiceLanguage?, VoiceStatus> {
+        val used = tts.prepare(requested)
+        val status = when (used) {
+            null -> VoiceStatus.Unavailable
+            requested -> VoiceStatus.Ready(requested)
+            else -> VoiceStatus.Fallback(requested)
+        }
+        _voiceStatus.value = status
+        return used to status
+    }
+
+    private fun sentenceFor(payment: Payment, language: VoiceLanguage, settings: Settings): String =
+        AnnouncementTemplates.build(
+            language = language,
+            amount = payment.amount,
+            senderName = payment.displaySender,
+            appName = payment.sourceApp.takeIf { settings.sayAppName && it.packageName != null }?.displayName,
+        )
+
+    private fun samplePayment() = Payment(
+        amount = BigDecimal("500.00"),
+        senderName = "Ramesh",
+        senderVpa = null,
+        utr = null,
+        sourceApp = SourceApp.GPAY,
+        sourceType = SourceType.NOTIFICATION,
+        rawText = "",
+        timestamp = time.now(),
+    )
+
+    private companion object {
+        const val TAG = "KuralAnnouncer"
+    }
+}

@@ -1,6 +1,7 @@
 package com.kuralpay.ui.settings
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -10,8 +11,10 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.FilterAlt
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -21,12 +24,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.kuralpay.BuildConfig
 import com.kuralpay.R
 import com.kuralpay.ui.components.KuralScreenScaffold
 import com.kuralpay.ui.theme.KuralPayTheme
 
-/** A top-level settings section. Each one opens its own detail screen in Phase 6. */
-private enum class SettingsSection(
+/** Top-level settings sections. SMS is listed only in the "full" flavor. */
+enum class SettingsSection(
     @StringRes val titleRes: Int,
     @StringRes val descriptionRes: Int,
     val icon: ImageVector,
@@ -39,18 +43,25 @@ private enum class SettingsSection(
         R.string.settings_section_reliability_desc,
         Icons.Filled.BatteryChargingFull,
     ),
+    SMS(R.string.settings_section_sms, R.string.settings_section_sms_desc, Icons.Filled.Sms),
     PRIVACY(R.string.settings_section_privacy, R.string.settings_section_privacy_desc, Icons.Filled.PrivacyTip),
+    ABOUT(R.string.settings_section_about, R.string.settings_section_about_desc, Icons.Filled.Info),
+    ;
+
+    companion object {
+        val visible: List<SettingsSection> = entries.filter { it != SMS || BuildConfig.SMS_SUPPORTED }
+    }
 }
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onOpen: (SettingsSection) -> Unit) {
     KuralScreenScaffold(title = stringResource(R.string.nav_settings)) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
         ) {
-            items(SettingsSection.entries) { section ->
+            items(SettingsSection.visible) { section ->
                 ListItem(
                     headlineContent = { Text(stringResource(section.titleRes)) },
                     supportingContent = { Text(stringResource(section.descriptionRes)) },
@@ -58,6 +69,7 @@ fun SettingsScreen() {
                     trailingContent = {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
                     },
+                    modifier = Modifier.clickable { onOpen(section) },
                 )
                 HorizontalDivider()
             }
@@ -68,5 +80,5 @@ fun SettingsScreen() {
 @Preview(showBackground = true)
 @Composable
 private fun SettingsPreview() {
-    KuralPayTheme(dynamicColor = false) { SettingsScreen() }
+    KuralPayTheme(dynamicColor = false) { SettingsScreen(onOpen = {}) }
 }

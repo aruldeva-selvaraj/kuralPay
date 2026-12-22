@@ -1,0 +1,110 @@
+{
+  "_comment": "Kural Pay parser rules. Java regex; flags: case-insensitive, unicode case, multiline. Macros: ${NAME}. Named groups: amount (required), name, vpa, utr. Reject rules run first and always win. Among credit rules, the first match WITH a sender name wins; otherwise the first nameless match is used.",
+  "version": 1,
+
+  "macros": {
+    "AMT": "(?:₹|\\bRs\\.?|\\bINR)\\s*\\d[\\d,]*(?:\\.\\d{1,2})?",
+    "NAME": "\\p{L}[\\p{L}\\p{M} .'&-]{0,59}?",
+    "END": "(?=\\s+(?:on|via|using|through|to\\s+your|for|in\\s+your|in\\s+paytm|upi|ref|with|at)\\b|\\s*[.,!|(:]|\\s*$)",
+    "START": "(?:^|(?<=[.!:|,]))\\s*",
+    "VPA": "[a-z0-9][a-z0-9._-]{1,255}@[a-z][a-z0-9]{1,63}\\b"
+  },
+
+  "reject": [
+    { "id": "outgoing", "pattern": "\\b(?:you\\s+(?:have\\s+)?(?:paid|sent|transferred)|paid\\s+to|sent\\s+to|transferred\\s+to|payment\\s+to|money\\s+sent)\\b" },
+    { "id": "payment_of_to", "pattern": "\\bpayment\\s+of\\s+${AMT}\\s+(?:to|for|towards)\\b" },
+    { "id": "debit", "pattern": "\\b(?:debit|debited|withdrawn|spent)\\b" },
+    { "id": "request", "pattern": "\\b(?:requested|requesting|requests?\\s+(?:money|from|to\\s+pay)|(?<!your\\s)(?:money|payment|collect|new|pending)\\s+requests?)\\b" },
+    { "id": "rewards", "pattern": "\\b(?:cashback|cash\\s*back|rewards?|scratch\\s*cards?|coupons?|vouchers?|won|offers?|discount|bonus|referral|supercash|coins?|jackpot)\\b" },
+    { "id": "failure", "pattern": "\\b(?:failed|failure|declined|pending|unsuccessful|reversed|reversal|on\\s+hold|processing|could\\s+not|couldn't)\\b" },
+    { "id": "refund", "pattern": "\\brefund(?:ed|s)?\\b" },
+    { "id": "reminder", "pattern": "\\b(?:reminder|remind|due|overdue|expir(?:e|es|ed|ing|y))\\b" },
+    { "id": "bills", "pattern": "\\b(?:recharge|bill\\s+(?:payment|paid|due|generated)|autopay|auto-pay|mandate|subscription|emi|loan|otp|insurance|credit\\s+card)\\b" },
+    { "id": "self_transfer", "pattern": "\\bself\\s+transfer\\b" }
+  ],
+
+  "common": [
+    { "id": "title_name_paid_you", "pattern": "^(?<name>${NAME})\\s*\\n\\s*(?:has\\s+)?(?:paid|sent)\\s+you\\s+(?<amount>${AMT})" },
+    { "id": "name_paid_your_request", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?paid\\s+your\\s+(?:payment\\s+)?request\\s+(?:of|for)\\s+(?<amount>${AMT})" },
+    { "id": "name_paid_you", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?(?:paid|sent)\\s+you\\s+(?<amount>${AMT})" },
+    { "id": "name_sent_amount_to_you", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?(?:paid|sent|transferred)\\s+(?<amount>${AMT})\\s+to\\s+(?:you\\b|your\\s+(?:bank\\s+)?(?:account|a/c|wallet))" },
+    { "id": "received_from_name", "pattern": "\\b(?:received|got)\\s+(?:a\\s+payment\\s+of\\s+)?(?<amount>${AMT})\\s+from\\s+(?<name>${NAME})${END}" },
+    { "id": "amount_received_from_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+|was\\s+)?(?:received|credited)\\s+from\\s+(?<name>${NAME})${END}" },
+    { "id": "received_from_vpa", "pattern": "\\b(?:received|got|credited)\\s+(?:with\\s+)?(?<amount>${AMT})\\s+(?:from|by)\\s+(?:vpa\\s+)?(?<vpa>${VPA})" },
+    { "id": "amount_received_from_vpa", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+)?(?:received|credited)\\s+(?:from|by)\\s+(?:vpa\\s+)?(?<vpa>${VPA})" },
+    { "id": "amount_credited_to_account_by_vpa", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+)?credited\\s+to\\s+(?:your\\s+)?(?:a/c|ac|account|acct|bank\\s+account)\\b[^\\n]*?\\s(?:by|from)\\s+(?:vpa\\s+)?(?<vpa>${VPA})" },
+    { "id": "amount_credited_to_account_by_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+)?credited\\s+to\\s+(?:your\\s+)?(?:a/c|ac|account|acct|bank\\s+account)\\b[^\\n]*?\\s(?:by|from)\\s+(?<name>${NAME})${END}" },
+    { "id": "account_credited_with_amount_by_vpa", "pattern": "\\b(?:a/c|account|acct)\\b[^\\n]*?\\bcredited\\s+(?:with|by|for)\\s+(?<amount>${AMT})[^\\n]*?\\s(?:from|by)\\s+(?:vpa\\s+)?(?<vpa>${VPA})" },
+    { "id": "account_credited_with_amount_by_name", "pattern": "\\b(?:a/c|account|acct)\\b[^\\n]*?\\bcredited\\s+(?:with|by|for)\\s+(?<amount>${AMT})[^\\n]*?\\s(?:from|by)\\s+(?<name>${NAME})${END}" },
+
+    { "id": "received_amount", "pattern": "\\b(?:received|got)\\s+(?:a\\s+payment\\s+of\\s+)?(?<amount>${AMT})" },
+    { "id": "amount_received", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+|was\\s+)?(?:received|credited)\\b" },
+    { "id": "credited_with_amount", "pattern": "\\bcredited\\s+(?:with\\s+|by\\s+|for\\s+)?(?<amount>${AMT})" },
+    { "id": "paid_you_amount", "pattern": "\\b(?:paid|sent)\\s+you\\s+(?<amount>${AMT})" },
+    { "id": "money_received_then_amount", "pattern": "\\b(?:money|payment)\\s+received\\b[\\s\\S]{0,60}?(?<amount>${AMT})" }
+  ],
+
+  "apps": {
+    "com.google.android.apps.nbu.paisa.user": {
+      "_comment": "Google Pay. Common rules cover 'X paid you ₹N' and the title=name / text='Paid you ₹N' layout."
+    },
+    "com.phonepe.app": {
+      "_comment": "PhonePe. Common rules cover 'Received ₹N from X' and 'X has sent ₹N to your bank account'."
+    },
+    "net.one97.paytm": {
+      "credit": [
+        { "id": "paytm_received_in_account_from_name", "pattern": "\\breceived\\s+(?<amount>${AMT})\\s+in\\s+(?:your\\s+)?(?:paytm\\s+)?(?:bank|wallet|account|upi)[^\\n]*?\\s+from\\s+(?<name>${NAME})${END}" }
+      ],
+      "reject": [
+        { "id": "paytm_products", "pattern": "\\b(?:postpaid|paytm\\s+first|mutual\\s+funds?|ipo|stocks?)\\b" }
+      ]
+    },
+    "in.org.npci.upiapp": {
+      "credit": [
+        { "id": "bhim_credit_of_amount_from_vpa", "pattern": "\\bcredit(?:ed)?\\s+(?:of\\s+)?(?<amount>${AMT})[^\\n]*?\\s(?:from|by)\\s+(?<vpa>${VPA})" }
+      ]
+    },
+    "in.amazon.mShop.android.shopping": {
+      "_comment": "Amazon shopping app also posts order/deal notifications; reject those.",
+      "reject": [
+        { "id": "amazon_shopping", "pattern": "\\b(?:order|orders|delivered|shipped|delivery|cart|deals?|sale|prime|wishlist)\\b" }
+      ]
+    },
+    "com.dreamplug.androidapp": {
+      "reject": [
+        { "id": "cred_card_and_coins", "pattern": "\\b(?:card\\s+bill|cred\\s+coins?|jackpot)\\b" }
+      ]
+    },
+    "com.mobikwik_new": {},
+    "com.freecharge.android": {},
+    "com.whatsapp": {
+      "_comment": "WhatsApp notifications are mostly chats. Chat messages (category 'msg') are skipped and only strict payment wording is accepted, so a chat saying 'sent you ₹500' can't fake an announcement. Verify with real samples.",
+      "useCommon": false,
+      "skipCategories": ["msg"],
+      "credit": [
+        { "id": "whatsapp_name_sent_you", "pattern": "^(?<name>${NAME})\\s+(?:sent|paid)\\s+you\\s+(?<amount>${AMT})" },
+        { "id": "whatsapp_you_received_from_name", "pattern": "\\byou\\s+received\\s+(?<amount>${AMT})\\s+from\\s+(?<name>${NAME})${END}" }
+      ]
+    },
+    "sms": {
+      "_comment": "Bank SMS (full flavor). Common rules already cover most banks; these add bank-specific layouts. Only senders in sms.senders are ever parsed.",
+      "credit": [
+        { "id": "sms_credited_by_transfer_from_name", "pattern": "\\bcredited\\s+by\\s+(?<amount>${AMT})[^\\n]*?\\btransfer\\s+from\\s+(?<name>${NAME})${END}" },
+        { "id": "sms_money_received_from_vpa", "pattern": "\\bmoney\\s+received\\b[^\\n]*?(?<amount>${AMT})[^\\n]*?\\bfrom\\s+(?:vpa\\s+)?(?<vpa>${VPA})" },
+        { "id": "sms_credited_linked_to_vpa", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+)?credited\\s+to\\s+(?:your\\s+)?(?:a/c|ac|account|acct)\\b[^\\n]*?\\bvpa\\s+(?<vpa>${VPA})" },
+        { "id": "sms_info_upi_utr_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+|is\\s+)?credited\\s+to\\s+(?:your\\s+)?(?:a/c|ac|account|acct)\\b[^\\n]*?\\bUPI/[A-Z0-9]+/(?<utr>\\d{12})/(?<name>[^/\\n]{2,40})/" },
+        { "id": "sms_received_in_account_from_vpa", "pattern": "\\breceived\\s+(?<amount>${AMT})\\s+in\\s+your\\s+[^\\n]*?\\b(?:a/c|account|acct)\\b[^\\n]*?\\bfrom\\s+(?<vpa>${VPA})" }
+      ]
+    }
+  },
+
+  "sms": {
+    "senders": [
+      "HDFC", "SBI", "ICICI", "AXIS", "KOTAK", "KMB", "PNB", "BOB", "BARODA", "CANBNK", "CANARA",
+      "UNION", "UBOI", "IDFC", "INDUS", "YESBNK", "YESBK", "IOB", "INDBNK", "INDIAN", "CBOI", "CENTBK",
+      "FEDBNK", "FEDERAL", "KVB", "TMB", "CUB", "BOI", "UCO", "AUBANK", "AUSFB", "RBL", "DBS", "HSBC",
+      "SCB", "CITI", "IDBI", "SIB", "DCB", "BANDHN", "EQUITS", "UJJIVN", "PAYTMB", "AIRBNK", "JIOPBS",
+      "FINOPB", "IPPB", "KARB", "KBL", "JKB", "CSB", "PSB", "BOM", "MAHB", "SVC", "SARASW", "COSMOS", "TJSB"
+    ]
+  }
+}

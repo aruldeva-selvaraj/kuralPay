@@ -1,0 +1,50 @@
+# Kural Pay — Privacy Policy
+
+_Last updated: 23 December 2026_
+
+Kural Pay is an Android app that announces incoming UPI payments out loud. This policy explains
+what the app accesses and what it does with it. **In short: everything stays on your phone.**
+
+## What the app reads
+
+- **Notifications from UPI apps you choose** (for example Google Pay, PhonePe, Paytm, BHIM, and
+  bank apps you add). Kural Pay uses Android's notification access only to detect money you
+  receive. Notifications from other apps are ignored and not stored.
+- **Bank SMS (optional, only in the sideloaded "full" version, off by default).** If you turn it
+  on, Kural Pay checks SMS from bank sender IDs (such as `AX-HDFCBK`) for money received. SMS
+  from people and other senders are ignored and never stored. The Google Play version cannot
+  read SMS at all.
+
+## What the app stores
+
+For each payment it detects: amount, sender name, UPI ID, UPI reference number, source app, time,
+and the notification or SMS text. This is stored **only in the app's private storage on your
+phone**. Your settings (voice language, filters, chosen apps) are stored the same way.
+
+## What the app shares
+
+**Nothing.** Kural Pay has no internet permission, so it cannot send data anywhere. It has no
+analytics, advertising or crash-reporting SDKs. Its data is excluded from cloud backup and
+device-to-device transfer.
+
+## Exports
+
+If you use **History → Export CSV**, Kural Pay writes a file to the location you choose. What
+happens to that file afterwards is up to you.
+
+## Deleting your data
+
+Use **Settings → Privacy → Clear payment history**, or uninstall the app. Either removes the
+stored payments from your phone.
+
+## Children
+
+Kural Pay is not directed at children under 13.
+
+## Changes
+
+Updates to this policy will be published at this address with a new "Last updated" date.
+
+## Contact
+
+_[Add a support email address before publishing.]_

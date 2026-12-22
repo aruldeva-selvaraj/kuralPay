@@ -12,6 +12,13 @@
     <string name="action_skip">छोड़ें</string>
     <string name="action_get_started">शुरू करें</string>
     <string name="action_test_announcement">आवाज़ जाँचें</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_remove">हटाएँ</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_replay">घोषणा फिर से सुनें</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">हर UPI भुगतान सुनें</string>
@@ -22,6 +29,15 @@
     <string name="onboarding_battery_body">फ़ोन निष्क्रिय होने पर भी घोषणाएँ बंद न हों, इसके लिए Kural Pay को बैटरी ऑप्टिमाइज़ेशन से छूट दें।</string>
     <string name="onboarding_autostart_title">ऑटोस्टार्ट चालू करें</string>
     <string name="onboarding_autostart_body">कुछ फ़ोन (Xiaomi, Oppo, Vivo, Realme, Samsung) बैकग्राउंड ऐप्स बंद कर देते हैं। हम आपके फ़ोन के लिए सही सेटिंग दिखाएँगे।</string>
+    <string name="onboarding_access_button">नोटिफ़िकेशन एक्सेस खोलें</string>
+    <string name="access_disclosure_title">Kural Pay को भुगतान सूचनाएँ पढ़ने दें?</string>
+    <string name="access_disclosure_text">भुगतान की घोषणा के लिए Kural Pay को नोटिफ़िकेशन एक्सेस चाहिए।\n\nक्या पढ़ता है: उन UPI और बैंक ऐप्स की सूचनाएँ जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं। भुगतान सूचनाओं से यह राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट सहेजता है।\n\nक्यों: हर भुगतान को ज़ोर से बोलने और आपका भुगतान इतिहास दिखाने के लिए।\n\nडेटा कहाँ जाता है: कहीं नहीं। सब कुछ इसी फ़ोन पर रहता है। Kural Pay के पास इंटरनेट की अनुमति नहीं है और यह आपका डेटा कभी साझा या अपलोड नहीं करता। अन्य ऐप्स की सूचनाएँ अनदेखी की जाती हैं और सहेजी नहीं जातीं।\n\nआप इसे कभी भी अपने फ़ोन की नोटिफ़िकेशन एक्सेस सेटिंग्स में बंद कर सकते हैं।</string>
+    <string name="action_agree_continue">सहमत हैं, जारी रखें</string>
+    <string name="action_not_now">अभी नहीं</string>
+    <string name="onboarding_access_granted">नोटिफ़िकेशन एक्सेस मिल गया</string>
+    <string name="onboarding_battery_button">बैकग्राउंड में चलने दें</string>
+    <string name="onboarding_battery_done">Kural Pay के लिए बैटरी ऑप्टिमाइज़ेशन बंद है</string>
+    <string name="onboarding_autostart_button">तरीका दिखाएँ</string>
     <string name="onboarding_voice_title">अपनी आवाज़ चुनें</string>
     <string name="onboarding_voice_body">घोषणाओं के लिए भाषा चुनें। आप इसे कभी भी सेटिंग्स में बदल सकते हैं।</string>
 
@@ -32,14 +48,159 @@
         <item quantity="other">%d भुगतान</item>
     </plurals>
     <string name="dashboard_recent">हाल के भुगतान</string>
+    <string name="payment_unknown_sender">अज्ञात प्रेषक</string>
+
+    <!-- Voice -->
+    <string name="voice_missing">%1$s आवाज़ इंस्टॉल नहीं है। इसे इंस्टॉल करने तक घोषणाएँ अंग्रेज़ी में होंगी।</string>
+    <string name="voice_unavailable">इस फ़ोन पर टेक्स्ट-टू-स्पीच उपलब्ध नहीं है। घोषणाएँ सुनने के लिए Google Speech Services इंस्टॉल करें।</string>
+    <string name="action_install_voice">आवाज़ इंस्टॉल करें</string>
     <string name="dashboard_empty_title">अभी कोई भुगतान नहीं</string>
     <string name="dashboard_empty_body">आज मिलने वाले भुगतान यहाँ दिखेंगे और ज़ोर से बोले जाएँगे।</string>
-    <string name="health_not_set_up">अभी सुन नहीं रहा</string>
-    <string name="health_not_set_up_hint">भुगतान सुनना शुरू करने के लिए सेटअप पूरा करें</string>
+
+    <!-- Listener health -->
+    <string name="health_active">भुगतान सुन रहा है</string>
+    <string name="health_active_hint">%1$s से जुड़ा है</string>
+    <string name="health_no_permission">नोटिफ़िकेशन एक्सेस बंद है</string>
+    <string name="health_no_permission_hint">Kural Pay को भुगतान सूचनाएँ पढ़ने की अनुमति देने के लिए टैप करें</string>
+    <string name="health_disconnected">सुनना बंद हो गया</string>
+    <string name="health_disconnected_hint">फिर से जोड़ने के लिए टैप करें</string>
+
+    <!-- Dashboard chart -->
+    <string name="dashboard_last_7_days">पिछले 7 दिन</string>
+    <string name="dashboard_chart_selected">%1$s · %2$s</string>
+    <string name="dashboard_chart_cd">हर दिन मिली राशि: %1$s</string>
 
     <!-- History -->
     <string name="history_empty_title">अभी कोई इतिहास नहीं</string>
     <string name="history_empty_body">Kural Pay द्वारा सुना गया हर भुगतान यहाँ, केवल आपके फ़ोन पर, सहेजा जाता है।</string>
+    <string name="history_search">नाम, UPI ID, राशि या UTR खोजें</string>
+    <string name="history_all_dates">सभी तारीखें</string>
+    <string name="history_export">CSV निर्यात करें</string>
+    <string name="history_export_done">%1$d भुगतान निर्यात किए गए</string>
+    <string name="history_export_failed">निर्यात विफल रहा</string>
+    <string name="history_no_results">इन फ़िल्टर से कोई भुगतान मेल नहीं खाता</string>
+    <string name="history_today">आज</string>
+    <string name="history_yesterday">कल</string>
+    <string name="history_other_apps">अन्य ऐप्स</string>
+
+    <!-- Payment detail -->
+    <string name="detail_upi_id">UPI ID</string>
+    <string name="detail_utr">UPI संदर्भ (UTR)</string>
+    <string name="detail_app">ऐप</string>
+    <string name="detail_time">समय</string>
+    <string name="detail_status">स्थिति</string>
+    <string name="detail_announced">घोषित किया गया</string>
+    <string name="detail_not_announced">घोषित नहीं किया गया (फ़िल्टर, शांत समय या आवाज़ बंद)</string>
+    <string name="detail_raw">मूल सूचना</string>
+
+    <!-- Settings: voice -->
+    <string name="settings_announcements_enabled">भुगतान की घोषणा करें</string>
+    <string name="settings_announcements_enabled_desc">हर आने वाले भुगतान को ज़ोर से बोलें</string>
+    <string name="settings_language">आवाज़ की भाषा</string>
+    <string name="settings_speech_rate">बोलने की गति</string>
+    <string name="settings_pitch">आवाज़ की पिच</string>
+    <string name="settings_volume_boost">वॉल्यूम बूस्ट</string>
+    <string name="settings_volume_boost_desc">घोषणा के समय मीडिया वॉल्यूम को कम से कम इस स्तर तक बढ़ाएँ</string>
+    <string name="settings_volume_boost_off">बंद</string>
+    <string name="settings_repeat">दो बार दोहराएँ</string>
+    <string name="settings_repeat_desc">हर घोषणा दो बार बोलें</string>
+    <string name="settings_say_app">ऐप का नाम बोलें</string>
+    <string name="settings_say_app_desc">उदाहरण: \"… Google Pay पर …\"</string>
+
+    <!-- Settings: filters -->
+    <string name="settings_min_amount">न्यूनतम राशि</string>
+    <string name="settings_min_amount_desc">इससे कम राशि के भुगतान सहेजे जाते हैं पर बोले नहीं जाते। 0 पर सभी की घोषणा होगी।</string>
+    <string name="settings_min_amount_label">राशि</string>
+    <string name="settings_quiet_hours">शांत समय</string>
+    <string name="settings_quiet_hours_desc">इन घंटों में घोषणा नहीं होगी। भुगतान फिर भी सहेजे जाएँगे।</string>
+    <string name="settings_quiet_start">शुरू</string>
+    <string name="settings_quiet_end">समाप्त</string>
+
+    <!-- Settings: apps -->
+    <string name="settings_apps_desc">Kural Pay केवल यहाँ चालू किए गए ऐप्स की सूचनाएँ पढ़ता है।</string>
+    <string name="settings_apps_not_installed">इंस्टॉल नहीं है</string>
+    <string name="settings_apps_other">अन्य ऐप्स</string>
+    <string name="settings_apps_add">ऐप जोड़ें (जैसे आपका बैंक)</string>
+    <string name="settings_apps_pick_title">एक ऐप चुनें</string>
+
+    <!-- Settings: reliability -->
+    <string name="reliability_battery_title">बैटरी ऑप्टिमाइज़ेशन</string>
+    <string name="reliability_battery_ok">कोई प्रतिबंध नहीं: बैकग्राउंड में भी घोषणाएँ चलती रहेंगी</string>
+    <string name="reliability_battery_bad">ऑप्टिमाइज़्ड: Android, Kural Pay को रोक सकता है। ठीक करने के लिए टैप करें।</string>
+    <string name="reliability_autostart_title">%1$s पर ऑटोस्टार्ट</string>
+    <string name="reliability_autostart_desc">कुछ फ़ोन बैकग्राउंड ऐप्स बंद कर देते हैं। अपने फ़ोन के चरण देखने के लिए टैप करें।</string>
+    <string name="reliability_status_notification">स्टेटस नोटिफ़िकेशन</string>
+    <string name="reliability_status_notification_desc">Kural Pay के सुनते समय एक शांत नोटिफ़िकेशन दिखाएँ, ताकि रुकने पर आपको पता चले</string>
+    <string name="reliability_reconnect">फिर से जोड़ें</string>
+    <string name="reliability_reconnect_desc">घोषणाएँ बंद हो गई हों तो इसका उपयोग करें</string>
+    <string name="reliability_access_title">नोटिफ़िकेशन एक्सेस</string>
+    <string name="reliability_access_desc">Kural Pay को अनुमति है या नहीं, यह जाँचने के लिए सिस्टम स्क्रीन खोलें</string>
+    <string name="dashboard_battery_warning">बैटरी ऑप्टिमाइज़ेशन चालू है, इसलिए Android घोषणाएँ रोक सकता है। ठीक करने के लिए टैप करें।</string>
+
+    <!-- Autostart guides -->
+    <string name="autostart_dialog_title">%1$s पर Kural Pay को चालू रखें</string>
+    <string name="autostart_open">सेटिंग्स खोलें</string>
+    <string name="autostart_steps_xiaomi">1. Security ऐप › Permissions › Autostart › Kural Pay चालू करें।\n2. Settings › Apps › Kural Pay › Battery saver › No restrictions।\n3. Recent apps में Kural Pay को नीचे खींचकर लॉक करें।</string>
+    <string name="autostart_steps_oppo">1. Settings › Apps › Kural Pay › Battery usage › बैकग्राउंड गतिविधि और ऑटो लॉन्च की अनुमति दें।\n2. Kural Pay के लिए \"Optimize battery use\" बंद करें।\n3. Recent apps में Kural Pay को लॉक करें।</string>
+    <string name="autostart_steps_vivo">1. i Manager › App manager › Autostart › Kural Pay चालू करें।\n2. Settings › Battery › Background power consumption › Kural Pay को अनुमति दें।\n3. Recent apps में Kural Pay को लॉक करें।</string>
+    <string name="autostart_steps_samsung">1. Settings › Battery › Background usage limits › Never sleeping apps › Kural Pay जोड़ें।\n2. Settings › Apps › Kural Pay › Battery › Unrestricted।</string>
+    <string name="autostart_steps_huawei">1. Phone Manager › App launch › Kural Pay › \"Manage automatically\" बंद करें, फिर Auto-launch, Secondary launch और Run in background की अनुमति दें।\n2. Recent apps में Kural Pay को लॉक करें।</string>
+    <string name="autostart_steps_generic">1. Settings › Apps › Kural Pay › Battery › Unrestricted (या \"Don\'t optimize\")।\n2. अगर आपके फ़ोन में Autostart या Background activity सेटिंग है, तो Kural Pay को अनुमति दें।\n3. हो सके तो Recent apps में Kural Pay को लॉक करें।</string>
+
+    <!-- Status notification -->
+    <string name="status_channel_name">सुनने की स्थिति</string>
+    <string name="status_listening">भुगतान सुन रहा है</string>
+    <string name="status_stopped">सुनना बंद हो गया। ठीक करने के लिए टैप करें।</string>
+    <string name="status_no_access">नोटिफ़िकेशन एक्सेस बंद है। ठीक करने के लिए टैप करें।</string>
+
+    <!-- Settings: bank SMS (full flavor) -->
+    <string name="settings_section_sms">बैंक SMS बैकअप</string>
+    <string name="settings_section_sms_desc">बैंक SMS से भी भुगतान पहचानें</string>
+    <string name="sms_enable">बैंक SMS पढ़ें</string>
+    <string name="sms_enable_desc">जिन भुगतानों की UPI ऐप सूचना नहीं आती, उनकी घोषणा बैंक SMS से करें</string>
+    <string name="sms_disclosure_title">Kural Pay को SMS पढ़ने दें?</string>
+    <string name="sms_disclosure_text">Kural Pay बैंक प्रेषक ID (जैसे AX-HDFCBK) से आने वाले SMS में मिले पैसे की जाँच करके घोषणा करेगा।\n\nलोगों और अन्य प्रेषकों के संदेश अनदेखे किए जाते हैं और कभी सहेजे नहीं जाते। कुछ भी आपके फ़ोन से बाहर नहीं जाता।</string>
+    <string name="sms_permission_denied">SMS अनुमति अस्वीकार कर दी गई। इस सुविधा के लिए App info में अनुमति दें।</string>
+    <string name="sms_how_it_works">• केवल बैंक प्रेषक ID पढ़ी जाती हैं। फ़ोन नंबरों से आए संदेश अनदेखे होते हैं, इसलिए किसी व्यक्ति का नकली SMS घोषणा नहीं करा सकता।\n• अगर वही भुगतान UPI ऐप से पहले ही घोषित हो चुका है, तो SMS उससे मिलाया जाता है और दोबारा घोषित नहीं होता।\n• बैंक SMS में अक्सर केवल UPI ID होती है; Kural Pay पिछले भुगतानों से सीखे गए नाम इस्तेमाल करता है।</string>
+    <string name="action_continue">जारी रखें</string>
+
+    <!-- Settings: privacy -->
+    <string name="privacy_policy_text">Kural Pay पूरी तरह इसी फ़ोन पर काम करता है।\n\n• यह केवल उन UPI ऐप्स की सूचनाएँ पढ़ता है जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं, और केवल आपको मिले पैसे का पता लगाने के लिए।\n• भुगतान का विवरण (राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट) केवल इस फ़ोन पर इस ऐप के निजी स्टोरेज में सहेजा जाता है।\n• Kural Pay के पास इंटरनेट की अनुमति नहीं है। कुछ भी अपलोड, साझा या क्लाउड में बैकअप नहीं किया जाता।\n• ऐप अनइंस्टॉल करने या \"भुगतान इतिहास मिटाएँ\" से सहेजे गए भुगतान हट जाते हैं।</string>
+    <string name="settings_clear_history">भुगतान इतिहास मिटाएँ</string>
+    <string name="settings_clear_history_desc">इस फ़ोन से सभी सहेजे गए भुगतान हटाएँ</string>
+    <string name="settings_clear_history_confirm">सभी सहेजे गए भुगतान हटाएँ? इसे वापस नहीं किया जा सकता।</string>
+    <string name="settings_history_cleared">भुगतान इतिहास मिटा दिया गया</string>
+    <string name="about_version">Kural Pay संस्करण %1$s</string>
+
+    <!-- About -->
+    <string name="settings_section_about">Kural Pay के बारे में</string>
+    <string name="settings_section_about_desc">सुविधाएँ, यह कैसे काम करता है और संस्करण</string>
+    <string name="about_tagline">आपको मिलने वाला हर UPI भुगतान ज़ोर से सुनें।</string>
+    <string name="about_name_meaning">\"Kural\" (குரல்) का तमिल में अर्थ है \"आवाज़\"।</string>
+    <string name="about_how_title">यह कैसे काम करता है</string>
+    <string name="about_step_1">आपके UPI या बैंक ऐप में पैसा आता है, और वह एक सूचना दिखाता है।</string>
+    <string name="about_step_2">Kural Pay उस सूचना को आपके फ़ोन पर ही पढ़कर राशि और भेजने वाले का पता लगाता है।</string>
+    <string name="about_step_3">यह एक घंटी बजाकर भुगतान को ज़ोर से बोलता है और उसे आपके इतिहास में सहेजता है।</string>
+    <string name="about_features_title">सुविधाएँ</string>
+    <string name="about_f_voice_title">आवाज़ में घोषणा</string>
+    <string name="about_f_voice_body">हर भुगतान भेजने वाले के नाम और राशि (पैसे सहित) के साथ तमिल, हिंदी या अंग्रेज़ी में बोला जाता है।</string>
+    <string name="about_f_apps_title">आपके भुगतान ऐप्स के साथ काम करता है</string>
+    <string name="about_f_apps_body">लोकप्रिय UPI ऐप्स शुरू से समर्थित हैं, और आप अपने बैंक का ऐप भी जोड़ सकते हैं। Kural Pay किन ऐप्स को सुने, यह आप तय करते हैं।</string>
+    <string name="about_f_dedup_title">कभी दो बार घोषणा नहीं</string>
+    <string name="about_f_dedup_body">जब एक ही भुगतान दो ऐप्स में दिखता है, तो Kural Pay संदर्भ संख्या, राशि और भेजने वाले से उसे पहचानकर सिर्फ़ एक बार बोलता है। एक ही राशि देने वाले दो अलग ग्राहक फिर भी अलग गिने जाते हैं।</string>
+    <string name="about_f_dashboard_title">आज का हाल एक नज़र में</string>
+    <string name="about_f_dashboard_body">आज का कुल, भुगतानों की संख्या, किसने भुगतान किया इसकी लाइव सूची और 7 दिन का चार्ट देखें।</string>
+    <string name="about_f_history_title">इतिहास और निर्यात</string>
+    <string name="about_f_history_body">नाम, UPI ID, राशि या संदर्भ संख्या से खोजें, ऐप और तारीख से फ़िल्टर करें, कोई भी घोषणा दोबारा सुनें, और हिसाब के लिए CSV फ़ाइल में निर्यात करें।</string>
+    <string name="about_f_control_title">आपके नियम</string>
+    <string name="about_f_control_body">शांत समय, न्यूनतम राशि, वॉल्यूम बूस्ट, बोलने की गति और पिच, दो बार दोहराना, और ऐप का नाम बोलना, सब सेट करें।</string>
+    <string name="about_f_reliable_title">लगातार सुनता रहता है</string>
+    <string name="about_f_reliable_body">फ़ोन रीस्टार्ट होने के बाद फिर से जुड़ जाता है, आपके फ़ोन की बैटरी और ऑटोस्टार्ट सेटिंग्स में मार्गदर्शन करता है, और स्टेटस नोटिफ़िकेशन दिखा सकता है ताकि आपको पता रहे कि यह काम कर रहा है।</string>
+    <string name="about_f_sms_title">बैंक SMS बैकअप</string>
+    <string name="about_f_sms_body">चाहें तो बैंक SMS से भी जमा राशि पहचानता है। केवल आधिकारिक बैंक प्रेषक ID पढ़ी जाती हैं, इसलिए किसी व्यक्ति का नकली SMS घोषणा नहीं करा सकता।</string>
+    <string name="about_f_private_title">पूरी तरह निजी</string>
+    <string name="about_f_private_body">इंटरनेट अनुमति नहीं, विज्ञापन नहीं, ट्रैकिंग नहीं। आपके भुगतान इसी फ़ोन पर रहते हैं, और आप उन्हें कभी भी हटा सकते हैं।</string>
+    <string name="about_disclaimer">Kural Pay एक स्वतंत्र ऐप है। यह NPCI या किसी बैंक या भुगतान ऐप से संबद्ध नहीं है। यह कभी भुगतान नहीं करता और कभी आपका UPI PIN या बैंक विवरण नहीं माँगता।</string>
 
     <!-- Settings -->
     <string name="settings_section_voice">आवाज़</string>
@@ -55,5 +216,4 @@
 
     <!-- Debug -->
     <string name="debug_title">डीबग टूल</string>
-    <string name="debug_body">पार्सर टेस्टर, भुगतान सिम्युलेटर और रॉ सैंपल लॉग।</string>
 </resources>

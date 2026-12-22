@@ -23,6 +23,15 @@ import kotlin.reflect.KClass
 @Serializable data object SettingsRoute
 @Serializable data object DebugRoute
 
+// Settings sub-screens (no bottom bar, back arrow instead).
+@Serializable data object SettingsVoiceRoute
+@Serializable data object SettingsFiltersRoute
+@Serializable data object SettingsAppsRoute
+@Serializable data object SettingsPrivacyRoute
+@Serializable data object SettingsReliabilityRoute
+@Serializable data object SettingsSmsRoute
+@Serializable data object SettingsAboutRoute
+
 /** Bottom navigation tabs. The Debug tab only exists in debug builds. */
 enum class TopLevelDestination(
     val route: Any,

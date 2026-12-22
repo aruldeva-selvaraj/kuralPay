@@ -2,10 +2,39 @@
 <!--
   Kural Pay manifest.
   Intentionally NO INTERNET permission: all data stays on-device.
-  Notification listener, boot receiver and other permissions are added in later phases.
+  Boot receiver, battery and SMS permissions are added in later phases.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Android 13+: needed for the debug test notification now, and the optional status notification later. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Rebind the listener and warm up TTS after a reboot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- No REQUEST_IGNORE_BATTERY_OPTIMIZATIONS here: it's a Play-restricted permission, so
+         only the sideloaded "full" flavor declares it (src/full/AndroidManifest.xml). -->
+
+    <!-- Android 11+ package visibility: lets Settings > UPI apps list launcher apps
+         (to show "Not installed" and to add bank apps) without QUERY_ALL_PACKAGES. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- TTS engine install/settings screens. -->
+        <intent>
+            <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
+        </intent>
+        <!-- OEM autostart / battery managers opened by OemAutostart. -->
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.coloros.safecenter" />
+        <package android:name="com.oppo.safe" />
+        <package android:name="com.vivo.permissionmanager" />
+        <package android:name="com.iqoo.secure" />
+        <package android:name="com.samsung.android.lool" />
+        <package android:name="com.samsung.android.sm" />
+        <package android:name="com.huawei.systemmanager" />
+    </queries>
 
     <application
         android:name=".app.KuralPayApp"
@@ -29,6 +58,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Reads payment notifications from allowlisted UPI apps. Bound by the system
+             only after the user enables Kural Pay under Settings > Notification access. -->
+        <service
+            android:name=".core.listener.KuralNotificationListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".core.boot.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

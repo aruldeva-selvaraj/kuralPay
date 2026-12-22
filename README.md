@@ -32,23 +32,74 @@ app/src/main/java/com/kuralpay/
 3. Let Gradle sync download dependencies.
 4. Run the `app` configuration on a **real Android phone** (emulators don't receive real UPI notifications).
 
+### Build variants
+
+| Flavor | For | SMS backup |
+|---|---|---|
+| `play` | Google Play | ❌ no SMS permission at all (Play restricts SMS access) |
+| `full` | Sideloading (APK) | ✅ optional bank-SMS backup, off by default |
+
+In Android Studio pick the variant in **Build Variants** (e.g. `fullDebug`).
+
 Command line (after the wrapper exists):
 
 ```
-gradlew.bat assembleDebug
-gradlew.bat testDebugUnitTest
+gradlew.bat assembleFullDebug        :: or assemblePlayDebug
+gradlew.bat installFullDebug
+gradlew.bat test                     :: unit tests for every variant
 ```
+
+## Release
+
+1. **Signing (once):** create a keystore and `keystore.properties`. The steps are in
+   [`keystore.properties.example`](keystore.properties.example). Both files are git-ignored. Back them up:
+   losing the keystore means you can't publish updates.
+2. Increase `versionCode` / `versionName` in [`app/build.gradle.kts`](app/build.gradle.kts).
+3. Build:
+
+   ```
+   gradlew.bat test
+   gradlew.bat bundlePlayRelease      :: Google Play  -> app/build/outputs/bundle/playRelease/
+   gradlew.bat assembleFullRelease    :: Sideload APK -> app/build/outputs/apk/full/release/
+   ```
+
+   Without `keystore.properties`, release outputs are built **unsigned** (fine for checking that the build works).
+4. **Google Play:** follow [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) for the listing text, Data safety answers,
+   permission justifications and the pre-launch checklist. Host [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md).
+5. **Sideloading (full):** share the signed `app-full-release.apk`. Users allow "Install unknown apps" for their
+   file manager or browser.
+
+Release builds are shrunk and obfuscated by R8 ([`proguard-rules.pro`](app/proguard-rules.pro)): enum names
+stored in the database are kept, and debug/info logs are stripped. Lint runs on release builds and fails on errors.
+
+## Parser rules
+
+Payment detection is driven by [`app/src/main/assets/parser_rules.json`](app/src/main/assets/parser_rules.json):
+
+- **`reject`** rules run first and always win (sent money, requests, cashback, failed, refunds, bills, OTPs).
+- **`common`** credit rules apply to every app; **`apps.<package>`** adds per-app `credit`/`reject`
+  rules, `skipCategories` (e.g. WhatsApp chat messages) and `useCommon`.
+- Patterns are Java regex (case-insensitive, multiline) with named groups `amount` (required),
+  `name`, `vpa`, `utr`, and macros `${AMT}`, `${NAME}`, `${END}`, `${START}`, `${VPA}`.
+
+To support new wording:
+
+1. Debug tab → **Record raw samples** → receive a payment → **Export JSON**.
+2. Paste the text into the Debug tab's **Parser tester** to see which rule matches (or doesn't).
+3. Add a sample to `app/src/test/resources/samples/notification_samples.json`
+   (`expect: credit` with the exact fields, or `expect: ignore`), then fix the rule until
+   `gradlew.bat testDebugUnitTest` passes.
 
 ## Roadmap
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Skeleton, Gradle, Hilt, theme, navigation, empty screens, strings (en/ta/hi) | ✅ |
-| 2 | Notification listener + log-only mode + Debug screen | ⏳ |
-| 3 | Parser engine + rules JSON + tests | ⏳ |
-| 4 | Room DB + dedup + repository | ⏳ |
-| 5 | Announcer (TTS, chime, Tamil/Hindi/English) | ⏳ |
-| 6 | Full UI | ⏳ |
-| 7 | Reliability (boot, rebind, battery, autostart, health) | ⏳ |
-| 8 | SMS backup (`full` flavor) | ⏳ |
-| 9 | Polish & release | ⏳ |
+| 2 | Notification listener + log-only mode + Debug screen | ✅ |
+| 3 | Parser engine + rules JSON + tests | ✅ |
+| 4 | Room DB + dedup + repository | ✅ |
+| 5 | Announcer (TTS, chime, Tamil/Hindi/English) | ✅ |
+| 6 | Full UI (Settings, History, CSV export, 7-day chart) | ✅ |
+| 7 | Reliability (boot, rebind, battery, autostart, health) | ✅ |
+| 8 | SMS backup (`full` flavor) | ✅ |
+| 9 | Polish & release (icon, R8, signing, Play docs) | ✅ |

@@ -26,7 +26,15 @@ import com.kuralpay.ui.dashboard.DashboardScreen
 import com.kuralpay.ui.debug.DebugScreen
 import com.kuralpay.ui.history.HistoryScreen
 import com.kuralpay.ui.onboarding.OnboardingScreen
+import com.kuralpay.ui.settings.AboutScreen
+import com.kuralpay.ui.settings.AppsSettingsScreen
+import com.kuralpay.ui.settings.FilterSettingsScreen
+import com.kuralpay.ui.settings.PrivacySettingsScreen
+import com.kuralpay.ui.settings.ReliabilitySettingsScreen
 import com.kuralpay.ui.settings.SettingsScreen
+import com.kuralpay.ui.settings.SettingsSection
+import com.kuralpay.ui.settings.SmsSettingsScreen
+import com.kuralpay.ui.settings.VoiceSettingsScreen
 
 /**
  * Root composable: owns the NavController, the bottom navigation bar and the nav graph.
@@ -73,7 +81,33 @@ fun KuralPayRoot(
             }
             composable<DashboardRoute> { DashboardScreen() }
             composable<HistoryRoute> { HistoryScreen() }
-            composable<SettingsRoute> { SettingsScreen() }
+            composable<SettingsRoute> {
+                SettingsScreen(
+                    onOpen = { section ->
+                        navController.navigate(
+                            when (section) {
+                                SettingsSection.VOICE -> SettingsVoiceRoute
+                                SettingsSection.FILTERS -> SettingsFiltersRoute
+                                SettingsSection.APPS -> SettingsAppsRoute
+                                SettingsSection.RELIABILITY -> SettingsReliabilityRoute
+                                SettingsSection.SMS -> SettingsSmsRoute
+                                SettingsSection.ABOUT -> SettingsAboutRoute
+                                SettingsSection.PRIVACY -> SettingsPrivacyRoute
+                            },
+                        )
+                    },
+                )
+            }
+            val back: () -> Unit = { navController.popBackStack() }
+            composable<SettingsVoiceRoute> { VoiceSettingsScreen(onBack = back) }
+            composable<SettingsFiltersRoute> { FilterSettingsScreen(onBack = back) }
+            composable<SettingsAppsRoute> { AppsSettingsScreen(onBack = back) }
+            composable<SettingsPrivacyRoute> { PrivacySettingsScreen(onBack = back) }
+            composable<SettingsReliabilityRoute> { ReliabilitySettingsScreen(onBack = back) }
+            composable<SettingsAboutRoute> { AboutScreen(onBack = back) }
+            if (BuildConfig.SMS_SUPPORTED) {
+                composable<SettingsSmsRoute> { SmsSettingsScreen(onBack = back) }
+            }
             if (BuildConfig.DEBUG) {
                 composable<DebugRoute> { DebugScreen() }
             }

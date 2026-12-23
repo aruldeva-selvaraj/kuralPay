@@ -66,8 +66,13 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            // R8: shrink, optimise and obfuscate code; remove unused resources.
+            // Rules and their reasons: proguard-rules.pro.
             isMinifyEnabled = true
             isShrinkResources = true
+            // Explicit, so a later edit can't accidentally ship a debuggable release.
+            isDebuggable = false
+            isJniDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -104,7 +109,13 @@ android {
     }
 
     packaging {
-        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // Coroutines debug-agent data and Kotlin build metadata: not needed at runtime,
+            // and they describe the build toolchain to anyone unpacking the APK.
+            excludes += "DebugProbesKt.bin"
+            excludes += "kotlin-tooling-metadata.json"
+        }
     }
 }
 

@@ -104,6 +104,8 @@
     <string name="settings_repeat_desc">ஒவ்வொரு அறிவிப்பையும் இரண்டு முறை சொல்லும்</string>
     <string name="settings_say_app">செயலியின் பெயரைச் சொல்</string>
     <string name="settings_say_app_desc">உதாரணம்: \"… Google Pay மூலம் …\"</string>
+    <string name="settings_pause_media">பாடல், வீடியோவை நிறுத்து</string>
+    <string name="settings_pause_media_desc">கட்டண அறிவிப்பின்போது பாடல் அல்லது வீடியோவை நிறுத்தி, பிறகு தொடரும். அணைத்தால் ஒலி மட்டும் குறைக்கப்படும்.</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">குறைந்தபட்சத் தொகை</string>

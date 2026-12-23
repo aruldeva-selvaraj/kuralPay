@@ -15,7 +15,8 @@ sideloading and must **never** be uploaded to Play.
 | Internet / data collection | ❌ No `INTERNET` permission; no SDKs |
 | Sensitive access without disclosure | ✅ Prominent disclosure dialog with explicit **Agree** before *every* path to notification access (onboarding, Dashboard, Settings) |
 | Outdated target API | ✅ `targetSdk 36` (check Play Console → *Policy status* for the current requirement before each release) |
-| Third-party brands in metadata (impersonation) | ✅ Listing uses generic wording + "not affiliated" disclaimer; no third-party logos |
+| Third-party brands in metadata (impersonation) | ✅ Listing uses generic wording + "not affiliated" disclaimer; no third-party logos bundled. App icons shown in the payment list come from the phone at runtime, and screenshots must avoid them (section 2) |
+| Debug / test tools in production | ✅ Debug tab and test tools removed; raw-notification recording forced off |
 
 > **Honest note:** no one can guarantee approval. Play review is partly human and policies change.
 > The above removes every known trigger. If a reviewer asks a question, answer with the
@@ -55,12 +56,13 @@ Hear every UPI payment you receive, spoken aloud in Tamil, Hindi or English.
 
 **Full description:**
 
-> Kural Pay turns your phone into a payment soundbox. When money arrives in your UPI or bank app,
+> Kural Pay turns your phone into a payment speaker. When money arrives in your UPI or bank app,
 > Kural Pay reads the payment notification and announces it out loud with the sender's name and amount:
 > "Ramesh அவர்களிடமிருந்து 500 ரூபாய் வந்துள்ளது".
 >
 > • Voice announcements in Tamil, Hindi or English
-> • Works with popular UPI payment apps and bank apps that show payment notifications. You choose which apps
+> • Works with popular personal and business UPI apps and bank apps that show payment notifications. You choose which apps
+> • Pauses your music or video while it announces, then continues it
 > • Never announces the same payment twice
 > • Today's total, 7-day chart, searchable history and CSV export
 > • Quiet hours, minimum amount, volume boost and speaking speed
@@ -73,13 +75,19 @@ Hear every UPI payment you receive, spoken aloud in Tamil, Hindi or English.
 > Kural Pay is an independent app. It is not affiliated with, endorsed by or sponsored by NPCI or any
 > bank or payment app.
 
-**Category:** Finance. **Contact email:** required. **Privacy policy URL:** host
+**Category:** Business (the app is a shop-counter payment speaker). Finance also fits, but
+Business avoids being grouped with loan and banking apps that get extra review in India.
+**Contact email:** required. **Privacy policy URL:** host
 [`docs/PRIVACY_POLICY.md`](PRIVACY_POLICY.md) (GitHub Pages / Google Sites) after adding the email.
 
 **Graphics:** 512×512 icon, 1024×500 feature graphic, and 2–8 screenshots.
 - Use **made-up names** ("Ramesh", "Priya") in screenshots, never real people's payments.
-- **No third-party logos or app icons** in any graphic. In History screenshots, prefer showing
-  the "All" filter rather than a chip that names another company's app.
+- **No third-party logos or app icons** in any graphic. ⚠️ The Dashboard and History now show
+  each payment app's real icon. Take screenshots on a phone or emulator **without** those apps
+  installed, so the rows show the payer's initial instead.
+- Don't screenshot the first onboarding page (it names GPay, PhonePe, Paytm and BHIM) or the
+  Settings → UPI apps list (it shows their names).
+- In History screenshots, show the "All" filter rather than a chip that names another company's app.
 
 ## 3. App content declarations
 
@@ -99,6 +107,8 @@ Play counts data as "collected" only if it leaves the device. Kural Pay has no i
 | **Notification listener** (`BIND_NOTIFICATION_LISTENER_SERVICE`) | Core and only function: detect incoming payments from the user-selected payment apps' notifications and announce them aloud. A prominent in-app disclosure with an explicit **Agree** button is shown before the user is sent to the system screen. Notifications from other apps are discarded without being stored. Nothing leaves the device (no `INTERNET` permission). |
 | `RECEIVE_BOOT_COMPLETED` | Reconnect the notification listener and prepare text-to-speech after a reboot so announcements keep working. |
 | `POST_NOTIFICATIONS` | Optional, user-enabled "Kural Pay is listening" status notification. |
+| `<queries>` launcher intent (package visibility) | Lists the user's installed payment and bank apps so they can choose which ones to listen to, and shows each app's own icon next to its payments. On-device only; not `QUERY_ALL_PACKAGES`. |
+| Audio focus (pausing other apps' media) | Standard `AUDIOFOCUS_GAIN_TRANSIENT` during an announcement so it can be heard; user can switch it off. |
 
 ### Other forms
 - **Ads:** No.
@@ -108,13 +118,28 @@ Play counts data as "collected" only if it leaves the device. Kural Pay has no i
   It only reads payment notifications on the device.
 - **Government / news / health:** No.
 
-## 4. Pre-launch checklist
+## 4. Before production: account requirements
+
+- **New personal developer accounts** must run a **closed test with at least 12 testers opted in
+  for 14 days in a row** before Play lets you apply for production. Start this early (family,
+  friends, other shop owners). Organisation accounts are exempt.
+- **16 KB memory pages:** apps targeting Android 15+ must support 16 KB pages. Kural Pay has no
+  native code of its own; confirm with Android Studio → *Build → Analyze APK* that the bundle has
+  no `lib/` folder, or that any `.so` files there are 16 KB-aligned.
+
+## 5. Pre-launch checklist
 
 - [ ] `gradlew.bat test` passes
 - [ ] Merged manifest (`playRelease`) has no SMS, battery-exemption, `INTERNET` or `QUERY_ALL_PACKAGES` permission
 - [ ] Release build on a real phone: the disclosure dialog appears before notification access, from onboarding **and** from the Dashboard card
 - [ ] A real ₹1 payment is announced, with the paying app's icon in the list
 - [ ] Reboot test: payment announced without opening the app
-- [ ] Listing text and graphics contain no third-party brand names or logos
+- [ ] Listing text and graphics contain no third-party brand names or logos (screenshots taken
+      without payment apps installed, so no real app icons appear)
+- [ ] Bottom bar shows only Dashboard · History · Settings (no Debug)
+- [ ] **Release build tested on a phone** (`installPlayRelease`): R8 obfuscation only applies to
+      release, so check that payments are announced, History opens and settings survive an app update
+- [ ] `app/build/outputs/mapping/playRelease/mapping.txt` saved privately for this `versionCode`
+- [ ] Closed test: 12+ testers for 14 days (new personal accounts only)
 - [ ] Privacy policy hosted, contact email filled in
 - [ ] `versionCode` increased

@@ -134,6 +134,13 @@ fun VoiceSettingsScreen(
                 onCheckedChange = viewModel::setSayAppName,
                 enabled = s.announcementsEnabled,
             )
+            SwitchRow(
+                title = stringResource(R.string.settings_pause_media),
+                description = stringResource(R.string.settings_pause_media_desc),
+                checked = s.pauseMediaDuringAnnouncement,
+                onCheckedChange = viewModel::setPauseMedia,
+                enabled = s.announcementsEnabled,
+            )
 
             Button(
                 onClick = viewModel::testVoice,

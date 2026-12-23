@@ -7,7 +7,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Android 13+: needed for the debug test notification now, and the optional status notification later. -->
+    <!-- Android 13+: only for the optional, user-enabled "Kural Pay is listening" status notification. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Rebind the listener and warm up TTS after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -15,7 +15,8 @@
          only the sideloaded "full" flavor declares it (src/full/AndroidManifest.xml). -->
 
     <!-- Android 11+ package visibility: lets Settings > UPI apps list launcher apps
-         (to show "Not installed" and to add bank apps) without QUERY_ALL_PACKAGES. -->
+         (to show "Not installed" and to add bank apps) and show each payment app's own
+         icon in the payment list, without QUERY_ALL_PACKAGES. On-device only. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />

@@ -35,7 +35,8 @@ sealed interface VoiceStatus {
 
 /**
  * Speaks payments out loud, one at a time:
- * audio focus + volume boost -> chime -> sentence (x repeat count) -> restore.
+ * wait for the payment app's own alert -> audio focus + volume boost -> chime
+ * -> sentence (x repeat count) -> restore.
  *
  * Requests go through a single queue consumed by one coroutine, so two payments
  * arriving together are announced back to back, never on top of each other.
@@ -106,17 +107,34 @@ class Announcer @Inject constructor(
             Request.Test -> samplePayment()
         }
 
-        audio.withFocusAndVolume(settings.volumeBoostPercent) {
+        // A new payment's notification arrives together with the payment app's own sound
+        // (GPay Business and PhonePe Business may also speak). Let that finish first.
+        if (request is Request.ForPayment) audio.awaitOtherAlertsFinished()
+
+        var spoken = false
+        audio.withFocusAndVolume(settings.volumeBoostPercent, settings.pauseMediaDuringAnnouncement) {
             chime.play()
             if (spokenLanguage != null) {
                 val text = sentenceFor(payment, spokenLanguage, settings)
-                repeat(settings.repeatCount.coerceIn(1, 2)) { tts.speak(text, settings.speechRate, settings.pitch) }
+                repeat(settings.repeatCount.coerceIn(1, 2)) {
+                    if (speakWithRetry(text, settings) != SpeakResult.FAILED) spoken = true
+                }
             }
         }
 
-        if (request is Request.ForPayment && payment.id > 0) {
+        // "Announced" in History means the voice really played, not just that we tried.
+        if (request is Request.ForPayment && payment.id > 0 && spoken) {
             paymentRepository.markAnnounced(payment.id)
         }
+    }
+
+    /** One retry after a failure: the engine is re-created on errors, so a second try usually works. */
+    private suspend fun speakWithRetry(text: String, settings: Settings): SpeakResult {
+        val first = tts.speak(text, settings.speechRate, settings.pitch)
+        if (first != SpeakResult.FAILED) return first
+        Log.w(TAG, "Speech failed; retrying once")
+        tts.prepare(settings.language)
+        return tts.speak(text, settings.speechRate, settings.pitch)
     }
 
     /** @return the language that will actually be spoken (null = none) and the resulting status. */

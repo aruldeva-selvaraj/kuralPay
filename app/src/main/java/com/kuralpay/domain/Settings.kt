@@ -20,6 +20,8 @@ data class Settings(
     val volumeBoostPercent: Int = 0,
     val repeatCount: Int = 1,
     val sayAppName: Boolean = false,
+    /** Pause songs/videos during an announcement and resume them after (false = only lower them). */
+    val pauseMediaDuringAnnouncement: Boolean = true,
     val minimumAmount: Int = 0,
     val quietHoursEnabled: Boolean = false,
     val quietStartMinutes: Int = 22 * 60,

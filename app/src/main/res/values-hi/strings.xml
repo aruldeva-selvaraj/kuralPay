@@ -104,6 +104,8 @@
     <string name="settings_repeat_desc">हर घोषणा दो बार बोलें</string>
     <string name="settings_say_app">ऐप का नाम बोलें</string>
     <string name="settings_say_app_desc">उदाहरण: \"… Google Pay पर …\"</string>
+    <string name="settings_pause_media">गाने और वीडियो रोकें</string>
+    <string name="settings_pause_media_desc">भुगतान की घोषणा के दौरान गाना या वीडियो रोकें, फिर दोबारा चलाएँ। बंद होने पर सिर्फ़ आवाज़ धीमी होगी।</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">न्यूनतम राशि</string>

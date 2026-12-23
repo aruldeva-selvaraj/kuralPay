@@ -7,9 +7,12 @@ what the app accesses and what it does with it. **In short: everything stays on 
 
 ## What the app reads
 
-- **Notifications from UPI apps you choose** (for example Google Pay, PhonePe, Paytm, BHIM, and
+- **Notifications from UPI apps you choose** (for example personal and business UPI apps, and
   bank apps you add). Kural Pay uses Android's notification access only to detect money you
   receive. Notifications from other apps are ignored and not stored.
+- **The list of apps installed on your phone**, read on the phone only: to show which payment
+  apps are installed, to let you add a bank app, and to show each payment app's own icon next to
+  its payments. Only the apps you turn on are saved, as part of your settings.
 - **Bank SMS (optional, only in the sideloaded "full" version, off by default).** If you turn it
   on, Kural Pay checks SMS from bank sender IDs (such as `AX-HDFCBK`) for money received. SMS
   from people and other senders are ignored and never stored. The Google Play version cannot
@@ -20,6 +23,11 @@ what the app accesses and what it does with it. **In short: everything stays on 
 For each payment it detects: amount, sender name, UPI ID, UPI reference number, source app, time,
 and the notification or SMS text. This is stored **only in the app's private storage on your
 phone**. Your settings (voice language, filters, chosen apps) are stored the same way.
+
+## Sound and other apps
+
+While a payment is being announced, Kural Pay may ask Android to pause music or video playing in
+other apps (you can switch this off in Settings → Voice). It does not read what you are playing.
 
 ## What the app shares
 

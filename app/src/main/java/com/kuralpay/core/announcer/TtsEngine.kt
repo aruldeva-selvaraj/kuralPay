@@ -18,6 +18,18 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** Outcome of one [TtsEngine.speak] call. */
+enum class SpeakResult {
+    /** The sentence was played to the end. */
+    DONE,
+
+    /** It could not be played (engine error, stopped). Safe to retry. */
+    FAILED,
+
+    /** Accepted but no completion within the timeout. It may still play, so don't retry. */
+    TIMED_OUT,
+}
+
 /**
  * Coroutine wrapper around Android [TextToSpeech].
  *
@@ -31,20 +43,22 @@ class TtsEngine @Inject constructor(
 ) {
     private val lock = Mutex()
     private var tts: TextToSpeech? = null
-    private val pending = ConcurrentHashMap<String, CompletableDeferred<Unit>>()
+
+    /** Completes with true when an utterance finished playing, false when it failed or was stopped. */
+    private val pending = ConcurrentHashMap<String, CompletableDeferred<Boolean>>()
 
     private val progressListener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) = Unit
-        override fun onDone(utteranceId: String?) = finish(utteranceId)
+        override fun onDone(utteranceId: String?) = finish(utteranceId, played = true)
 
         @Deprecated("Deprecated in Java")
-        override fun onError(utteranceId: String?) = finish(utteranceId)
-        override fun onError(utteranceId: String?, errorCode: Int) = finish(utteranceId)
-        override fun onStop(utteranceId: String?, interrupted: Boolean) = finish(utteranceId)
+        override fun onError(utteranceId: String?) = finish(utteranceId, played = false)
+        override fun onError(utteranceId: String?, errorCode: Int) = finish(utteranceId, played = false)
+        override fun onStop(utteranceId: String?, interrupted: Boolean) = finish(utteranceId, played = false)
     }
 
-    private fun finish(utteranceId: String?) {
-        utteranceId?.let { pending.remove(it)?.complete(Unit) }
+    private fun finish(utteranceId: String?, played: Boolean) {
+        utteranceId?.let { pending.remove(it)?.complete(played) }
     }
 
     /**
@@ -60,26 +74,35 @@ class TtsEngine @Inject constructor(
         return null
     }
 
-    /** Speaks [text] and suspends until done. @return false if it couldn't be spoken. */
-    suspend fun speak(text: String, rate: Float, pitch: Float): Boolean {
-        val engine = engine() ?: return false
+    /** Speaks [text] and suspends until it has played, failed or timed out. */
+    suspend fun speak(text: String, rate: Float, pitch: Float): SpeakResult {
+        val engine = engine() ?: return SpeakResult.FAILED
         engine.setSpeechRate(rate.coerceIn(0.5f, 2.0f))
         engine.setPitch(pitch.coerceIn(0.5f, 2.0f))
 
         val id = UUID.randomUUID().toString()
-        val done = CompletableDeferred<Unit>()
+        val done = CompletableDeferred<Boolean>()
         pending[id] = done
         val result = engine.speak(text, TextToSpeech.QUEUE_ADD, null, id)
         if (result != TextToSpeech.SUCCESS) {
             pending.remove(id)
             Log.w(TAG, "speak() returned $result; resetting engine")
             reset()
-            return false
+            return SpeakResult.FAILED
         }
-        val finished = withTimeoutOrNull(SPEAK_TIMEOUT_MS) { done.await() } != null
+        val played = withTimeoutOrNull(SPEAK_TIMEOUT_MS) { done.await() }
         pending.remove(id)
-        if (!finished) Log.w(TAG, "Utterance timed out")
-        return finished
+        return when (played) {
+            true -> SpeakResult.DONE
+            false -> {
+                Log.w(TAG, "Utterance failed or was stopped")
+                SpeakResult.FAILED
+            }
+            null -> {
+                Log.w(TAG, "Utterance timed out")
+                SpeakResult.TIMED_OUT
+            }
+        }
     }
 
     private fun setLanguage(engine: TextToSpeech, language: VoiceLanguage): Boolean {
@@ -110,7 +133,7 @@ class TtsEngine @Inject constructor(
     private suspend fun reset() = lock.withLock {
         runCatching { tts?.shutdown() }
         tts = null
-        pending.values.forEach { it.complete(Unit) }
+        pending.values.forEach { it.complete(false) }
         pending.clear()
     }
 

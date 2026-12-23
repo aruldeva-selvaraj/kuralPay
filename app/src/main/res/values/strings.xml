@@ -111,6 +111,8 @@
     <string name="settings_repeat_desc">Say each announcement two times</string>
     <string name="settings_say_app">Say the app name</string>
     <string name="settings_say_app_desc">For example \"… on Google Pay\"</string>
+    <string name="settings_pause_media">Pause songs and videos</string>
+    <string name="settings_pause_media_desc">Pause music or video while a payment is announced, then continue it. When off, the music is only turned down.</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">Minimum amount</string>

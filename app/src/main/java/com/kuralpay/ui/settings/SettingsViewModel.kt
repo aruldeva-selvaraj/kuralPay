@@ -46,6 +46,7 @@ class SettingsViewModel @Inject constructor(
     fun setVolumeBoost(value: Int) = save { setVolumeBoostPercent(value) }
     fun setRepeatTwice(value: Boolean) = save { setRepeatCount(if (value) 2 else 1) }
     fun setSayAppName(value: Boolean) = save { setSayAppName(value) }
+    fun setPauseMedia(value: Boolean) = save { setPauseMedia(value) }
     fun testVoice() = announcer.test()
     fun checkVoice() {
         viewModelScope.launch { announcer.checkVoice() }

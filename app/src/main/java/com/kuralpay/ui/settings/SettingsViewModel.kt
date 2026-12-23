@@ -3,6 +3,8 @@ package com.kuralpay.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kuralpay.core.announcer.Announcer
+import com.kuralpay.core.announcer.AudioController
+import com.kuralpay.core.announcer.AudioOutputDevice
 import com.kuralpay.core.announcer.VoiceStatus
 import com.kuralpay.data.prefs.SettingsRepository
 import com.kuralpay.data.repo.PaymentRepository
@@ -21,6 +23,7 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val paymentRepository: PaymentRepository,
     private val announcer: Announcer,
+    audio: AudioController,
 ) : ViewModel() {
 
     /** Null until loaded, so controls never flash default values. */
@@ -28,6 +31,10 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val voiceStatus: StateFlow<VoiceStatus> = announcer.voiceStatus
+
+    /** Where announcements play right now; updates when a Bluetooth speaker connects or disconnects. */
+    val audioOutput: StateFlow<AudioOutputDevice?> = audio.outputChanges()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private fun save(block: suspend SettingsRepository.() -> Unit) {
         viewModelScope.launch { settingsRepository.block() }
@@ -47,6 +54,7 @@ class SettingsViewModel @Inject constructor(
     fun setRepeatTwice(value: Boolean) = save { setRepeatCount(if (value) 2 else 1) }
     fun setSayAppName(value: Boolean) = save { setSayAppName(value) }
     fun setPauseMedia(value: Boolean) = save { setPauseMedia(value) }
+    fun setWakeBluetoothSpeaker(value: Boolean) = save { setWakeBluetoothSpeaker(value) }
     fun testVoice() = announcer.test()
     fun checkVoice() {
         viewModelScope.launch { announcer.checkVoice() }

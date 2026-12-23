@@ -2,6 +2,7 @@ package com.kuralpay.ui.history
 
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.StringRes
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -10,11 +11,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
@@ -47,6 +50,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,17 +61,60 @@ import androidx.paging.compose.itemKey
 import com.kuralpay.BuildConfig
 import com.kuralpay.R
 import com.kuralpay.core.time.DayBoundaries
+import com.kuralpay.domain.AmountSearch
+import com.kuralpay.domain.SearchField
 import com.kuralpay.domain.SourceApp
 import com.kuralpay.ui.components.EmptyState
 import com.kuralpay.ui.components.KuralScreenScaffold
 import com.kuralpay.ui.components.PaymentRow
+import com.kuralpay.ui.components.formatRupees
 
 /** App chips; Bank SMS only in the "full" flavor, which has the SMS source. */
 private val filterApps = SourceApp.entries.filter { it != SourceApp.BANK_SMS || BuildConfig.SMS_SUPPORTED }
 
+private val datePresets = listOf(
+    DatePreset.TODAY to R.string.history_today,
+    DatePreset.YESTERDAY to R.string.history_yesterday,
+    DatePreset.LAST_7_DAYS to R.string.history_last_7_days,
+    DatePreset.THIS_MONTH to R.string.history_this_month,
+)
+
+@StringRes
+private fun SearchField.labelRes(): Int = when (this) {
+    SearchField.ALL -> R.string.history_field_all
+    SearchField.NAME -> R.string.history_field_name
+    SearchField.UPI_ID -> R.string.history_field_upi
+    SearchField.AMOUNT -> R.string.history_field_amount
+    SearchField.REFERENCE -> R.string.history_field_ref
+}
+
+@StringRes
+private fun SearchField.placeholderRes(): Int = when (this) {
+    SearchField.ALL -> R.string.history_search
+    SearchField.NAME -> R.string.history_search_name
+    SearchField.UPI_ID -> R.string.history_search_upi
+    SearchField.AMOUNT -> R.string.history_search_amount
+    SearchField.REFERENCE -> R.string.history_search_ref
+}
+
+/** One horizontally scrolling row of filter chips. */
+@Composable
+private fun ChipRow(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
+}
+
 @Composable
 fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
     val search by viewModel.search.collectAsStateWithLifecycle()
+    val field by viewModel.field.collectAsStateWithLifecycle()
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
     val apps by viewModel.apps.collectAsStateWithLifecycle()
     val range by viewModel.range.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
@@ -100,10 +148,11 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
                 .fillMaxSize()
                 .padding(padding),
         ) {
+            val amountInvalid = field == SearchField.AMOUNT && search.isNotBlank() && AmountSearch.parse(search) == null
             OutlinedTextField(
                 value = search,
                 onValueChange = viewModel::onSearchChange,
-                placeholder = { Text(stringResource(R.string.history_search)) },
+                placeholder = { Text(stringResource(field.placeholderRes())) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (search.isNotEmpty()) {
@@ -112,27 +161,57 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
                         }
                     }
                 },
+                isError = amountInvalid,
+                supportingText = if (amountInvalid) {
+                    { Text(stringResource(R.string.history_amount_invalid)) }
+                } else {
+                    null
+                },
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = when (field) {
+                        SearchField.AMOUNT -> KeyboardType.Decimal
+                        SearchField.REFERENCE -> KeyboardType.Number
+                        SearchField.UPI_ID -> KeyboardType.Email // shows "@" on the keyboard
+                        else -> KeyboardType.Text
+                    },
+                    imeAction = ImeAction.Search,
+                ),
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
-            Row(
-                modifier = Modifier
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val dateLabel = range?.let {
+            // What to search in.
+            ChipRow {
+                SearchField.entries.forEach { f ->
+                    FilterChip(
+                        selected = field == f,
+                        onClick = { viewModel.setField(f) },
+                        label = { Text(stringResource(f.labelRes())) },
+                    )
+                }
+            }
+
+            // When: quick chips + calendar.
+            ChipRow {
+                datePresets.forEach { (preset, labelRes) ->
+                    FilterChip(
+                        selected = range?.preset == preset,
+                        onClick = { viewModel.togglePreset(preset) },
+                        label = { Text(stringResource(labelRes)) },
+                    )
+                }
+                val custom = range?.takeIf { it.preset == DatePreset.CUSTOM }
+                val dateLabel = custom?.let {
                     DateUtils.formatDateRange(context, it.from, it.to, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH)
-                } ?: stringResource(R.string.history_all_dates)
+                } ?: stringResource(R.string.history_pick_dates)
                 FilterChip(
-                    selected = range != null,
+                    selected = custom != null,
                     onClick = { pickingDates = true },
                     label = { Text(dateLabel) },
                     leadingIcon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
-                    trailingIcon = if (range != null) {
+                    trailingIcon = if (custom != null) {
                         {
                             Icon(
                                 Icons.Filled.Close,
@@ -144,6 +223,10 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
                         null
                     },
                 )
+            }
+
+            // Which app.
+            ChipRow {
                 filterApps.forEach { app ->
                     FilterChip(
                         selected = app in apps,
@@ -156,6 +239,14 @@ fun HistoryScreen(viewModel: HistoryViewModel = hiltViewModel()) {
             }
 
             val filtered = search.isNotBlank() || apps.isNotEmpty() || range != null
+            val totals = summary
+            if (filtered && totals != null && totals.count > 0) {
+                Text(
+                    text = stringResource(R.string.history_results_summary, totals.count, formatRupees(totals.total)),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                )
+            }
             val refresh = items.loadState.refresh
             when {
                 refresh is LoadState.Loading && items.itemCount == 0 -> Box(

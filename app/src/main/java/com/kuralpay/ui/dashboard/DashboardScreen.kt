@@ -35,8 +35,11 @@ import com.kuralpay.R
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.filled.BatteryAlert
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.ui.Alignment
 import com.kuralpay.core.announcer.VoiceStatus
+import com.kuralpay.core.billing.AccessState
 import com.kuralpay.core.oem.BatteryOptimization
 import com.kuralpay.ui.components.VoiceStatusBanner
 import com.kuralpay.core.listener.ListenerHealth
@@ -51,7 +54,10 @@ import com.kuralpay.ui.components.formatRupees
 import com.kuralpay.ui.theme.KuralPayTheme
 
 @Composable
-fun DashboardScreen(viewModel: DashboardViewModel = hiltViewModel()) {
+fun DashboardScreen(
+    onOpenPro: () -> Unit = {},
+    viewModel: DashboardViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val accessRequest = rememberNotificationAccessRequest()
@@ -69,7 +75,58 @@ fun DashboardScreen(viewModel: DashboardViewModel = hiltViewModel()) {
         },
         onFixBattery = { BatteryOptimization.request(context) },
         onTestAnnouncement = viewModel::testAnnouncement,
+        onOpenPro = onOpenPro,
     )
+}
+
+/**
+ * Trial / subscription reminder, shown only when [showReminder] (not in the first week of the
+ * trial, never for Pro), so the Dashboard isn't nagging; red once announcements are paused.
+ */
+@Composable
+private fun AccessCard(access: AccessState, onOpen: () -> Unit) {
+    val (text, warning) = when (access) {
+        is AccessState.Trial ->
+            pluralStringResource(R.plurals.dashboard_trial_left, access.daysLeft, access.daysLeft) to false
+        AccessState.Pending -> stringResource(R.string.pro_pending_title) to false
+        AccessState.Expired -> stringResource(R.string.dashboard_trial_ended) to true
+        is AccessState.Pro, AccessState.Unlimited -> return
+    }
+    val container = if (warning) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer
+    val content = if (warning) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer
+    Card(
+        onClick = onOpen,
+        colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                if (warning) Icons.Filled.Lock else Icons.Filled.WorkspacePremium,
+                contentDescription = null,
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.dashboard_trial_action), style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+/** The trial reminder appears for the last week of the 14-day trial. */
+private const val TRIAL_REMINDER_DAYS = 7
+
+private fun AccessState.showReminder(): Boolean = when (this) {
+    is AccessState.Trial -> daysLeft <= TRIAL_REMINDER_DAYS
+    AccessState.Pending, AccessState.Expired -> true
+    is AccessState.Pro, AccessState.Unlimited -> false
 }
 
 @Composable
@@ -106,6 +163,7 @@ private fun DashboardContent(
     onFixListener: (ListenerStatus) -> Unit,
     onFixBattery: () -> Unit,
     onTestAnnouncement: () -> Unit,
+    onOpenPro: () -> Unit,
 ) {
     KuralScreenScaffold(
         title = stringResource(R.string.app_name),
@@ -124,6 +182,9 @@ private fun DashboardContent(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            state.access?.takeIf { it.showReminder() }?.let { access ->
+                item { AccessCard(access, onOpen = onOpenPro) }
+            }
             state.health?.let { health ->
                 item { ListenerHealthCard(health = health, onFix = { onFixListener(health.status) }) }
             }
@@ -201,6 +262,7 @@ private fun DashboardPreview() {
             onFixListener = {},
             onFixBattery = {},
             onTestAnnouncement = {},
+            onOpenPro = {},
         )
     }
 }

@@ -4,6 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kuralpay.core.announcer.Announcer
 import com.kuralpay.core.announcer.VoiceStatus
+import com.kuralpay.core.billing.AccessRepository
+import com.kuralpay.core.billing.AccessState
+import com.kuralpay.core.billing.BillingManager
 import com.kuralpay.core.listener.ListenerHealth
 import com.kuralpay.core.listener.ListenerHealthMonitor
 import com.kuralpay.core.oem.SystemChecks
@@ -33,6 +36,8 @@ data class DashboardUiState(
     val todayPayments: List<Payment> = emptyList(),
     /** Last 7 local days, oldest first, zero-filled. */
     val week: List<DayTotal> = emptyList(),
+    /** Trial / Pro state; null until loaded. */
+    val access: AccessState? = null,
 )
 
 private data class TodayData(val summary: TodaySummary, val payments: List<Payment>, val week: List<DayTotal>)
@@ -44,6 +49,8 @@ class DashboardViewModel @Inject constructor(
     private val healthMonitor: ListenerHealthMonitor,
     private val announcer: Announcer,
     private val systemChecks: SystemChecks,
+    private val billing: BillingManager,
+    accessRepository: AccessRepository,
     paymentRepository: PaymentRepository,
     time: TimeSource,
 ) : ViewModel() {
@@ -62,7 +69,8 @@ class DashboardViewModel @Inject constructor(
             announcer.voiceStatus,
             systemChecks.batteryUnrestricted,
             today,
-        ) { health, voice, battery, data ->
+            accessRepository.access,
+        ) { health, voice, battery, data, access ->
             DashboardUiState(
                 health = health,
                 voiceStatus = voice,
@@ -70,6 +78,7 @@ class DashboardViewModel @Inject constructor(
                 summary = data.summary,
                 todayPayments = data.payments,
                 week = data.week,
+                access = access,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DashboardUiState())
 
@@ -78,6 +87,7 @@ class DashboardViewModel @Inject constructor(
         healthMonitor.refresh()
         systemChecks.refresh()
         viewModelScope.launch { announcer.checkVoice() }
+        viewModelScope.launch { billing.refresh() }
     }
 
     fun reconnect() = healthMonitor.reconnect()

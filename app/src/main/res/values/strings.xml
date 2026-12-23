@@ -31,10 +31,9 @@
     <string name="onboarding_autostart_body">Some phones (Xiaomi, Oppo, Vivo, Realme, Samsung) stop background apps. We\'ll show you the exact setting for your phone.</string>
     <string name="onboarding_access_button">Open notification access</string>
     <string name="access_disclosure_title">Allow Kural Pay to read payment notifications?</string>
-    <string name="access_disclosure_text">To announce payments, Kural Pay needs notification access.\n\nWhat it reads: notifications from the UPI and bank apps you turn on in Settings › UPI apps. From payment notifications it keeps the amount, sender name, UPI ID, reference number and the notification text.\n\nWhy: to speak each payment aloud and show your payment history.\n\nWhere it goes: nowhere. Everything stays on this phone. Kural Pay has no internet permission and never shares or uploads your data. Notifications from other apps are ignored and not stored.\n\nYou can turn this off at any time in your phone\'s notification access settings.</string>
+    <string name="access_disclosure_text">To announce payments, Kural Pay needs notification access.\n\nWhat it reads: notifications from the UPI and bank apps you turn on in Settings › UPI apps. From payment notifications it keeps the amount, sender name, UPI ID, reference number and the notification text.\n\nWhy: to speak each payment aloud and show your payment history.\n\nWhere it goes: nowhere. Everything stays on this phone. Kural Pay has no servers, ads or analytics, and never shares or uploads your data. Notifications from other apps are ignored and not stored.\n\nYou can turn this off at any time in your phone\'s notification access settings.</string>
     <string name="action_agree_continue">Agree and continue</string>
-    <string name="action_not_now">Not now</string>
-    <string name="onboarding_access_granted">Notification access granted</string>
+    <string name="action_not_now">Not now</string>    <string name="onboarding_access_granted">Notification access granted</string>
     <string name="onboarding_battery_button">Allow background use</string>
     <string name="onboarding_battery_done">Battery optimization is off for Kural Pay</string>
     <string name="onboarding_autostart_button">Show me how</string>
@@ -79,7 +78,20 @@
     <string name="history_empty_title">No history yet</string>
     <string name="history_empty_body">Every payment Kural Pay hears is saved here, on your phone only.</string>
     <string name="history_search">Search name, UPI ID, amount or UTR</string>
-    <string name="history_all_dates">All dates</string>
+    <string name="history_pick_dates">Pick dates</string>
+    <string name="history_last_7_days">Last 7 days</string>
+    <string name="history_this_month">This month</string>
+    <string name="history_field_all">All</string>
+    <string name="history_field_name">Name</string>
+    <string name="history_field_upi">UPI ID</string>
+    <string name="history_field_amount">Amount</string>
+    <string name="history_field_ref">Ref. no.</string>
+    <string name="history_search_name">Search sender name</string>
+    <string name="history_search_upi">Search UPI ID, e.g. ramesh@okaxis</string>
+    <string name="history_search_amount">Amount, e.g. 500 or 100-500</string>
+    <string name="history_search_ref">Search UPI reference number</string>
+    <string name="history_amount_invalid">Type an amount like 500, 499.50 or 100-500</string>
+    <string name="history_results_summary">Found %1$d · Total %2$s</string>
     <string name="history_export">Export CSV</string>
     <string name="history_export_done">Exported %1$d payments</string>
     <string name="history_export_failed">Export failed</string>
@@ -113,6 +125,13 @@
     <string name="settings_say_app_desc">For example \"… on Google Pay\"</string>
     <string name="settings_pause_media">Pause songs and videos</string>
     <string name="settings_pause_media_desc">Pause music or video while a payment is announced, then continue it. When off, the music is only turned down.</string>
+    <string name="settings_output_title">Announcements play on</string>
+    <string name="output_phone">Phone speaker</string>
+    <string name="output_wired">Headphones or wired speaker</string>
+    <string name="output_bluetooth">Bluetooth · %1$s</string>
+    <string name="output_bluetooth_unnamed">Bluetooth speaker</string>
+    <string name="settings_bt_wake">Wake Bluetooth speaker first</string>
+    <string name="settings_bt_wake_desc">Bluetooth speakers go to sleep when quiet and can cut off the first second. Kural Pay wakes the speaker for about a second before the announcement. Keep the speaker switched on and paired.</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">Minimum amount</string>
@@ -172,7 +191,7 @@
     <string name="action_continue">Continue</string>
 
     <!-- Settings: privacy -->
-    <string name="privacy_policy_text">Kural Pay works entirely on this phone.\n\n• It reads notifications only from the UPI apps you turn on in Settings › UPI apps, and only to detect money you receive.\n• Payment details (amount, sender name, UPI ID, reference number and the notification text) are stored only in this app\'s private storage on this phone.\n• Kural Pay has no internet permission. Nothing is uploaded, shared or backed up to the cloud.\n• Uninstalling the app or using \"Clear payment history\" deletes the saved payments.</string>
+    <string name="privacy_policy_text">Kural Pay works entirely on this phone.\n\n• It reads notifications only from the UPI apps you turn on in Settings › UPI apps, and only to detect money you receive.\n• Payment details (amount, sender name, UPI ID, reference number and the notification text) are stored only in this app\'s private storage on this phone.\n• Kural Pay has no servers, ads or analytics. Your payment data is never uploaded, shared or backed up to the cloud. Only the Pro subscription check goes through Google Play.\n• Uninstalling the app or using \"Clear payment history\" deletes the saved payments.</string>
     <string name="settings_clear_history">Clear payment history</string>
     <string name="settings_clear_history_desc">Delete all saved payments from this phone</string>
     <string name="settings_clear_history_confirm">Delete all saved payments? This can\'t be undone.</string>
@@ -206,10 +225,48 @@
     <string name="about_f_sms_title">Bank SMS backup</string>
     <string name="about_f_sms_body">Optionally detects credits from bank SMS. Only official bank sender IDs are read, so a fake SMS from a person can\'t trigger an announcement.</string>
     <string name="about_f_private_title">Private by design</string>
-    <string name="about_f_private_body">No internet permission, no ads, no tracking. Your payments stay on this phone, and you can delete them at any time.</string>
+    <string name="about_f_private_body">No servers, no ads, no tracking. Your payments stay on this phone, and you can delete them at any time.</string>
     <string name="about_disclaimer">Kural Pay is an independent app. It is not affiliated with NPCI or any bank or payment app. It never makes payments and never asks for your UPI PIN or bank details.</string>
 
     <!-- Settings -->
+    <!-- Kural Pay Pro (trial + yearly subscription) -->
+    <string name="settings_section_pro">Kural Pay Pro</string>
+    <string name="settings_section_pro_desc">Free trial, subscription and promo codes</string>
+    <string name="pro_title">Kural Pay Pro</string>
+    <plurals name="pro_trial_days_left">
+        <item quantity="one">Free trial: %d day left</item>
+        <item quantity="other">Free trial: %d days left</item>
+    </plurals>
+    <string name="pro_trial_body">Everything works free during the trial. After it ends, payments are still saved in History, but only Pro announces them.</string>
+    <string name="pro_active_title">Kural Pay Pro is active</string>
+    <string name="pro_active_body">Thank you! Your subscription renews every year. Cancel any time in Google Play.</string>
+    <string name="pro_lifetime_title">Kural Pay Pro: free for life</string>
+    <string name="pro_lifetime_body">Unlocked with a promo code. Enjoy!</string>
+    <string name="pro_pending_title">Payment pending</string>
+    <string name="pro_pending_body">Google Play is still processing your payment. Pro turns on as soon as it completes.</string>
+    <string name="pro_expired_title">Free trial ended</string>
+    <string name="pro_expired_body">Announcements are paused. Payments are still saved in History. Subscribe to hear them again.</string>
+    <string name="pro_unlimited_title">All features unlocked</string>
+    <string name="pro_unlimited_body">This version of Kural Pay has no subscription.</string>
+    <string name="pro_includes">Pro includes</string>
+    <string name="pro_feature_voice">Voice announcement for every payment, in Tamil, Hindi or English</string>
+    <string name="pro_feature_speaker">Works with Bluetooth speakers and pauses your music</string>
+    <string name="pro_feature_history">History search, daily totals and CSV export</string>
+    <string name="pro_subscribe">Subscribe for %1$s / year</string>
+    <string name="pro_price_loading">Loading price…</string>
+    <string name="pro_terms">%1$s per year, paid through Google Play. Renews automatically every year until you cancel. Cancel any time in Google Play › Payments &amp; subscriptions.</string>
+    <string name="pro_price_unavailable">Price not available. Check that you\'re signed in to Google Play and connected to the internet.</string>
+    <string name="pro_manage">Manage subscription</string>
+    <string name="pro_redeem">Have a promo code?</string>
+    <string name="pro_event_purchased">Thank you! Kural Pay Pro is on.</string>
+    <string name="pro_event_pending">Payment pending. Pro turns on when it completes.</string>
+    <string name="pro_event_failed">The purchase didn\'t complete. Please try again.</string>
+    <plurals name="dashboard_trial_left">
+        <item quantity="one">Free trial ends in %d day</item>
+        <item quantity="other">Free trial ends in %d days</item>
+    </plurals>
+    <string name="dashboard_trial_ended">Free trial ended: payments are not being announced</string>
+    <string name="dashboard_trial_action">Subscribe</string>
     <string name="settings_section_voice">Voice</string>
     <string name="settings_section_voice_desc">Language, speed, pitch and volume</string>
     <string name="settings_section_filters">Filters</string>

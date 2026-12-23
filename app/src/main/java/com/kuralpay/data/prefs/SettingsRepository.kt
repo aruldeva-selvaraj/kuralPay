@@ -44,6 +44,7 @@ class SettingsRepository @Inject constructor(
     suspend fun setRepeatCount(value: Int) = edit { it[Keys.REPEAT_COUNT] = value.coerceIn(1, 2) }
     suspend fun setSayAppName(value: Boolean) = edit { it[Keys.SAY_APP_NAME] = value }
     suspend fun setPauseMedia(value: Boolean) = edit { it[Keys.PAUSE_MEDIA] = value }
+    suspend fun setWakeBluetoothSpeaker(value: Boolean) = edit { it[Keys.WAKE_BLUETOOTH] = value }
     suspend fun setMinimumAmount(value: Int) = edit { it[Keys.MINIMUM_AMOUNT] = value.coerceAtLeast(0) }
     suspend fun setQuietHours(enabled: Boolean, startMinutes: Int, endMinutes: Int) = edit {
         it[Keys.QUIET_ENABLED] = enabled
@@ -75,6 +76,7 @@ class SettingsRepository @Inject constructor(
             repeatCount = this[Keys.REPEAT_COUNT] ?: defaults.repeatCount,
             sayAppName = this[Keys.SAY_APP_NAME] ?: defaults.sayAppName,
             pauseMediaDuringAnnouncement = this[Keys.PAUSE_MEDIA] ?: defaults.pauseMediaDuringAnnouncement,
+            wakeBluetoothSpeaker = this[Keys.WAKE_BLUETOOTH] ?: defaults.wakeBluetoothSpeaker,
             minimumAmount = this[Keys.MINIMUM_AMOUNT] ?: defaults.minimumAmount,
             quietHoursEnabled = this[Keys.QUIET_ENABLED] ?: defaults.quietHoursEnabled,
             quietStartMinutes = this[Keys.QUIET_START] ?: defaults.quietStartMinutes,
@@ -101,6 +103,7 @@ class SettingsRepository @Inject constructor(
         val REPEAT_COUNT = intPreferencesKey("repeat_count")
         val SAY_APP_NAME = booleanPreferencesKey("say_app_name")
         val PAUSE_MEDIA = booleanPreferencesKey("pause_media_during_announcement")
+        val WAKE_BLUETOOTH = booleanPreferencesKey("wake_bluetooth_speaker")
         val MINIMUM_AMOUNT = intPreferencesKey("minimum_amount")
         val QUIET_ENABLED = booleanPreferencesKey("quiet_hours_enabled")
         val QUIET_START = intPreferencesKey("quiet_start_minutes")

@@ -43,10 +43,20 @@ interface PaymentDao {
     @Query("DELETE FROM payments")
     suspend fun clear()
 
-    /** History list. [search] is a LIKE pattern or null; [allApps] ignores [apps]. */
+    /**
+     * History list. Parameters come from [com.kuralpay.domain.HistoryQuery]: [search] is a LIKE
+     * pattern or null, the in* flags pick the fields it is matched against, and [allApps]
+     * ignores [apps].
+     */
     @Query(HISTORY_QUERY)
     fun historyPagingSource(
         search: String?,
+        inName: Boolean,
+        inVpa: Boolean,
+        inUtr: Boolean,
+        inAmountText: Boolean,
+        minPaise: Long,
+        maxPaise: Long,
         allApps: Boolean,
         apps: List<String>,
         from: Long,
@@ -57,29 +67,58 @@ interface PaymentDao {
     @Query(HISTORY_QUERY)
     suspend fun historyList(
         search: String?,
+        inName: Boolean,
+        inVpa: Boolean,
+        inUtr: Boolean,
+        inAmountText: Boolean,
+        minPaise: Long,
+        maxPaise: Long,
         allApps: Boolean,
         apps: List<String>,
         from: Long,
         to: Long,
     ): List<PaymentEntity>
 
+    /** Count and total of the payments matching the History filter. */
+    @Query(HISTORY_SUMMARY)
+    fun observeHistorySummary(
+        search: String?,
+        inName: Boolean,
+        inVpa: Boolean,
+        inUtr: Boolean,
+        inAmountText: Boolean,
+        minPaise: Long,
+        maxPaise: Long,
+        allApps: Boolean,
+        apps: List<String>,
+        from: Long,
+        to: Long,
+    ): Flow<SummaryRow>
+
     /** Raw amounts for the Dashboard chart; grouped by local day in Kotlin (SQLite has no tz). */
     @Query("SELECT timestamp, amountPaise FROM payments WHERE timestamp >= :since")
     fun observeAmountsSince(since: Long): Flow<List<AmountAt>>
 }
 
-/** Shared by the paged and list History queries. Searching "500" matches ₹500.xx via the rupee part. */
-private const val HISTORY_QUERY = """
-    SELECT * FROM payments
+/**
+ * Shared by every History query. The text search only checks the fields whose flag is set;
+ * with the "All" field, searching "500" also matches ₹500.xx via the rupee part.
+ */
+private const val HISTORY_WHERE = """
     WHERE timestamp BETWEEN :from AND :to
       AND (:allApps OR sourceApp IN (:apps))
+      AND amountPaise BETWEEN :minPaise AND :maxPaise
       AND (:search IS NULL
-           OR senderName LIKE :search
-           OR senderVpa LIKE :search
-           OR utr LIKE :search
-           OR CAST(amountPaise / 100 AS TEXT) LIKE :search)
-    ORDER BY timestamp DESC, id DESC
+           OR (:inName AND senderName LIKE :search)
+           OR (:inVpa AND senderVpa LIKE :search)
+           OR (:inUtr AND utr LIKE :search)
+           OR (:inAmountText AND CAST(amountPaise / 100 AS TEXT) LIKE :search))
 """
+
+private const val HISTORY_QUERY = "SELECT * FROM payments $HISTORY_WHERE ORDER BY timestamp DESC, id DESC"
+
+private const val HISTORY_SUMMARY =
+    "SELECT COALESCE(SUM(amountPaise), 0) AS totalPaise, COUNT(*) AS count FROM payments $HISTORY_WHERE"
 
 data class AmountAt(val timestamp: Long, val amountPaise: Long)
 

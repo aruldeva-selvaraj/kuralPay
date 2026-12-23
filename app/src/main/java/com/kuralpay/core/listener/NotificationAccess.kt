@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
@@ -43,6 +45,36 @@ object NotificationAccess {
             }
         }
     }
+
+    /**
+     * True when Android may grey out the notification-access switch as a "Restricted setting".
+     * Android 13+ does this for apps installed from a file (WhatsApp, browser, Files app)
+     * instead of an app store; the user must first tap App info › ⋮ › "Allow restricted
+     * settings". Play Store installs are never restricted.
+     */
+    fun mayBeRestricted(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val installer = try {
+            context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+        } catch (e: PackageManager.NameNotFoundException) {
+            null
+        }
+        return installer != PLAY_STORE_PACKAGE
+    }
+
+    /** Opens Kural Pay's own App info page (where "Allow restricted settings" lives). */
+    fun openAppInfo(context: Context) {
+        try {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No App info screen", e)
+        }
+    }
+
+    private const val PLAY_STORE_PACKAGE = "com.android.vending"
 
     /** Asks the system to re-bind the listener after it was disconnected. */
     fun requestRebind(context: Context) {

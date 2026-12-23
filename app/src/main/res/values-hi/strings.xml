@@ -29,10 +29,9 @@
     <string name="onboarding_autostart_body">कुछ फ़ोन (Xiaomi, Oppo, Vivo, Realme, Samsung) बैकग्राउंड ऐप्स बंद कर देते हैं। हम आपके फ़ोन के लिए सही सेटिंग दिखाएँगे।</string>
     <string name="onboarding_access_button">नोटिफ़िकेशन एक्सेस खोलें</string>
     <string name="access_disclosure_title">Kural Pay को भुगतान सूचनाएँ पढ़ने दें?</string>
-    <string name="access_disclosure_text">भुगतान की घोषणा के लिए Kural Pay को नोटिफ़िकेशन एक्सेस चाहिए।\n\nक्या पढ़ता है: उन UPI और बैंक ऐप्स की सूचनाएँ जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं। भुगतान सूचनाओं से यह राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट सहेजता है।\n\nक्यों: हर भुगतान को ज़ोर से बोलने और आपका भुगतान इतिहास दिखाने के लिए।\n\nडेटा कहाँ जाता है: कहीं नहीं। सब कुछ इसी फ़ोन पर रहता है। Kural Pay के पास इंटरनेट की अनुमति नहीं है और यह आपका डेटा कभी साझा या अपलोड नहीं करता। अन्य ऐप्स की सूचनाएँ अनदेखी की जाती हैं और सहेजी नहीं जातीं।\n\nआप इसे कभी भी अपने फ़ोन की नोटिफ़िकेशन एक्सेस सेटिंग्स में बंद कर सकते हैं।</string>
+    <string name="access_disclosure_text">भुगतान की घोषणा के लिए Kural Pay को नोटिफ़िकेशन एक्सेस चाहिए।\n\nक्या पढ़ता है: उन UPI और बैंक ऐप्स की सूचनाएँ जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं। भुगतान सूचनाओं से यह राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट सहेजता है।\n\nक्यों: हर भुगतान को ज़ोर से बोलने और आपका भुगतान इतिहास दिखाने के लिए।\n\nडेटा कहाँ जाता है: कहीं नहीं। सब कुछ इसी फ़ोन पर रहता है। Kural Pay का कोई सर्वर, विज्ञापन या एनालिटिक्स नहीं है, और यह आपका डेटा कभी साझा या अपलोड नहीं करता। अन्य ऐप्स की सूचनाएँ अनदेखी की जाती हैं और सहेजी नहीं जातीं।\n\nआप इसे कभी भी अपने फ़ोन की नोटिफ़िकेशन एक्सेस सेटिंग्स में बंद कर सकते हैं।</string>
     <string name="action_agree_continue">सहमत हैं, जारी रखें</string>
-    <string name="action_not_now">अभी नहीं</string>
-    <string name="onboarding_access_granted">नोटिफ़िकेशन एक्सेस मिल गया</string>
+    <string name="action_not_now">अभी नहीं</string>    <string name="onboarding_access_granted">नोटिफ़िकेशन एक्सेस मिल गया</string>
     <string name="onboarding_battery_button">बैकग्राउंड में चलने दें</string>
     <string name="onboarding_battery_done">Kural Pay के लिए बैटरी ऑप्टिमाइज़ेशन बंद है</string>
     <string name="onboarding_autostart_button">तरीका दिखाएँ</string>
@@ -72,7 +71,20 @@
     <string name="history_empty_title">अभी कोई इतिहास नहीं</string>
     <string name="history_empty_body">Kural Pay द्वारा सुना गया हर भुगतान यहाँ, केवल आपके फ़ोन पर, सहेजा जाता है।</string>
     <string name="history_search">नाम, UPI ID, राशि या UTR खोजें</string>
-    <string name="history_all_dates">सभी तारीखें</string>
+    <string name="history_pick_dates">तारीखें चुनें</string>
+    <string name="history_last_7_days">पिछले 7 दिन</string>
+    <string name="history_this_month">इस महीने</string>
+    <string name="history_field_all">सभी</string>
+    <string name="history_field_name">नाम</string>
+    <string name="history_field_upi">UPI ID</string>
+    <string name="history_field_amount">राशि</string>
+    <string name="history_field_ref">रेफ़. नंबर</string>
+    <string name="history_search_name">भेजने वाले का नाम खोजें</string>
+    <string name="history_search_upi">UPI ID खोजें, जैसे ramesh@okaxis</string>
+    <string name="history_search_amount">राशि, जैसे 500 या 100-500</string>
+    <string name="history_search_ref">UPI रेफ़रेंस नंबर खोजें</string>
+    <string name="history_amount_invalid">500, 499.50 या 100-500 जैसी राशि लिखें</string>
+    <string name="history_results_summary">मिले %1$d · कुल %2$s</string>
     <string name="history_export">CSV निर्यात करें</string>
     <string name="history_export_done">%1$d भुगतान निर्यात किए गए</string>
     <string name="history_export_failed">निर्यात विफल रहा</string>
@@ -106,6 +118,13 @@
     <string name="settings_say_app_desc">उदाहरण: \"… Google Pay पर …\"</string>
     <string name="settings_pause_media">गाने और वीडियो रोकें</string>
     <string name="settings_pause_media_desc">भुगतान की घोषणा के दौरान गाना या वीडियो रोकें, फिर दोबारा चलाएँ। बंद होने पर सिर्फ़ आवाज़ धीमी होगी।</string>
+    <string name="settings_output_title">घोषणा यहाँ बजेगी</string>
+    <string name="output_phone">फ़ोन स्पीकर</string>
+    <string name="output_wired">हेडफ़ोन या वायर्ड स्पीकर</string>
+    <string name="output_bluetooth">ब्लूटूथ · %1$s</string>
+    <string name="output_bluetooth_unnamed">ब्लूटूथ स्पीकर</string>
+    <string name="settings_bt_wake">पहले ब्लूटूथ स्पीकर जगाएँ</string>
+    <string name="settings_bt_wake_desc">शांत रहने पर ब्लूटूथ स्पीकर सो जाते हैं और पहला एक सेकंड काट सकते हैं। घोषणा से पहले Kural Pay लगभग एक सेकंड स्पीकर को जगाता है। स्पीकर चालू और जुड़ा हुआ रखें।</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">न्यूनतम राशि</string>
@@ -165,7 +184,7 @@
     <string name="action_continue">जारी रखें</string>
 
     <!-- Settings: privacy -->
-    <string name="privacy_policy_text">Kural Pay पूरी तरह इसी फ़ोन पर काम करता है।\n\n• यह केवल उन UPI ऐप्स की सूचनाएँ पढ़ता है जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं, और केवल आपको मिले पैसे का पता लगाने के लिए।\n• भुगतान का विवरण (राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट) केवल इस फ़ोन पर इस ऐप के निजी स्टोरेज में सहेजा जाता है।\n• Kural Pay के पास इंटरनेट की अनुमति नहीं है। कुछ भी अपलोड, साझा या क्लाउड में बैकअप नहीं किया जाता।\n• ऐप अनइंस्टॉल करने या \"भुगतान इतिहास मिटाएँ\" से सहेजे गए भुगतान हट जाते हैं।</string>
+    <string name="privacy_policy_text">Kural Pay पूरी तरह इसी फ़ोन पर काम करता है।\n\n• यह केवल उन UPI ऐप्स की सूचनाएँ पढ़ता है जिन्हें आप सेटिंग्स › UPI ऐप्स में चालू करते हैं, और केवल आपको मिले पैसे का पता लगाने के लिए।\n• भुगतान का विवरण (राशि, भेजने वाले का नाम, UPI ID, संदर्भ संख्या और सूचना का टेक्स्ट) केवल इस फ़ोन पर इस ऐप के निजी स्टोरेज में सहेजा जाता है।\n• Kural Pay का कोई सर्वर, विज्ञापन या एनालिटिक्स नहीं है। आपका भुगतान डेटा कभी अपलोड, साझा या क्लाउड में बैकअप नहीं किया जाता। सिर्फ़ Pro सब्सक्रिप्शन की जाँच Google Play से होती है।\n• ऐप अनइंस्टॉल करने या \"भुगतान इतिहास मिटाएँ\" से सहेजे गए भुगतान हट जाते हैं।</string>
     <string name="settings_clear_history">भुगतान इतिहास मिटाएँ</string>
     <string name="settings_clear_history_desc">इस फ़ोन से सभी सहेजे गए भुगतान हटाएँ</string>
     <string name="settings_clear_history_confirm">सभी सहेजे गए भुगतान हटाएँ? इसे वापस नहीं किया जा सकता।</string>
@@ -199,10 +218,48 @@
     <string name="about_f_sms_title">बैंक SMS बैकअप</string>
     <string name="about_f_sms_body">चाहें तो बैंक SMS से भी जमा राशि पहचानता है। केवल आधिकारिक बैंक प्रेषक ID पढ़ी जाती हैं, इसलिए किसी व्यक्ति का नकली SMS घोषणा नहीं करा सकता।</string>
     <string name="about_f_private_title">पूरी तरह निजी</string>
-    <string name="about_f_private_body">इंटरनेट अनुमति नहीं, विज्ञापन नहीं, ट्रैकिंग नहीं। आपके भुगतान इसी फ़ोन पर रहते हैं, और आप उन्हें कभी भी हटा सकते हैं।</string>
+    <string name="about_f_private_body">कोई सर्वर नहीं, विज्ञापन नहीं, ट्रैकिंग नहीं। आपके भुगतान इसी फ़ोन पर रहते हैं, और आप उन्हें कभी भी हटा सकते हैं।</string>
     <string name="about_disclaimer">Kural Pay एक स्वतंत्र ऐप है। यह NPCI या किसी बैंक या भुगतान ऐप से संबद्ध नहीं है। यह कभी भुगतान नहीं करता और कभी आपका UPI PIN या बैंक विवरण नहीं माँगता।</string>
 
     <!-- Settings -->
+    <!-- Kural Pay Pro -->
+    <string name="settings_section_pro">Kural Pay Pro</string>
+    <string name="settings_section_pro_desc">मुफ़्त ट्रायल, सब्सक्रिप्शन और प्रोमो कोड</string>
+    <string name="pro_title">Kural Pay Pro</string>
+    <plurals name="pro_trial_days_left">
+        <item quantity="one">मुफ़्त ट्रायल: %d दिन बाकी</item>
+        <item quantity="other">मुफ़्त ट्रायल: %d दिन बाकी</item>
+    </plurals>
+    <string name="pro_trial_body">ट्रायल के दौरान सब कुछ मुफ़्त है। इसके खत्म होने के बाद भी भुगतान हिस्ट्री में सेव होंगे, लेकिन उनकी घोषणा सिर्फ़ Pro करेगा।</string>
+    <string name="pro_active_title">Kural Pay Pro चालू है</string>
+    <string name="pro_active_body">धन्यवाद! आपका सब्सक्रिप्शन हर साल रिन्यू होगा। Google Play में कभी भी रद्द करें।</string>
+    <string name="pro_lifetime_title">Kural Pay Pro: हमेशा के लिए मुफ़्त</string>
+    <string name="pro_lifetime_body">प्रोमो कोड से अनलॉक हुआ। आनंद लें!</string>
+    <string name="pro_pending_title">भुगतान बाकी है</string>
+    <string name="pro_pending_body">Google Play आपका भुगतान प्रोसेस कर रहा है। पूरा होते ही Pro चालू हो जाएगा।</string>
+    <string name="pro_expired_title">मुफ़्त ट्रायल खत्म</string>
+    <string name="pro_expired_body">घोषणाएँ रुकी हुई हैं। भुगतान अब भी हिस्ट्री में सेव हो रहे हैं। फिर से सुनने के लिए सब्सक्राइब करें।</string>
+    <string name="pro_unlimited_title">सभी सुविधाएँ अनलॉक हैं</string>
+    <string name="pro_unlimited_body">Kural Pay के इस वर्शन में सब्सक्रिप्शन नहीं है।</string>
+    <string name="pro_includes">Pro में शामिल</string>
+    <string name="pro_feature_voice">हर भुगतान की आवाज़ में घोषणा, तमिल, हिंदी या अंग्रेज़ी में</string>
+    <string name="pro_feature_speaker">ब्लूटूथ स्पीकर के साथ काम करता है और आपका गाना रोकता है</string>
+    <string name="pro_feature_history">हिस्ट्री खोज, रोज़ का कुल और CSV एक्सपोर्ट</string>
+    <string name="pro_subscribe">%1$s / साल में सब्सक्राइब करें</string>
+    <string name="pro_price_loading">कीमत लोड हो रही है…</string>
+    <string name="pro_terms">%1$s प्रति साल, Google Play से भुगतान। रद्द करने तक हर साल अपने-आप रिन्यू होगा। Google Play › Payments &amp; subscriptions में कभी भी रद्द करें।</string>
+    <string name="pro_price_unavailable">कीमत उपलब्ध नहीं। देखें कि आप Google Play में साइन इन हैं और इंटरनेट से जुड़े हैं।</string>
+    <string name="pro_manage">सब्सक्रिप्शन मैनेज करें</string>
+    <string name="pro_redeem">प्रोमो कोड है?</string>
+    <string name="pro_event_purchased">धन्यवाद! Kural Pay Pro चालू है।</string>
+    <string name="pro_event_pending">भुगतान बाकी है। पूरा होने पर Pro चालू होगा।</string>
+    <string name="pro_event_failed">खरीदारी पूरी नहीं हुई। कृपया फिर से कोशिश करें।</string>
+    <plurals name="dashboard_trial_left">
+        <item quantity="one">मुफ़्त ट्रायल %d दिन में खत्म होगा</item>
+        <item quantity="other">मुफ़्त ट्रायल %d दिन में खत्म होगा</item>
+    </plurals>
+    <string name="dashboard_trial_ended">मुफ़्त ट्रायल खत्म: भुगतानों की घोषणा नहीं हो रही</string>
+    <string name="dashboard_trial_action">सब्सक्राइब</string>
     <string name="settings_section_voice">आवाज़</string>
     <string name="settings_section_voice_desc">भाषा, गति, पिच और वॉल्यूम</string>
     <string name="settings_section_filters">फ़िल्टर</string>

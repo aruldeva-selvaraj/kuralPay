@@ -11,11 +11,14 @@ import androidx.paging.map
 import com.kuralpay.R
 import com.kuralpay.core.announcer.Announcer
 import com.kuralpay.core.time.DayBoundaries
+import com.kuralpay.core.time.TimeSource
 import com.kuralpay.data.export.PaymentCsvExporter
 import com.kuralpay.data.repo.PaymentRepository
 import com.kuralpay.domain.HistoryFilter
 import com.kuralpay.domain.Payment
+import com.kuralpay.domain.SearchField
 import com.kuralpay.domain.SourceApp
+import com.kuralpay.domain.TodaySummary
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -42,19 +45,20 @@ sealed interface HistoryItem {
 
 data class HistoryMessage(@StringRes val resId: Int, val arg: Any? = null)
 
-/** Inclusive local-time range picked in the date dialog. */
-data class DateRange(val from: Long, val to: Long)
-
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
     private val repository: PaymentRepository,
     private val exporter: PaymentCsvExporter,
     private val announcer: Announcer,
+    private val time: TimeSource,
 ) : ViewModel() {
 
     private val _search = MutableStateFlow("")
     val search: StateFlow<String> = _search.asStateFlow()
+
+    private val _field = MutableStateFlow(SearchField.ALL)
+    val field: StateFlow<SearchField> = _field.asStateFlow()
 
     private val _apps = MutableStateFlow<Set<SourceApp>>(emptySet())
     val apps: StateFlow<Set<SourceApp>> = _apps.asStateFlow()
@@ -66,9 +70,19 @@ class HistoryViewModel @Inject constructor(
     val selected: StateFlow<Payment?> = _selected.asStateFlow()
 
     /** Debounced so the query isn't re-run on every keystroke. */
-    val filter: StateFlow<HistoryFilter> = combine(_search.debounce(SEARCH_DEBOUNCE_MS), _apps, _range) { s, a, r ->
-        HistoryFilter(search = s, apps = a, from = r?.from, to = r?.to)
+    val filter: StateFlow<HistoryFilter> = combine(
+        _search.debounce(SEARCH_DEBOUNCE_MS),
+        _field,
+        _apps,
+        _range,
+    ) { s, f, a, r ->
+        HistoryFilter(search = s, field = f, apps = a, from = r?.from, to = r?.to)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, HistoryFilter())
+
+    /** Count and total of the filtered payments (shown above the list while filtering). */
+    val summary: StateFlow<TodaySummary?> = filter
+        .flatMapLatest { repository.observeHistorySummary(it) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val items: Flow<PagingData<HistoryItem>> = filter
         .flatMapLatest { repository.pagedHistory(it) }
@@ -91,6 +105,15 @@ class HistoryViewModel @Inject constructor(
         _search.value = text
     }
 
+    fun setField(value: SearchField) {
+        _field.value = value
+    }
+
+    /** Selects a quick date chip; tapping the selected chip again clears the date filter. */
+    fun togglePreset(preset: DatePreset) {
+        _range.value = if (_range.value?.preset == preset) null else DatePresets.range(preset, time.now())
+    }
+
     fun toggleApp(app: SourceApp) {
         _apps.value = _apps.value.let { if (app in it) it - app else it + app }
     }
@@ -99,7 +122,7 @@ class HistoryViewModel @Inject constructor(
     fun setDateRange(startUtc: Long, endUtc: Long) {
         val from = DayBoundaries.localStartOfUtcDate(startUtc)
         val to = DayBoundaries.startOfNextDay(DayBoundaries.localStartOfUtcDate(endUtc)) - 1
-        _range.value = DateRange(from, to)
+        _range.value = DateRange(from, to, DatePreset.CUSTOM)
     }
 
     fun clearDateRange() {

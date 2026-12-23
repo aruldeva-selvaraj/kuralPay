@@ -25,6 +25,7 @@ import com.kuralpay.BuildConfig
 import com.kuralpay.ui.dashboard.DashboardScreen
 import com.kuralpay.ui.history.HistoryScreen
 import com.kuralpay.ui.onboarding.OnboardingScreen
+import com.kuralpay.ui.pro.ProScreen
 import com.kuralpay.ui.settings.AboutScreen
 import com.kuralpay.ui.settings.AppsSettingsScreen
 import com.kuralpay.ui.settings.FilterSettingsScreen
@@ -78,7 +79,7 @@ fun KuralPayRoot(
                     },
                 )
             }
-            composable<DashboardRoute> { DashboardScreen() }
+            composable<DashboardRoute> { DashboardScreen(onOpenPro = { navController.navigate(SettingsProRoute) }) }
             composable<HistoryRoute> { HistoryScreen() }
             composable<SettingsRoute> {
                 SettingsScreen(
@@ -92,6 +93,7 @@ fun KuralPayRoot(
                                 SettingsSection.SMS -> SettingsSmsRoute
                                 SettingsSection.ABOUT -> SettingsAboutRoute
                                 SettingsSection.PRIVACY -> SettingsPrivacyRoute
+                                SettingsSection.PRO -> SettingsProRoute
                             },
                         )
                     },
@@ -104,6 +106,7 @@ fun KuralPayRoot(
             composable<SettingsPrivacyRoute> { PrivacySettingsScreen(onBack = back) }
             composable<SettingsReliabilityRoute> { ReliabilitySettingsScreen(onBack = back) }
             composable<SettingsAboutRoute> { AboutScreen(onBack = back) }
+            composable<SettingsProRoute> { ProScreen(onBack = back) }
             if (BuildConfig.SMS_SUPPORTED) {
                 composable<SettingsSmsRoute> { SmsSettingsScreen(onBack = back) }
             }

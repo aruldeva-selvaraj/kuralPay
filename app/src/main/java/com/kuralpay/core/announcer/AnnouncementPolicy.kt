@@ -6,7 +6,8 @@ import java.math.BigDecimal
 import java.util.Calendar
 import java.util.TimeZone
 
-enum class AnnounceDecision { ANNOUNCE, DISABLED, BELOW_MINIMUM, QUIET_HOURS }
+/** LOCKED: free trial over and no Pro subscription (the payment is still saved). */
+enum class AnnounceDecision { ANNOUNCE, DISABLED, BELOW_MINIMUM, QUIET_HOURS, LOCKED }
 
 /** Whether a payment should be spoken, given the user's settings. Pure logic. */
 object AnnouncementPolicy {

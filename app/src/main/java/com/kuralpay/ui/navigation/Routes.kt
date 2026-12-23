@@ -27,6 +27,7 @@ import kotlin.reflect.KClass
 @Serializable data object SettingsReliabilityRoute
 @Serializable data object SettingsSmsRoute
 @Serializable data object SettingsAboutRoute
+@Serializable data object SettingsProRoute
 
 /** Bottom navigation tabs. */
 enum class TopLevelDestination(

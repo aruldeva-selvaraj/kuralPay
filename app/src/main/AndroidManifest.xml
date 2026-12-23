@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Kural Pay manifest.
-  Intentionally NO INTERNET permission: all data stays on-device.
+  The app itself declares no INTERNET permission: all payment data stays on-device.
+  (The Play Billing library may add network permissions for the Pro subscription check.)
   Boot receiver, battery and SMS permissions are added in later phases.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -26,15 +27,10 @@
         <intent>
             <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
         </intent>
-        <!-- OEM autostart / battery managers opened by OemAutostart. -->
-        <package android:name="com.miui.securitycenter" />
-        <package android:name="com.coloros.safecenter" />
-        <package android:name="com.oppo.safe" />
-        <package android:name="com.vivo.permissionmanager" />
-        <package android:name="com.iqoo.secure" />
-        <package android:name="com.samsung.android.lool" />
-        <package android:name="com.samsung.android.sm" />
-        <package android:name="com.huawei.systemmanager" />
+        <!-- No <package> entries for phone makers' security/battery apps: OemAutostart only
+             launches their screens (startActivity, with a fallback), which needs no package
+             visibility. Declaring visibility of security apps is a pattern malware scanners
+             look for. -->
     </queries>
 
     <application

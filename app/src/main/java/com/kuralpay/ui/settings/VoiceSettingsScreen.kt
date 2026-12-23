@@ -12,6 +12,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +35,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kuralpay.R
+import com.kuralpay.core.announcer.AudioOutputDevice
+import com.kuralpay.core.announcer.OutputKind
 import com.kuralpay.domain.VoiceLanguage
 import com.kuralpay.ui.components.KuralScreenScaffold
 import com.kuralpay.ui.components.VoiceStatusBanner
@@ -46,6 +51,7 @@ fun VoiceSettingsScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val voiceStatus by viewModel.voiceStatus.collectAsStateWithLifecycle()
+    val audioOutput by viewModel.audioOutput.collectAsStateWithLifecycle()
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.checkVoice() }
 
@@ -142,6 +148,16 @@ fun VoiceSettingsScreen(
                 enabled = s.announcementsEnabled,
             )
 
+            HorizontalDivider()
+            audioOutput?.let { OutputRow(it) }
+            SwitchRow(
+                title = stringResource(R.string.settings_bt_wake),
+                description = stringResource(R.string.settings_bt_wake_desc),
+                checked = s.wakeBluetoothSpeaker,
+                onCheckedChange = viewModel::setWakeBluetoothSpeaker,
+                enabled = s.announcementsEnabled,
+            )
+
             Button(
                 onClick = viewModel::testVoice,
                 modifier = Modifier
@@ -152,6 +168,36 @@ fun VoiceSettingsScreen(
                 Spacer(Modifier.size(8.dp))
                 Text(stringResource(R.string.action_test_announcement))
             }
+        }
+    }
+}
+
+/** "Announcements play on: Bluetooth · JBL GO 3", so the shop owner can see where sound goes. */
+@Composable
+private fun OutputRow(output: AudioOutputDevice) {
+    val (icon, label) = when (output.kind) {
+        OutputKind.BLUETOOTH -> Icons.Filled.Bluetooth to stringResource(
+            R.string.output_bluetooth,
+            output.name ?: stringResource(R.string.output_bluetooth_unnamed),
+        )
+        OutputKind.WIRED -> Icons.Filled.Headphones to stringResource(R.string.output_wired)
+        OutputKind.PHONE -> Icons.Filled.PhoneAndroid to stringResource(R.string.output_phone)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.size(16.dp))
+        Column {
+            Text(stringResource(R.string.settings_output_title), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

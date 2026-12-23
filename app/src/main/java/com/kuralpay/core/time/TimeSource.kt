@@ -60,6 +60,13 @@ object DayBoundaries {
         }.timeInMillis
     }
 
+    /** Local midnight on the 1st of [millis]'s month. */
+    fun startOfMonth(millis: Long, timeZone: TimeZone = TimeZone.getDefault()): Long =
+        Calendar.getInstance(timeZone).apply {
+            timeInMillis = startOfDay(millis, timeZone)
+            set(Calendar.DAY_OF_MONTH, 1)
+        }.timeInMillis
+
     /** The [count] local-midnight starts ending with today's, oldest first. */
     fun lastDays(todayStart: Long, count: Int, timeZone: TimeZone = TimeZone.getDefault()): List<Long> =
         (count - 1 downTo 0).map { back ->

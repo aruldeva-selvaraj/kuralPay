@@ -1,6 +1,7 @@
 package com.kuralpay.core.announcer
 
 import android.util.Log
+import com.kuralpay.core.billing.AccessRepository
 import com.kuralpay.core.di.ApplicationScope
 import com.kuralpay.core.time.TimeSource
 import com.kuralpay.data.prefs.SettingsRepository
@@ -35,7 +36,8 @@ sealed interface VoiceStatus {
 
 /**
  * Speaks payments out loud, one at a time:
- * wait for the payment app's own alert -> audio focus + volume boost -> chime
+ * wait for the payment app's own alert -> audio focus + volume boost
+ * -> (Bluetooth speaker wake-up) -> chime
  * -> sentence (x repeat count) -> restore.
  *
  * Requests go through a single queue consumed by one coroutine, so two payments
@@ -48,6 +50,7 @@ class Announcer @Inject constructor(
     private val tts: TtsEngine,
     private val chime: ChimePlayer,
     private val audio: AudioController,
+    private val access: AccessRepository,
     private val time: TimeSource,
     @ApplicationScope private val scope: CoroutineScope,
 ) {
@@ -74,10 +77,14 @@ class Announcer @Inject constructor(
         }
     }
 
-    /** Queues [payment] if the settings allow it. @return the decision taken. */
+    /** Queues [payment] if the settings and the trial/Pro state allow it. @return the decision taken. */
     suspend fun announce(payment: Payment): AnnounceDecision {
         val settings = settingsRepository.settings.first()
-        val decision = AnnouncementPolicy.decide(payment, settings, AnnouncementPolicy.minuteOfDay(time.now()))
+        var decision = AnnouncementPolicy.decide(payment, settings, AnnouncementPolicy.minuteOfDay(time.now()))
+        // After the free trial, payments are still saved and shown, but only Pro announces them.
+        if (decision == AnnounceDecision.ANNOUNCE && !access.current().canAnnounce) {
+            decision = AnnounceDecision.LOCKED
+        }
         if (decision == AnnounceDecision.ANNOUNCE) queue.send(Request.ForPayment(payment))
         return decision
     }
@@ -113,6 +120,10 @@ class Announcer @Inject constructor(
 
         var spoken = false
         audio.withFocusAndVolume(settings.volumeBoostPercent, settings.pauseMediaDuringAnnouncement) {
+            // Wake a sleeping Bluetooth speaker so it doesn't swallow the chime and the amount.
+            if (settings.wakeBluetoothSpeaker && audio.currentOutput().kind == OutputKind.BLUETOOTH) {
+                chime.playSilence(BLUETOOTH_WAKE_MS)
+            }
             chime.play()
             if (spokenLanguage != null) {
                 val text = sentenceFor(payment, spokenLanguage, settings)
@@ -170,5 +181,8 @@ class Announcer @Inject constructor(
 
     private companion object {
         const val TAG = "KuralAnnouncer"
+
+        /** Most Bluetooth speakers wake within a second; 1.2 s leaves a margin. */
+        const val BLUETOOTH_WAKE_MS = 1_200
     }
 }

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Sms
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -26,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.kuralpay.BuildConfig
 import com.kuralpay.R
+import com.kuralpay.core.billing.AccessRepository
 import com.kuralpay.ui.components.KuralScreenScaffold
 import com.kuralpay.ui.theme.KuralPayTheme
 
@@ -35,6 +37,7 @@ enum class SettingsSection(
     @StringRes val descriptionRes: Int,
     val icon: ImageVector,
 ) {
+    PRO(R.string.settings_section_pro, R.string.settings_section_pro_desc, Icons.Filled.WorkspacePremium),
     VOICE(R.string.settings_section_voice, R.string.settings_section_voice_desc, Icons.Filled.RecordVoiceOver),
     FILTERS(R.string.settings_section_filters, R.string.settings_section_filters_desc, Icons.Filled.FilterAlt),
     APPS(R.string.settings_section_apps, R.string.settings_section_apps_desc, Icons.Filled.Apps),
@@ -49,7 +52,9 @@ enum class SettingsSection(
     ;
 
     companion object {
-        val visible: List<SettingsSection> = entries.filter { it != SMS || BuildConfig.SMS_SUPPORTED }
+        val visible: List<SettingsSection> = entries.filter {
+            (it != SMS || BuildConfig.SMS_SUPPORTED) && (it != PRO || AccessRepository.paywallEnabled)
+        }
     }
 }
 

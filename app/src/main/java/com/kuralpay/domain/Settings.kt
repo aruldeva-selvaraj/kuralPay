@@ -22,6 +22,8 @@ data class Settings(
     val sayAppName: Boolean = false,
     /** Pause songs/videos during an announcement and resume them after (false = only lower them). */
     val pauseMediaDuringAnnouncement: Boolean = true,
+    /** Play a moment of silence first when a Bluetooth speaker is connected, so it wakes up in time. */
+    val wakeBluetoothSpeaker: Boolean = true,
     val minimumAmount: Int = 0,
     val quietHoursEnabled: Boolean = false,
     val quietStartMinutes: Int = 22 * 60,

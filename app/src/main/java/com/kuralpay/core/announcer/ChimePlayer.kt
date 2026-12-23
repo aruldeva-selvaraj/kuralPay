@@ -59,7 +59,17 @@ class ChimePlayer @Inject constructor() {
     private val pcm: ShortArray by lazy { ChimeSynth.generate() }
 
     /** Plays the chime and suspends until it has finished. Failures are logged, never thrown. */
-    suspend fun play() = withContext(Dispatchers.Default) {
+    suspend fun play() = playPcm(pcm, ChimeSynth.durationMs)
+
+    /**
+     * Plays [durationMs] of silence on the announcement output. Bluetooth speakers sleep when
+     * nothing plays and need about a second to wake up; without this they cut off the chime
+     * and the start of the amount.
+     */
+    suspend fun playSilence(durationMs: Int) =
+        playPcm(ShortArray(durationMs * ChimeSynth.SAMPLE_RATE / 1000), durationMs)
+
+    private suspend fun playPcm(samples: ShortArray, durationMs: Int) = withContext(Dispatchers.Default) {
         var track: AudioTrack? = null
         try {
             track = AudioTrack.Builder()
@@ -71,12 +81,12 @@ class ChimePlayer @Inject constructor() {
                         .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                         .build(),
                 )
-                .setBufferSizeInBytes(pcm.size * 2)
+                .setBufferSizeInBytes(samples.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
-            track.write(pcm, 0, pcm.size)
+            track.write(samples, 0, samples.size)
             track.play()
-            delay(ChimeSynth.durationMs + 60L)
+            delay(durationMs + 60L)
         } catch (e: Exception) {
             Log.w("KuralChime", "Chime failed", e)
         } finally {

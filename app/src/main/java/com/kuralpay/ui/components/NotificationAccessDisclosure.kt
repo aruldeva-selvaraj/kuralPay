@@ -31,6 +31,14 @@ fun NotificationAccessDisclosureDialog(onDismiss: () -> Unit) {
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.access_disclosure_text))
+                // Sideloaded "full" build only (empty in the Play build): Android 13+ may grey
+                // out the switch for apps installed from a file.
+                RestrictedSettingsHint(
+                    onOpenAppInfo = {
+                        onDismiss()
+                        NotificationAccess.openAppInfo(context)
+                    },
+                )
             }
         },
         confirmButton = {

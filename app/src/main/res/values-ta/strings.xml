@@ -29,10 +29,9 @@
     <string name="onboarding_autostart_body">சில போன்கள் (Xiaomi, Oppo, Vivo, Realme, Samsung) பின்னணி செயலிகளை நிறுத்திவிடும். உங்கள் போனுக்கான சரியான அமைப்பை நாங்கள் காட்டுவோம்.</string>
     <string name="onboarding_access_button">அறிவிப்பு அணுகலைத் திற</string>
     <string name="access_disclosure_title">கட்டண அறிவிப்புகளைப் படிக்க Kural Pay-ஐ அனுமதிக்கவா?</string>
-    <string name="access_disclosure_text">கட்டணங்களை அறிவிக்க, Kural Pay-க்கு அறிவிப்பு அணுகல் தேவை.\n\nஎதைப் படிக்கும்: அமைப்புகள் › UPI செயலிகள் பகுதியில் நீங்கள் இயக்கும் UPI மற்றும் வங்கிச் செயலிகளின் அறிவிப்புகள். கட்டண அறிவிப்புகளிலிருந்து தொகை, அனுப்பியவர் பெயர், UPI ID, குறிப்பு எண், அறிவிப்பு உரை ஆகியவற்றைச் சேமிக்கும்.\n\nஏன்: ஒவ்வொரு கட்டணத்தையும் குரலில் சொல்லவும், உங்கள் கட்டண வரலாற்றைக் காட்டவும்.\n\nஎங்கே செல்லும்: எங்கும் இல்லை. அனைத்தும் இந்த போனிலேயே இருக்கும். Kural Pay-க்கு இணைய அனுமதி இல்லை, உங்கள் தரவைப் பகிர்வதோ பதிவேற்றுவதோ இல்லை. பிற செயலிகளின் அறிவிப்புகள் புறக்கணிக்கப்படும், சேமிக்கப்படாது.\n\nஉங்கள் போனின் அறிவிப்பு அணுகல் அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை முடக்கலாம்.</string>
+    <string name="access_disclosure_text">கட்டணங்களை அறிவிக்க, Kural Pay-க்கு அறிவிப்பு அணுகல் தேவை.\n\nஎதைப் படிக்கும்: அமைப்புகள் › UPI செயலிகள் பகுதியில் நீங்கள் இயக்கும் UPI மற்றும் வங்கிச் செயலிகளின் அறிவிப்புகள். கட்டண அறிவிப்புகளிலிருந்து தொகை, அனுப்பியவர் பெயர், UPI ID, குறிப்பு எண், அறிவிப்பு உரை ஆகியவற்றைச் சேமிக்கும்.\n\nஏன்: ஒவ்வொரு கட்டணத்தையும் குரலில் சொல்லவும், உங்கள் கட்டண வரலாற்றைக் காட்டவும்.\n\nஎங்கே செல்லும்: எங்கும் இல்லை. அனைத்தும் இந்த போனிலேயே இருக்கும். Kural Pay-க்கு சர்வர், விளம்பரம், பகுப்பாய்வு எதுவும் இல்லை; உங்கள் தரவைப் பகிர்வதோ பதிவேற்றுவதோ இல்லை. பிற செயலிகளின் அறிவிப்புகள் புறக்கணிக்கப்படும், சேமிக்கப்படாது.\n\nஉங்கள் போனின் அறிவிப்பு அணுகல் அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை முடக்கலாம்.</string>
     <string name="action_agree_continue">ஒப்புக்கொண்டு தொடர்க</string>
-    <string name="action_not_now">இப்போது வேண்டாம்</string>
-    <string name="onboarding_access_granted">அறிவிப்பு அணுகல் வழங்கப்பட்டது</string>
+    <string name="action_not_now">இப்போது வேண்டாம்</string>    <string name="onboarding_access_granted">அறிவிப்பு அணுகல் வழங்கப்பட்டது</string>
     <string name="onboarding_battery_button">பின்னணியில் இயங்க அனுமதி</string>
     <string name="onboarding_battery_done">Kural Pay-க்கு பேட்டரி மேம்படுத்தல் முடக்கப்பட்டுள்ளது</string>
     <string name="onboarding_autostart_button">எப்படி என்று காட்டு</string>
@@ -72,7 +71,20 @@
     <string name="history_empty_title">இன்னும் வரலாறு இல்லை</string>
     <string name="history_empty_body">Kural Pay கேட்கும் ஒவ்வொரு கட்டணமும் உங்கள் போனில் மட்டும் இங்கே சேமிக்கப்படும்.</string>
     <string name="history_search">பெயர், UPI ID, தொகை அல்லது UTR தேடுக</string>
-    <string name="history_all_dates">அனைத்து தேதிகளும்</string>
+    <string name="history_pick_dates">தேதிகளைத் தேர்ந்தெடு</string>
+    <string name="history_last_7_days">கடந்த 7 நாட்கள்</string>
+    <string name="history_this_month">இந்த மாதம்</string>
+    <string name="history_field_all">அனைத்தும்</string>
+    <string name="history_field_name">பெயர்</string>
+    <string name="history_field_upi">UPI ID</string>
+    <string name="history_field_amount">தொகை</string>
+    <string name="history_field_ref">குறிப்பு எண்</string>
+    <string name="history_search_name">அனுப்பியவர் பெயரைத் தேடு</string>
+    <string name="history_search_upi">UPI ID-ஐத் தேடு, எ.கா. ramesh@okaxis</string>
+    <string name="history_search_amount">தொகை, எ.கா. 500 அல்லது 100-500</string>
+    <string name="history_search_ref">UPI குறிப்பு எண்ணைத் தேடு</string>
+    <string name="history_amount_invalid">500, 499.50 அல்லது 100-500 போல தொகையை உள்ளிடவும்</string>
+    <string name="history_results_summary">கிடைத்தவை %1$d · மொத்தம் %2$s</string>
     <string name="history_export">CSV ஏற்றுமதி</string>
     <string name="history_export_done">%1$d கட்டணங்கள் ஏற்றுமதி செய்யப்பட்டன</string>
     <string name="history_export_failed">ஏற்றுமதி தோல்வியடைந்தது</string>
@@ -106,6 +118,13 @@
     <string name="settings_say_app_desc">உதாரணம்: \"… Google Pay மூலம் …\"</string>
     <string name="settings_pause_media">பாடல், வீடியோவை நிறுத்து</string>
     <string name="settings_pause_media_desc">கட்டண அறிவிப்பின்போது பாடல் அல்லது வீடியோவை நிறுத்தி, பிறகு தொடரும். அணைத்தால் ஒலி மட்டும் குறைக்கப்படும்.</string>
+    <string name="settings_output_title">அறிவிப்பு ஒலிக்கும் இடம்</string>
+    <string name="output_phone">போன் ஸ்பீக்கர்</string>
+    <string name="output_wired">ஹெட்போன் அல்லது வயர் ஸ்பீக்கர்</string>
+    <string name="output_bluetooth">புளூடூத் · %1$s</string>
+    <string name="output_bluetooth_unnamed">புளூடூத் ஸ்பீக்கர்</string>
+    <string name="settings_bt_wake">முதலில் புளூடூத் ஸ்பீக்கரை எழுப்பு</string>
+    <string name="settings_bt_wake_desc">அமைதியாக இருக்கும்போது புளூடூத் ஸ்பீக்கர்கள் உறங்கி, முதல் ஒரு வினாடி ஒலியைத் தவறவிடலாம். அறிவிப்புக்கு முன் Kural Pay சுமார் ஒரு வினாடி ஸ்பீக்கரை எழுப்பும். ஸ்பீக்கரை ஆனில் வைத்து இணைத்தே வைக்கவும்.</string>
 
     <!-- Settings: filters -->
     <string name="settings_min_amount">குறைந்தபட்சத் தொகை</string>
@@ -165,7 +184,7 @@
     <string name="action_continue">தொடர்க</string>
 
     <!-- Settings: privacy -->
-    <string name="privacy_policy_text">Kural Pay முழுவதுமாக இந்த போனிலேயே இயங்குகிறது.\n\n• அமைப்புகள் › UPI செயலிகள் பகுதியில் நீங்கள் இயக்கும் செயலிகளின் அறிவிப்புகளை மட்டுமே, நீங்கள் பெறும் பணத்தைக் கண்டறிய மட்டுமே படிக்கிறது.\n• கட்டண விவரங்கள் (தொகை, அனுப்பியவர் பெயர், UPI ID, குறிப்பு எண், அறிவிப்பு உரை) இந்த போனில் இந்தச் செயலியின் தனிப்பட்ட சேமிப்பகத்தில் மட்டுமே சேமிக்கப்படும்.\n• Kural Pay-க்கு இணைய அனுமதி இல்லை. எதுவும் பதிவேற்றப்படுவதில்லை, பகிரப்படுவதில்லை, கிளவுடில் சேமிக்கப்படுவதில்லை.\n• செயலியை நீக்கினால் அல்லது \"கட்டண வரலாற்றை அழி\" பயன்படுத்தினால் சேமித்த கட்டணங்கள் நீக்கப்படும்.</string>
+    <string name="privacy_policy_text">Kural Pay முழுவதுமாக இந்த போனிலேயே இயங்குகிறது.\n\n• அமைப்புகள் › UPI செயலிகள் பகுதியில் நீங்கள் இயக்கும் செயலிகளின் அறிவிப்புகளை மட்டுமே, நீங்கள் பெறும் பணத்தைக் கண்டறிய மட்டுமே படிக்கிறது.\n• கட்டண விவரங்கள் (தொகை, அனுப்பியவர் பெயர், UPI ID, குறிப்பு எண், அறிவிப்பு உரை) இந்த போனில் இந்தச் செயலியின் தனிப்பட்ட சேமிப்பகத்தில் மட்டுமே சேமிக்கப்படும்.\n• Kural Pay-க்கு சர்வர், விளம்பரம், பகுப்பாய்வு எதுவும் இல்லை. உங்கள் கட்டணத் தரவு பதிவேற்றப்படுவதில்லை, பகிரப்படுவதில்லை, கிளவுடில் சேமிக்கப்படுவதில்லை. Pro சந்தா சரிபார்ப்பு மட்டும் Google Play வழியாக நடக்கும்.\n• செயலியை நீக்கினால் அல்லது \"கட்டண வரலாற்றை அழி\" பயன்படுத்தினால் சேமித்த கட்டணங்கள் நீக்கப்படும்.</string>
     <string name="settings_clear_history">கட்டண வரலாற்றை அழி</string>
     <string name="settings_clear_history_desc">சேமித்த அனைத்து கட்டணங்களையும் இந்த போனிலிருந்து நீக்கு</string>
     <string name="settings_clear_history_confirm">சேமித்த அனைத்து கட்டணங்களையும் நீக்கவா? இதைத் திரும்பப் பெற முடியாது.</string>
@@ -199,10 +218,48 @@
     <string name="about_f_sms_title">வங்கி SMS காப்பு</string>
     <string name="about_f_sms_body">விருப்பப்பட்டால் வங்கி SMS-இலிருந்தும் வரவுகளைக் கண்டறியும். அதிகாரப்பூர்வ வங்கி அனுப்புநர் ID-கள் மட்டுமே படிக்கப்படும், எனவே ஒருவர் அனுப்பும் போலி SMS அறிவிப்பைத் தூண்டாது.</string>
     <string name="about_f_private_title">முழுமையான தனியுரிமை</string>
-    <string name="about_f_private_body">இணைய அனுமதி இல்லை, விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை. உங்கள் கட்டணங்கள் இந்த போனிலேயே இருக்கும், எப்போது வேண்டுமானாலும் நீக்கலாம்.</string>
+    <string name="about_f_private_body">சர்வர் இல்லை, விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை. உங்கள் கட்டணங்கள் இந்த போனிலேயே இருக்கும், எப்போது வேண்டுமானாலும் நீக்கலாம்.</string>
     <string name="about_disclaimer">Kural Pay ஒரு சுயாதீனச் செயலி. இது NPCI அல்லது எந்த வங்கி அல்லது கட்டணச் செயலியுடனும் தொடர்புடையது அல்ல. இது ஒருபோதும் பணம் செலுத்தாது, உங்கள் UPI PIN அல்லது வங்கி விவரங்களைக் கேட்காது.</string>
 
     <!-- Settings -->
+    <!-- Kural Pay Pro -->
+    <string name="settings_section_pro">Kural Pay Pro</string>
+    <string name="settings_section_pro_desc">இலவச சோதனை, சந்தா மற்றும் விளம்பரக் குறியீடுகள்</string>
+    <string name="pro_title">Kural Pay Pro</string>
+    <plurals name="pro_trial_days_left">
+        <item quantity="one">இலவச சோதனை: %d நாள் மீதம்</item>
+        <item quantity="other">இலவச சோதனை: %d நாட்கள் மீதம்</item>
+    </plurals>
+    <string name="pro_trial_body">சோதனைக் காலத்தில் அனைத்தும் இலவசம். அது முடிந்த பிறகும் கட்டணங்கள் வரலாற்றில் சேமிக்கப்படும், ஆனால் Pro மட்டுமே அவற்றை அறிவிக்கும்.</string>
+    <string name="pro_active_title">Kural Pay Pro செயலில் உள்ளது</string>
+    <string name="pro_active_body">நன்றி! உங்கள் சந்தா ஒவ்வொரு ஆண்டும் புதுப்பிக்கப்படும். Google Play-ல் எப்போது வேண்டுமானாலும் ரத்துசெய்யலாம்.</string>
+    <string name="pro_lifetime_title">Kural Pay Pro: வாழ்நாள் முழுவதும் இலவசம்</string>
+    <string name="pro_lifetime_body">விளம்பரக் குறியீட்டால் திறக்கப்பட்டது. மகிழுங்கள்!</string>
+    <string name="pro_pending_title">கட்டணம் நிலுவையில் உள்ளது</string>
+    <string name="pro_pending_body">Google Play உங்கள் கட்டணத்தைச் செயலாக்குகிறது. முடிந்ததும் Pro இயங்கும்.</string>
+    <string name="pro_expired_title">இலவச சோதனை முடிந்தது</string>
+    <string name="pro_expired_body">அறிவிப்புகள் நிறுத்தப்பட்டுள்ளன. கட்டணங்கள் வரலாற்றில் சேமிக்கப்படுகின்றன. மீண்டும் கேட்க சந்தா செலுத்தவும்.</string>
+    <string name="pro_unlimited_title">அனைத்து அம்சங்களும் திறக்கப்பட்டுள்ளன</string>
+    <string name="pro_unlimited_body">இந்த Kural Pay பதிப்பில் சந்தா இல்லை.</string>
+    <string name="pro_includes">Pro-வில் உள்ளவை</string>
+    <string name="pro_feature_voice">ஒவ்வொரு கட்டணத்துக்கும் தமிழ், இந்தி அல்லது ஆங்கிலத்தில் குரல் அறிவிப்பு</string>
+    <string name="pro_feature_speaker">புளூடூத் ஸ்பீக்கருடன் இயங்கும், உங்கள் பாடலை நிறுத்தி அறிவிக்கும்</string>
+    <string name="pro_feature_history">வரலாற்றுத் தேடல், தினசரி மொத்தம் மற்றும் CSV ஏற்றுமதி</string>
+    <string name="pro_subscribe">ஆண்டுக்கு %1$s-க்கு சந்தா செலுத்து</string>
+    <string name="pro_price_loading">விலை ஏற்றப்படுகிறது…</string>
+    <string name="pro_terms">ஆண்டுக்கு %1$s, Google Play மூலம் செலுத்தப்படும். நீங்கள் ரத்துசெய்யும் வரை ஒவ்வொரு ஆண்டும் தானாகப் புதுப்பிக்கப்படும். Google Play › Payments &amp; subscriptions-ல் எப்போது வேண்டுமானாலும் ரத்துசெய்யலாம்.</string>
+    <string name="pro_price_unavailable">விலை கிடைக்கவில்லை. Google Play-ல் உள்நுழைந்து இணையத்துடன் இணைந்திருக்கிறீர்களா எனப் பார்க்கவும்.</string>
+    <string name="pro_manage">சந்தாவை நிர்வகி</string>
+    <string name="pro_redeem">விளம்பரக் குறியீடு உள்ளதா?</string>
+    <string name="pro_event_purchased">நன்றி! Kural Pay Pro இயங்குகிறது.</string>
+    <string name="pro_event_pending">கட்டணம் நிலுவையில் உள்ளது. முடிந்ததும் Pro இயங்கும்.</string>
+    <string name="pro_event_failed">வாங்குதல் முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <plurals name="dashboard_trial_left">
+        <item quantity="one">இலவச சோதனை %d நாளில் முடியும்</item>
+        <item quantity="other">இலவச சோதனை %d நாட்களில் முடியும்</item>
+    </plurals>
+    <string name="dashboard_trial_ended">இலவச சோதனை முடிந்தது: கட்டணங்கள் அறிவிக்கப்படவில்லை</string>
+    <string name="dashboard_trial_action">சந்தா</string>
     <string name="settings_section_voice">குரல்</string>
     <string name="settings_section_voice_desc">மொழி, வேகம், சுருதி மற்றும் ஒலியளவு</string>
     <string name="settings_section_filters">வடிகட்டிகள்</string>

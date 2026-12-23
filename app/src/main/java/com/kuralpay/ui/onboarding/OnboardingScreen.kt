@@ -34,9 +34,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -52,12 +54,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kuralpay.R
+import com.kuralpay.core.listener.NotificationAccess
 import com.kuralpay.core.oem.BatteryOptimization
 import com.kuralpay.ui.components.AutostartGuideDialog
 import com.kuralpay.ui.components.rememberNotificationAccessRequest
 import com.kuralpay.domain.VoiceLanguage
 import com.kuralpay.ui.components.labelRes
 import com.kuralpay.ui.theme.HealthColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private enum class OnboardingPage(
@@ -94,6 +98,26 @@ fun OnboardingScreen(
     val isLastPage = pagerState.currentPage == pages.lastIndex
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
+
+    // First launch: go straight to the notification-access step and ask. The disclosure
+    // dialog (with "Agree") still comes first, as Google Play requires, and "Agree" opens
+    // the system switch. Saved across rotation so it is asked only once.
+    var autoAsked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (autoAsked) return@LaunchedEffect
+        autoAsked = true
+        delay(AUTO_ASK_DELAY_MS) // let the welcome page appear first
+        if (!NotificationAccess.isGranted(context)) {
+            pagerState.animateScrollToPage(OnboardingPage.ACCESS.ordinal)
+            accessRequest.request()
+        }
+    }
+    // Back from the system screen with access granted: move on to the next step by itself.
+    LaunchedEffect(accessGranted) {
+        if (accessGranted && pagerState.currentPage == OnboardingPage.ACCESS.ordinal) {
+            pagerState.animateScrollToPage(OnboardingPage.ACCESS.ordinal + 1)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -181,6 +205,8 @@ fun OnboardingScreen(
         }
     }
 }
+
+private const val AUTO_ASK_DELAY_MS = 800L
 
 @Composable
 private fun OnboardingPageContent(

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "full" (sideloaded) flavor only: never part of the Play build. -->
+<resources>
+    <string name="access_restricted_hint">Switch greyed out, or a \"Restricted setting\" message? Android blocks this for apps installed from a file. Fix: tap Open App info below › tap ⋮ (top right) › Allow restricted settings › confirm. Then come back and tap Agree and continue.</string>
+    <string name="action_open_app_info">Open App info</string>
+</resources>

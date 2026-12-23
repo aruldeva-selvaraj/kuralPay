@@ -4,7 +4,7 @@
 with the sender's name and amount. It works with Google Pay, PhonePe, Paytm, BHIM,
 Amazon Pay, CRED, MobiKwik, Freecharge, WhatsApp Pay and bank apps.
 
-- 100% on-device: no internet permission, no analytics, no cloud backup.
+- 100% on-device: no servers, no analytics, no cloud backup. Only Google Play Billing (Pro subscription) talks to Google Play.
 - Voice announcements in Tamil (default), Hindi and English.
 - Android only (iOS doesn't let apps read other apps' notifications).
 

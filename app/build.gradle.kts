@@ -34,12 +34,16 @@ android {
             dimension = "distribution"
             buildConfigField("boolean", "SMS_SUPPORTED", "false")
             buildConfigField("boolean", "BATTERY_EXEMPTION_DIALOG", "false")
+            // 14-day trial, then the Pro subscription (Google Play Billing). Release builds only.
+            buildConfigField("boolean", "PAYWALL", "true")
         }
         create("full") {
             dimension = "distribution"
             versionNameSuffix = "-full"
             buildConfigField("boolean", "SMS_SUPPORTED", "true")
             buildConfigField("boolean", "BATTERY_EXEMPTION_DIALOG", "true")
+            // Sideloaded build: not sold through Play, so no paywall.
+            buildConfigField("boolean", "PAYWALL", "false")
         }
     }
 
@@ -157,6 +161,9 @@ dependencies {
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
     implementation(libs.androidx.datastore.preferences)
+
+    // Pro subscription (play flavor release builds only; see core/billing)
+    implementation(libs.play.billing)
 
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)

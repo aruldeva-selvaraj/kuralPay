@@ -16,6 +16,8 @@ datastore = "1.1.1"
 coroutines = "1.9.0"
 serialization = "1.7.3"
 coreSplashscreen = "1.0.1"
+# Google Play requires Billing Library 8+ for new apps and updates (from 31 Aug 2026).
+billing = "8.0.0"
 # Testing
 junit = "4.13.2"
 mockk = "1.13.13"
@@ -61,6 +63,9 @@ androidx-room-testing = { group = "androidx.room", name = "room-testing", versio
 androidx-paging-runtime = { group = "androidx.paging", name = "paging-runtime-ktx", version.ref = "paging" }
 androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# Google Play Billing (Pro subscription)
+play-billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
 
 # Kotlin
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }

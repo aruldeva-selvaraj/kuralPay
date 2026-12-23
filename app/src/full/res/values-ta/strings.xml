@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "full" (sideloaded) flavor only: never part of the Play build. -->
+<resources>
+    <string name="access_restricted_hint">ஸ்விட்ச் இயங்கவில்லையா அல்லது \"Restricted setting\" செய்தி வருகிறதா? கோப்பிலிருந்து நிறுவிய செயலிகளுக்கு Android இதைத் தடுக்கிறது. தீர்வு: கீழே உள்ள App info-ஐத் திறக்கவும் › மேலே வலதுபுறம் ⋮ › Allow restricted settings › உறுதிசெய்யவும். பிறகு திரும்பி வந்து \"ஒப்புக்கொண்டு தொடர்க\" அழுத்தவும்.</string>
+    <string name="action_open_app_info">App info-ஐத் திற</string>
+</resources>

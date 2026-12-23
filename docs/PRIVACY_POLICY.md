@@ -28,10 +28,20 @@ phone**. Your settings (voice language, filters, chosen apps) are stored the sam
 
 While a payment is being announced, Kural Pay may ask Android to pause music or video playing in
 other apps (you can switch this off in Settings → Voice). It does not read what you are playing.
+Kural Pay also checks whether a Bluetooth speaker or headphones are connected, to wake the speaker
+before an announcement and to show its name in Settings → Voice. This is not stored.
+
+## Subscription
+
+Kural Pay is free for 14 days, then requires a yearly Kural Pay Pro subscription. Purchases and
+promo codes are handled entirely by **Google Play**; Kural Pay never sees your card, UPI or bank
+details. The app only asks Google Play whether this Google account owns Kural Pay Pro, and keeps
+that answer on the phone. Google's handling of the purchase is covered by Google's privacy policy.
 
 ## What the app shares
 
-**Nothing.** Kural Pay has no internet permission, so it cannot send data anywhere. It has no
+**Nothing.** Kural Pay has no servers and never sends your payments, notifications or settings
+anywhere. The only outside contact is the Google Play app checking your Pro subscription. It has no
 analytics, advertising or crash-reporting SDKs. Its data is excluded from cloud backup and
 device-to-device transfer.
 

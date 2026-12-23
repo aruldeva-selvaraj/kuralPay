@@ -104,13 +104,24 @@ class PaymentRepository @Inject constructor(
     fun pagedHistory(filter: HistoryFilter): Flow<PagingData<Payment>> {
         val q = HistoryQuery.of(filter)
         return Pager(PagingConfig(pageSize = 50, enablePlaceholders = false)) {
-            paymentDao.historyPagingSource(q.search, q.allApps, q.apps, q.from, q.to)
+            with(q) {
+                paymentDao.historyPagingSource(
+                    search, inName, inVpa, inUtr, inAmountText, minPaise, maxPaise, allApps, apps, from, to,
+                )
+            }
         }.flow.map { page -> page.map { it.toDomain() } }
     }
 
-    suspend fun historyList(filter: HistoryFilter): List<Payment> {
-        val q = HistoryQuery.of(filter)
-        return paymentDao.historyList(q.search, q.allApps, q.apps, q.from, q.to).map { it.toDomain() }
+    suspend fun historyList(filter: HistoryFilter): List<Payment> = with(HistoryQuery.of(filter)) {
+        paymentDao.historyList(search, inName, inVpa, inUtr, inAmountText, minPaise, maxPaise, allApps, apps, from, to)
+            .map { it.toDomain() }
+    }
+
+    /** How many payments match [filter], and their total. */
+    fun observeHistorySummary(filter: HistoryFilter): Flow<TodaySummary> = with(HistoryQuery.of(filter)) {
+        paymentDao.observeHistorySummary(
+            search, inName, inVpa, inUtr, inAmountText, minPaise, maxPaise, allApps, apps, from, to,
+        ).map { TodaySummary(paiseToRupees(it.totalPaise), it.count) }
     }
 
     /** Totals for each of [dayStarts] (local midnights, oldest first), zero-filled. */

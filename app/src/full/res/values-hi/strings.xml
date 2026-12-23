@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "full" (sideloaded) flavor only: never part of the Play build. -->
+<resources>
+    <string name="access_restricted_hint">स्विच धुंधला है या \"Restricted setting\" संदेश आ रहा है? फ़ाइल से इंस्टॉल किए गए ऐप्स के लिए Android इसे रोकता है। उपाय: नीचे App info खोलें › ऊपर दाईं ओर ⋮ › Allow restricted settings › पुष्टि करें। फिर वापस आकर \"सहमत हैं, जारी रखें\" दबाएँ।</string>
+    <string name="action_open_app_info">App info खोलें</string>
+</resources>

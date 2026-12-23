@@ -9,6 +9,7 @@ import com.kuralpay.core.time.TimeSource
 import com.kuralpay.data.db.KuralDatabase
 import com.kuralpay.domain.HistoryFilter
 import com.kuralpay.domain.Payment
+import com.kuralpay.domain.SearchField
 import com.kuralpay.domain.SourceApp
 import com.kuralpay.domain.SourceType
 import kotlinx.coroutines.flow.first
@@ -143,6 +144,31 @@ class PaymentRepositoryTest {
             listOf("Suresh", "Ramesh Kumar"),
             repo.historyList(HistoryFilter(from = 500_000, to = 2_500_000)).map { it.senderName },
         )
+    }
+
+    @Test
+    fun `history searches only the chosen field`() = runTest {
+        repo.record(payment(amount = "500", name = "Ramesh", vpa = "kumar500@okaxis", at = 1_000_000))
+        repo.record(payment(amount = "1500", name = "Kumar Stores", vpa = "stores@ybl", at = 2_000_000))
+        repo.record(payment(amount = "499.50", name = "Priya", vpa = "priya@oksbi", at = 3_000_000))
+
+        suspend fun names(search: String, field: SearchField) =
+            repo.historyList(HistoryFilter(search = search, field = field)).map { it.senderName }.toSet()
+
+        // "kumar": name field finds the shop; UPI ID field finds Ramesh's VPA.
+        assertEquals(setOf("Kumar Stores"), names("kumar", SearchField.NAME))
+        assertEquals(setOf("Ramesh"), names("kumar", SearchField.UPI_ID))
+        assertEquals(setOf("Ramesh", "Kumar Stores"), names("kumar", SearchField.ALL))
+
+        // Amount field: exact rupees, not "contains" (so 500 doesn't find 1500).
+        assertEquals(setOf("Ramesh"), names("500", SearchField.AMOUNT))
+        assertEquals(setOf("Priya"), names("499.50", SearchField.AMOUNT))
+        assertEquals(setOf("Ramesh", "Priya"), names("400-600", SearchField.AMOUNT))
+        assertEquals(emptySet<String?>(), names("abc", SearchField.AMOUNT))
+
+        val summary = repo.observeHistorySummary(HistoryFilter(search = "400-1500", field = SearchField.AMOUNT)).first()
+        assertEquals(3, summary.count)
+        assertEquals(0, BigDecimal("2499.50").compareTo(summary.total))
     }
 
     @Test

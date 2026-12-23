@@ -23,7 +23,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.kuralpay.BuildConfig
 import com.kuralpay.ui.dashboard.DashboardScreen
-import com.kuralpay.ui.debug.DebugScreen
 import com.kuralpay.ui.history.HistoryScreen
 import com.kuralpay.ui.onboarding.OnboardingScreen
 import com.kuralpay.ui.settings.AboutScreen
@@ -107,9 +106,6 @@ fun KuralPayRoot(
             composable<SettingsAboutRoute> { AboutScreen(onBack = back) }
             if (BuildConfig.SMS_SUPPORTED) {
                 composable<SettingsSmsRoute> { SmsSettingsScreen(onBack = back) }
-            }
-            if (BuildConfig.DEBUG) {
-                composable<DebugRoute> { DebugScreen() }
             }
         }
     }

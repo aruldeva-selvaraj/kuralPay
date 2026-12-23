@@ -47,7 +47,7 @@ class SmsProcessor @Inject constructor(
     private val rawSampleDao: RawSampleDao,
 ) {
 
-    /** @param force process even when SMS backup is off (Debug screen simulation). */
+    /** @param force process even when SMS backup is off (used by tests). */
     suspend fun process(sender: String, body: String, receivedAt: Long, force: Boolean = false): SmsResult {
         val settings = settingsRepository.settings.first()
         if (!force && !(BuildConfig.SMS_SUPPORTED && settings.smsBackupEnabled)) return SmsResult.DISABLED

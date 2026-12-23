@@ -13,7 +13,7 @@ import java.math.RoundingMode
  * A stored payment. Amounts are kept as whole paise (Long) so SQL sums are exact.
  * Enums are stored by name; unknown names map to OTHER/NOTIFICATION when read.
  *
- * Keep in sync with [KuralMigrations.MIGRATION_1_2].
+ * Keep in sync with [KuralMigrations.MIGRATION_1_2] and [KuralMigrations.MIGRATION_2_3].
  */
 @Entity(
     tableName = "payments",
@@ -34,6 +34,8 @@ data class PaymentEntity(
     val rawText: String,
     val timestamp: Long,
     val announced: Boolean,
+    /** Added in v3; null for SMS and for payments saved before v3. */
+    val sourcePackage: String? = null,
 )
 
 /** Learned "UPI ID -> display name" pairs, used to name payers that arrive with only a VPA. */
@@ -65,6 +67,7 @@ fun PaymentEntity.toDomain() = Payment(
     rawText = rawText,
     timestamp = timestamp,
     announced = announced,
+    sourcePackage = sourcePackage,
 )
 
 fun Payment.toEntity() = PaymentEntity(
@@ -78,4 +81,5 @@ fun Payment.toEntity() = PaymentEntity(
     rawText = rawText,
     timestamp = timestamp,
     announced = announced,
+    sourcePackage = sourcePackage,
 )

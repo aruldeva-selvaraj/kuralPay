@@ -84,11 +84,13 @@ Payment detection is driven by [`app/src/main/assets/parser_rules.json`](app/src
 
 To support new wording:
 
-1. Debug tab → **Record raw samples** → receive a payment → **Export JSON**.
-2. Paste the text into the Debug tab's **Parser tester** to see which rule matches (or doesn't).
-3. Add a sample to `app/src/test/resources/samples/notification_samples.json`
-   (`expect: credit` with the exact fields, or `expect: ignore`), then fix the rule until
-   `gradlew.bat testDebugUnitTest` passes.
+1. Copy the notification's exact title and text. Take a screenshot of the notification shade, or
+   run `adb shell dumpsys notification --noredact` and find the package.
+2. Add a sample to `app/src/test/resources/samples/notification_samples.json`
+   (`expect: credit` with the exact fields, or `expect: ignore`; title on the first line).
+3. Fix the rule until `gradlew.bat testPlayDebugUnitTest` passes.
+
+The in-app Debug tab was removed before release.
 
 ## Roadmap
 

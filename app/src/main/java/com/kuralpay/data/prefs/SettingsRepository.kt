@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.kuralpay.domain.Settings
+import com.kuralpay.domain.SourceApp
 import com.kuralpay.domain.VoiceLanguage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -48,10 +49,12 @@ class SettingsRepository @Inject constructor(
         it[Keys.QUIET_START] = startMinutes
         it[Keys.QUIET_END] = endMinutes
     }
-    suspend fun setAllowedPackages(value: Set<String>) = edit { it[Keys.ALLOWED_PACKAGES] = value }
+    suspend fun setAllowedPackages(value: Set<String>) = edit {
+        it[Keys.ALLOWED_PACKAGES] = value
+        it[Keys.SEEN_DEFAULT_PACKAGES] = SourceApp.defaultAllowlist
+    }
     suspend fun setSmsBackupEnabled(value: Boolean) = edit { it[Keys.SMS_BACKUP] = value }
     suspend fun setStatusNotificationEnabled(value: Boolean) = edit { it[Keys.STATUS_NOTIFICATION] = value }
-    suspend fun setLogOnlyMode(value: Boolean) = edit { it[Keys.LOG_ONLY] = value }
 
     private suspend fun edit(block: suspend (MutablePreferences) -> Unit) {
         dataStore.edit(block)
@@ -74,10 +77,15 @@ class SettingsRepository @Inject constructor(
             quietHoursEnabled = this[Keys.QUIET_ENABLED] ?: defaults.quietHoursEnabled,
             quietStartMinutes = this[Keys.QUIET_START] ?: defaults.quietStartMinutes,
             quietEndMinutes = this[Keys.QUIET_END] ?: defaults.quietEndMinutes,
-            allowedPackages = this[Keys.ALLOWED_PACKAGES] ?: defaults.allowedPackages,
+            allowedPackages = SourceApp.resolveAllowlist(
+                saved = this[Keys.ALLOWED_PACKAGES],
+                seenDefaults = this[Keys.SEEN_DEFAULT_PACKAGES],
+            ),
             smsBackupEnabled = this[Keys.SMS_BACKUP] ?: defaults.smsBackupEnabled,
             statusNotificationEnabled = this[Keys.STATUS_NOTIFICATION] ?: defaults.statusNotificationEnabled,
-            logOnlyMode = this[Keys.LOG_ONLY] ?: defaults.logOnlyMode,
+            // Raw-sample recording had no switch outside the removed Debug screen, so it is
+            // always off in the app, even if an earlier test build saved it as on.
+            logOnlyMode = false,
         )
     }
 
@@ -95,8 +103,8 @@ class SettingsRepository @Inject constructor(
         val QUIET_START = intPreferencesKey("quiet_start_minutes")
         val QUIET_END = intPreferencesKey("quiet_end_minutes")
         val ALLOWED_PACKAGES = stringSetPreferencesKey("allowed_packages")
+        val SEEN_DEFAULT_PACKAGES = stringSetPreferencesKey("seen_default_packages")
         val SMS_BACKUP = booleanPreferencesKey("sms_backup_enabled")
         val STATUS_NOTIFICATION = booleanPreferencesKey("status_notification_enabled")
-        val LOG_ONLY = booleanPreferencesKey("log_only_mode")
     }
 }

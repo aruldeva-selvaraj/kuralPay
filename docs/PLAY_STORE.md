@@ -113,7 +113,7 @@ Play counts data as "collected" only if it leaves the device. Kural Pay has no i
 - [ ] `gradlew.bat test` passes
 - [ ] Merged manifest (`playRelease`) has no SMS, battery-exemption, `INTERNET` or `QUERY_ALL_PACKAGES` permission
 - [ ] Release build on a real phone: the disclosure dialog appears before notification access, from onboarding **and** from the Dashboard card
-- [ ] A real ₹1 payment is announced; Debug tab **not** visible
+- [ ] A real ₹1 payment is announced, with the paying app's icon in the list
 - [ ] Reboot test: payment announced without opening the app
 - [ ] Listing text and graphics contain no third-party brand names or logos
 - [ ] Privacy policy hosted, contact email filled in

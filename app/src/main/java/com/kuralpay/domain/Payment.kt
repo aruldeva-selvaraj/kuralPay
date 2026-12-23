@@ -12,6 +12,8 @@ import java.math.BigDecimal
  * @property rawText Original notification or SMS text, kept for debugging and replay.
  * @property timestamp Epoch millis when the payment was detected.
  * @property announced Whether the payment was spoken aloud.
+ * @property sourcePackage Package of the app whose notification reported it (null for SMS).
+ *   Lets the UI show that app's own icon, including for bank apps the user added.
  */
 data class Payment(
     val id: Long = 0,
@@ -24,7 +26,12 @@ data class Payment(
     val rawText: String,
     val timestamp: Long,
     val announced: Boolean = false,
+    val sourcePackage: String? = null,
 ) {
+    /** Package whose icon represents this payment: the reporting app, else the known app's package. */
+    val iconPackage: String?
+        get() = sourcePackage ?: sourceApp.packageName
+
     /**
      * Best available label for the payer: name, then the VPA username, else null.
      * A VPA username that is just a phone number (9876543210@ybl) isn't a useful label.

@@ -1,6 +1,6 @@
 {
   "_comment": "Kural Pay parser rules. Java regex; flags: case-insensitive, unicode case, multiline. Macros: ${NAME}. Named groups: amount (required), name, vpa, utr. Reject rules run first and always win. Among credit rules, the first match WITH a sender name wins; otherwise the first nameless match is used.",
-  "version": 1,
+  "version": 2,
 
   "macros": {
     "AMT": "(?:₹|\\bRs\\.?|\\bINR)\\s*\\d[\\d,]*(?:\\.\\d{1,2})?",
@@ -48,8 +48,53 @@
     "com.google.android.apps.nbu.paisa.user": {
       "_comment": "Google Pay. Common rules cover 'X paid you ₹N' and the title=name / text='Paid you ₹N' layout."
     },
+    "com.google.android.apps.nbu.paisa.merchant": {
+      "_comment": "Google Pay for Business (merchant). Same rules as the other business apps: merchant wording + settlement/summary rejects. Verify against real notifications.",
+      "credit": [
+        { "id": "biz_amount_received_newline_from_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+)?received\\b[^\\n]*\\n\\s*(?:from|by)\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_name_paid_amount", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?(?:paid|sent)\\s+(?<amount>${AMT})(?![\\d.,]*\\s+to\\b)" },
+        { "id": "biz_amount_paid_by_name", "pattern": "(?<amount>${AMT})\\s+(?:paid|sent)\\s+by\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_of_amount_from_name", "pattern": "\\bpayment\\s+of\\s+(?<amount>${AMT})\\s+(?:received\\s+)?from\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_received_amount_from_name", "pattern": "\\b(?:payment|money)\\s+received\\b[\\s\\S]{0,40}?(?<amount>${AMT})\\s+from\\s+(?<name>${NAME})${END}" }
+      ],
+      "reject": [
+        { "id": "biz_settlement_and_summary", "pattern": "\\b(?:settle(?:d|ment|ments)?|payouts?|summary|total|collections?|statements?|today'?s?|yesterday'?s?)\\b" },
+        { "id": "biz_payment_count", "pattern": "\\b\\d+\\s+(?:payments|transactions|orders)\\b" },
+        { "id": "biz_products", "pattern": "\\b(?:sound\\s*box|speaker|qr\\s+(?:kit|stand|sticker|order)|kyc|verify|verification|business\\s+loan)\\b" }
+      ]
+    },
     "com.phonepe.app": {
       "_comment": "PhonePe. Common rules cover 'Received ₹N from X' and 'X has sent ₹N to your bank account'."
+    },
+    "com.phonepe.app.business": {
+      "_comment": "PhonePe Business (merchant). Same rules as the other business apps.",
+      "credit": [
+        { "id": "biz_amount_received_newline_from_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+)?received\\b[^\\n]*\\n\\s*(?:from|by)\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_name_paid_amount", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?(?:paid|sent)\\s+(?<amount>${AMT})(?![\\d.,]*\\s+to\\b)" },
+        { "id": "biz_amount_paid_by_name", "pattern": "(?<amount>${AMT})\\s+(?:paid|sent)\\s+by\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_of_amount_from_name", "pattern": "\\bpayment\\s+of\\s+(?<amount>${AMT})\\s+(?:received\\s+)?from\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_received_amount_from_name", "pattern": "\\b(?:payment|money)\\s+received\\b[\\s\\S]{0,40}?(?<amount>${AMT})\\s+from\\s+(?<name>${NAME})${END}" }
+      ],
+      "reject": [
+        { "id": "biz_settlement_and_summary", "pattern": "\\b(?:settle(?:d|ment|ments)?|payouts?|summary|total|collections?|statements?|today'?s?|yesterday'?s?)\\b" },
+        { "id": "biz_payment_count", "pattern": "\\b\\d+\\s+(?:payments|transactions|orders)\\b" },
+        { "id": "biz_products", "pattern": "\\b(?:sound\\s*box|speaker|qr\\s+(?:kit|stand|sticker|order)|kyc|verify|verification|business\\s+loan)\\b" }
+      ]
+    },
+    "com.paytm.business": {
+      "_comment": "Paytm for Business (merchant). Same rules as the other business apps.",
+      "credit": [
+        { "id": "biz_amount_received_newline_from_name", "pattern": "(?<amount>${AMT})\\s+(?:has\\s+been\\s+)?received\\b[^\\n]*\\n\\s*(?:from|by)\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_name_paid_amount", "pattern": "${START}(?<name>${NAME})\\s+(?:has\\s+)?(?:paid|sent)\\s+(?<amount>${AMT})(?![\\d.,]*\\s+to\\b)" },
+        { "id": "biz_amount_paid_by_name", "pattern": "(?<amount>${AMT})\\s+(?:paid|sent)\\s+by\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_of_amount_from_name", "pattern": "\\bpayment\\s+of\\s+(?<amount>${AMT})\\s+(?:received\\s+)?from\\s+(?<name>${NAME})${END}" },
+        { "id": "biz_payment_received_amount_from_name", "pattern": "\\b(?:payment|money)\\s+received\\b[\\s\\S]{0,40}?(?<amount>${AMT})\\s+from\\s+(?<name>${NAME})${END}" }
+      ],
+      "reject": [
+        { "id": "biz_settlement_and_summary", "pattern": "\\b(?:settle(?:d|ment|ments)?|payouts?|summary|total|collections?|statements?|today'?s?|yesterday'?s?)\\b" },
+        { "id": "biz_payment_count", "pattern": "\\b\\d+\\s+(?:payments|transactions|orders)\\b" },
+        { "id": "biz_products", "pattern": "\\b(?:sound\\s*box|speaker|qr\\s+(?:kit|stand|sticker|order)|kyc|verify|verification|business\\s+loan)\\b" }
+      ]
     },
     "net.one97.paytm": {
       "credit": [

@@ -6,7 +6,6 @@
     <string name="nav_dashboard">Dashboard</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
-    <string name="nav_debug">Debug</string>
 
     <!-- Common actions -->
     <string name="action_next">Next</string>
@@ -14,7 +13,6 @@
     <string name="action_skip">Skip</string>
     <string name="action_get_started">Get started</string>
     <string name="action_test_announcement">Test voice</string>
-    <string name="action_back">Back</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
@@ -220,31 +218,4 @@
     <string name="settings_section_reliability_desc">Battery, autostart and status notification</string>
     <string name="settings_section_privacy">Privacy</string>
     <string name="settings_section_privacy_desc">Clear history and privacy policy</string>
-
-    <!-- Debug (debug builds only, so these are English-only) -->
-    <string name="debug_title">Debug tools</string>
-    <string name="debug_last_event" translatable="false">Last UPI notification: %1$s</string>
-    <string name="debug_recording_title" translatable="false">Record raw samples</string>
-    <string name="debug_recording_desc" translatable="false">Save the text of every notification from allowlisted UPI apps. Export them to build parser rules.</string>
-    <string name="debug_send_test" translatable="false">Send test payment notification</string>
-    <string name="debug_test_channel_name" translatable="false">Kural Pay test payments</string>
-    <string name="debug_samples_header" translatable="false">Raw samples (%1$d)</string>
-    <string name="debug_export" translatable="false">Export JSON</string>
-    <string name="debug_clear" translatable="false">Clear</string>
-    <string name="debug_no_samples_title" translatable="false">No samples yet</string>
-    <string name="debug_no_samples_body" translatable="false">Turn on recording, then receive a payment or send a test notification.</string>
-    <string name="debug_export_done" translatable="false">Exported %1$d samples</string>
-    <string name="debug_export_failed" translatable="false">Export failed: %1$s</string>
-    <string name="debug_cleared" translatable="false">Samples cleared</string>
-    <string name="debug_test_sent" translatable="false">Test notification sent</string>
-    <string name="debug_notifications_blocked" translatable="false">Notifications are blocked for Kural Pay</string>
-    <string name="debug_parser_title" translatable="false">Parser tester</string>
-    <string name="debug_parser_input" translatable="false">Notification text (title on the first line)</string>
-    <string name="debug_parse_credit" translatable="false">✅ %1$s from %2$s</string>
-    <string name="debug_parse_details" translatable="false">VPA: %1$s · UTR: %2$s · rule: %3$s</string>
-    <string name="debug_parse_rejected" translatable="false">⛔ Ignored (rule: %1$s)</string>
-    <string name="debug_parse_no_match" translatable="false">❔ No rule matched</string>
-    <string name="debug_unknown_sender" translatable="false">unknown sender</string>
-    <string name="debug_simulate_sms" translatable="false">Simulate bank SMS</string>
-    <string name="debug_sms_result" translatable="false">SMS: %1$s</string>
 </resources>

@@ -18,6 +18,41 @@ class SourceAppTest {
     }
 
     @Test
+    fun `fromPackage maps merchant apps`() {
+        assertEquals(SourceApp.GPAY_BUSINESS, SourceApp.fromPackage("com.google.android.apps.nbu.paisa.merchant"))
+        assertEquals(SourceApp.PHONEPE_BUSINESS, SourceApp.fromPackage("com.phonepe.app.business"))
+        assertEquals(SourceApp.PAYTM_BUSINESS, SourceApp.fromPackage("com.paytm.business"))
+    }
+
+    @Test
+    fun `allowlist is the defaults until the user saves one`() {
+        assertEquals(SourceApp.defaultAllowlist, SourceApp.resolveAllowlist(saved = null, seenDefaults = null))
+    }
+
+    @Test
+    fun `a list saved by 1_0_0 gains the new business apps`() {
+        val saved = SourceApp.legacyDefaultAllowlist - "com.whatsapp"
+        val resolved = SourceApp.resolveAllowlist(saved, seenDefaults = null)
+        assertTrue("com.phonepe.app.business" in resolved)
+        assertTrue("com.google.android.apps.nbu.paisa.merchant" in resolved)
+        assertFalse("user's choice is kept", "com.whatsapp" in resolved)
+    }
+
+    @Test
+    fun `an app switched off after the upgrade stays off`() {
+        val saved = SourceApp.defaultAllowlist - "com.paytm.business"
+        val resolved = SourceApp.resolveAllowlist(saved, seenDefaults = SourceApp.defaultAllowlist)
+        assertFalse("com.paytm.business" in resolved)
+    }
+
+    @Test
+    fun `custom bank apps in the saved list are kept`() {
+        val saved = setOf("com.example.bank")
+        val resolved = SourceApp.resolveAllowlist(saved, seenDefaults = SourceApp.defaultAllowlist)
+        assertEquals(saved, resolved)
+    }
+
+    @Test
     fun `fromPackage falls back to OTHER for unknown apps`() {
         assertEquals(SourceApp.OTHER, SourceApp.fromPackage("com.example.bank"))
     }
@@ -25,7 +60,7 @@ class SourceAppTest {
     @Test
     fun `default allowlist has every app package and no null entries`() {
         val allowlist = SourceApp.defaultAllowlist
-        assertEquals(9, allowlist.size)
+        assertEquals(12, allowlist.size)
         assertTrue("com.phonepe.app" in allowlist)
         assertFalse(allowlist.any { it.isBlank() })
     }

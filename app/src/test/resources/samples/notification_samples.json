@@ -1,5 +1,5 @@
 {
-  "_comment": "Parser regression samples. expect = credit (must announce, with exact fields) or ignore (must NOT announce). Text is the combined notification text: title on the first line. Add real samples exported from the Debug screen here.",
+  "_comment": "Parser regression samples. expect = credit (must announce, with exact fields) or ignore (must NOT announce). Text is the combined notification text: title on the first line. Add real notification texts here (see README, Parser rules).",
   "cases": [
     { "app": "com.google.android.apps.nbu.paisa.user", "expect": "credit", "text": "Ramesh Kumar\nPaid you ₹500", "amount": "500", "name": "Ramesh Kumar" },
     { "app": "com.google.android.apps.nbu.paisa.user", "expect": "credit", "text": "Payment received\nRamesh Kumar paid you ₹1,250.00", "amount": "1250", "name": "Ramesh Kumar" },
@@ -88,6 +88,30 @@
     { "app": "com.freecharge.android", "expect": "ignore", "text": "Recharge of ₹199 successful" },
     { "app": "com.freecharge.android", "expect": "ignore", "text": "Use coupon FC50 to get ₹50 off" },
     { "app": "com.freecharge.android", "expect": "ignore", "text": "You paid ₹100 to Ramesh" },
+
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "credit", "text": "₹100 received\nFrom RAMESH KUMAR", "amount": "100", "name": "Ramesh Kumar" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "credit", "text": "Payment received\nSuresh paid ₹250", "amount": "250", "name": "Suresh" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "credit", "text": "You received ₹1,500 from Anitha via Google Pay for Business", "amount": "1500", "name": "Anitha" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "credit", "text": "₹75.50 paid by Karthik", "amount": "75.50", "name": "Karthik" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "ignore", "text": "₹12,500 settled to your bank account" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "ignore", "text": "Today's collection\n₹5,000 from 23 payments" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "ignore", "text": "Ramesh paid ₹100 to Suresh" },
+    { "app": "com.google.android.apps.nbu.paisa.merchant", "expect": "ignore", "text": "Order your free QR stand for ₹0" },
+
+    { "app": "com.phonepe.app.business", "expect": "credit", "text": "Received ₹ 500 from RAMESH KUMAR", "amount": "500", "name": "Ramesh Kumar" },
+    { "app": "com.phonepe.app.business", "expect": "credit", "text": "Money Received\n₹1,200 received from Priya", "amount": "1200", "name": "Priya" },
+    { "app": "com.phonepe.app.business", "expect": "credit", "text": "Payment of ₹750 received from Vijay", "amount": "750", "name": "Vijay" },
+    { "app": "com.phonepe.app.business", "expect": "credit", "text": "₹300 received from vijay@ybl", "amount": "300", "vpa": "vijay@ybl" },
+    { "app": "com.phonepe.app.business", "expect": "ignore", "text": "₹5,000 settlement credited to your bank account" },
+    { "app": "com.phonepe.app.business", "expect": "ignore", "text": "You received ₹8,400 today from 31 payments" },
+    { "app": "com.phonepe.app.business", "expect": "ignore", "text": "Ramesh Kumar requested ₹300" },
+
+    { "app": "com.paytm.business", "expect": "credit", "text": "Received ₹200 from Lakshmi", "amount": "200", "name": "Lakshmi" },
+    { "app": "com.paytm.business", "expect": "credit", "text": "₹1,000 received\nFrom SELVAM", "amount": "1000", "name": "Selvam" },
+    { "app": "com.paytm.business", "expect": "credit", "text": "Payment received\n₹450 from Meena", "amount": "450", "name": "Meena" },
+    { "app": "com.paytm.business", "expect": "ignore", "text": "₹3,200 settled to your bank account" },
+    { "app": "com.paytm.business", "expect": "ignore", "text": "Daily summary: ₹4,500 received" },
+    { "app": "com.paytm.business", "expect": "ignore", "text": "Get Paytm Soundbox at ₹1 offer" },
 
     { "app": "com.whatsapp", "expect": "credit", "text": "Ramesh Kumar sent you ₹500", "amount": "500", "name": "Ramesh Kumar" },
     { "app": "com.whatsapp", "expect": "credit", "text": "You received ₹200 from Priya via WhatsApp Pay", "amount": "200", "name": "Priya" },

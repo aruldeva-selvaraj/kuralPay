@@ -14,7 +14,13 @@ data class ParsedPayment(
     /** Id of the rule that matched, for debugging. */
     val ruleId: String,
 ) {
-    fun toPayment(sourceApp: SourceApp, sourceType: SourceType, rawText: String, timestamp: Long) = Payment(
+    fun toPayment(
+        sourceApp: SourceApp,
+        sourceType: SourceType,
+        rawText: String,
+        timestamp: Long,
+        sourcePackage: String? = null,
+    ) = Payment(
         amount = amount,
         senderName = senderName,
         senderVpa = senderVpa,
@@ -23,6 +29,7 @@ data class ParsedPayment(
         sourceType = sourceType,
         rawText = rawText,
         timestamp = timestamp,
+        sourcePackage = sourcePackage,
     )
 }
 

@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** What happened to a notification; returned for tests and the Debug screen. */
+/** What happened to a notification; returned for tests. */
 sealed interface ProcessResult {
     /** Not from an allowlisted app, or a summary/ongoing notification. */
     data object Filtered : ProcessResult
@@ -98,6 +98,7 @@ class NotificationProcessor @Inject constructor(
             sourceType = SourceType.NOTIFICATION,
             rawText = text,
             timestamp = snapshot.postTime.takeIf { it > 0 } ?: now,
+            sourcePackage = snapshot.packageName,
         )
         val record = paymentRepository.record(payment)
         if (BuildConfig.DEBUG) Log.d(TAG, "Recorded: $record")

@@ -10,10 +10,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  *
  * v1 (Phase 2): raw_samples.
  * v2 (Phase 4): payments, vpa_name_cache.
+ * v3: payments.sourcePackage (for the app icon next to each payment).
  */
 @Database(
     entities = [RawSampleEntity::class, PaymentEntity::class, VpaNameEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class KuralDatabase : RoomDatabase() {
@@ -63,5 +64,12 @@ object KuralMigrations {
         }
     }
 
-    val ALL = arrayOf(MIGRATION_1_2)
+    /** Nullable column without a default, matching Room's schema for `sourcePackage: String?`. */
+    val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `payments` ADD COLUMN `sourcePackage` TEXT")
+        }
+    }
+
+    val ALL = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 }

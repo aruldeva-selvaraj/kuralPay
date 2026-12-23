@@ -70,7 +70,7 @@ object NotificationTextExtractor {
 /** Notification-level filter applied before any text processing. */
 object NotificationFilter {
 
-    /** Channel used by the Debug screen's "Send test notification". */
+    /** Channel for Kural Pay's own test notifications; accepted only in debug builds. */
     const val DEBUG_CHANNEL_ID = "kural_debug_test"
 
     private const val SKIP_FLAGS =

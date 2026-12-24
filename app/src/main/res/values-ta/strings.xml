@@ -260,6 +260,9 @@
     </plurals>
     <string name="dashboard_trial_ended">இலவச சோதனை முடிந்தது: கட்டணங்கள் அறிவிக்கப்படவில்லை</string>
     <string name="dashboard_trial_action">சந்தா</string>
+    <string name="dashboard_last_payment">கடைசி கட்டணம்</string>
+    <string name="dashboard_no_payments_yet">இன்னும் கட்டணம் எதுவும் வரவில்லை</string>
+    <string name="dashboard_last_payment_pro">கடைசி கட்டணம் Pro வசதி</string>
     <string name="settings_section_voice">குரல்</string>
     <string name="settings_section_voice_desc">மொழி, வேகம், சுருதி மற்றும் ஒலியளவு</string>
     <string name="settings_section_filters">வடிகட்டிகள்</string>

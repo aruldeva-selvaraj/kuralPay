@@ -13,6 +13,7 @@ import com.kuralpay.domain.SourceType
 import com.kuralpay.domain.VoiceLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -128,7 +129,7 @@ class Announcer @Inject constructor(
             if (spokenLanguage != null) {
                 val text = sentenceFor(payment, spokenLanguage, settings)
                 repeat(settings.repeatCount.coerceIn(1, 2)) {
-                    if (speakWithRetry(text, settings) != SpeakResult.FAILED) spoken = true
+                    if (speakWithRetry(text, settings) == SpeakResult.DONE) spoken = true
                 }
             }
         }
@@ -139,13 +140,22 @@ class Announcer @Inject constructor(
         }
     }
 
-    /** One retry after a failure: the engine is re-created on errors, so a second try usually works. */
+    /**
+     * Up to [MAX_SPEAK_ATTEMPTS] tries. After a failure or a timeout the engine has been reset,
+     * so each retry builds a fresh one (the phone's voice service may have been killed or be
+     * restarting, which usually takes a second or two).
+     */
     private suspend fun speakWithRetry(text: String, settings: Settings): SpeakResult {
-        val first = tts.speak(text, settings.speechRate, settings.pitch)
-        if (first != SpeakResult.FAILED) return first
-        Log.w(TAG, "Speech failed; retrying once")
-        tts.prepare(settings.language)
-        return tts.speak(text, settings.speechRate, settings.pitch)
+        var result = tts.speak(text, settings.speechRate, settings.pitch)
+        var attempt = 1
+        while (result != SpeakResult.DONE && attempt < MAX_SPEAK_ATTEMPTS) {
+            Log.w(TAG, "Speech $result; retry $attempt")
+            delay(RETRY_DELAY_MS)
+            tts.prepare(settings.language)
+            result = tts.speak(text, settings.speechRate, settings.pitch)
+            attempt++
+        }
+        return result
     }
 
     /** @return the language that will actually be spoken (null = none) and the resulting status. */
@@ -181,6 +191,9 @@ class Announcer @Inject constructor(
 
     private companion object {
         const val TAG = "KuralAnnouncer"
+
+        const val MAX_SPEAK_ATTEMPTS = 3
+        const val RETRY_DELAY_MS = 800L
 
         /** Most Bluetooth speakers wake within a second; 1.2 s leaves a margin. */
         const val BLUETOOTH_WAKE_MS = 1_200

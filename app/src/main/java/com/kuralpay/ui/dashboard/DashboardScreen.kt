@@ -12,15 +12,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -62,9 +68,22 @@ fun DashboardScreen(
     val context = LocalContext.current
     val accessRequest = rememberNotificationAccessRequest()
 
+    val snackbar = remember { SnackbarHostState() }
+
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
+    LaunchedEffect(Unit) {
+        viewModel.messages.collect { message ->
+            val result = snackbar.showSnackbar(
+                message = context.getString(message.resId),
+                actionLabel = if (message.needsPro) context.getString(R.string.dashboard_trial_action) else null,
+            )
+            if (result == SnackbarResult.ActionPerformed) onOpenPro()
+        }
+    }
+
     DashboardContent(
+        snackbarHost = { SnackbarHost(snackbar) },
         state = state,
         onFixListener = { status ->
             when (status) {
@@ -75,6 +94,7 @@ fun DashboardScreen(
         },
         onFixBattery = { BatteryOptimization.request(context) },
         onTestAnnouncement = viewModel::testAnnouncement,
+        onLastPayment = viewModel::announceLastPayment,
         onOpenPro = onOpenPro,
     )
 }
@@ -163,16 +183,38 @@ private fun DashboardContent(
     onFixListener: (ListenerStatus) -> Unit,
     onFixBattery: () -> Unit,
     onTestAnnouncement: () -> Unit,
+    onLastPayment: () -> Unit,
     onOpenPro: () -> Unit,
+    snackbarHost: @Composable () -> Unit = {},
 ) {
     KuralScreenScaffold(
         title = stringResource(R.string.app_name),
+        snackbarHost = snackbarHost,
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onTestAnnouncement,
-                icon = { Icon(Icons.Filled.RecordVoiceOver, contentDescription = null) },
-                text = { Text(stringResource(R.string.action_test_announcement)) },
-            )
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Speaks the most recent payment again: who paid and how much. Pro only.
+                val locked = state.access?.canAnnounce == false
+                ExtendedFloatingActionButton(
+                    onClick = onLastPayment,
+                    icon = {
+                        Icon(
+                            if (locked) Icons.Filled.Lock else Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = null,
+                        )
+                    },
+                    text = { Text(stringResource(R.string.dashboard_last_payment)) },
+                )
+                ExtendedFloatingActionButton(
+                    onClick = onTestAnnouncement,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    icon = { Icon(Icons.Filled.RecordVoiceOver, contentDescription = null) },
+                    text = { Text(stringResource(R.string.action_test_announcement)) },
+                )
+            }
         },
     ) { padding ->
         LazyColumn(
@@ -216,8 +258,8 @@ private fun DashboardContent(
                 items(state.todayPayments, key = { it.id }) { payment ->
                     PaymentRow(payment)
                 }
-                // Keep the last row clear of the floating "Test voice" button.
-                item { Spacer(Modifier.height(72.dp)) }
+                // Keep the last row clear of the two floating buttons.
+                item { Spacer(Modifier.height(140.dp)) }
             }
         }
     }
@@ -262,6 +304,7 @@ private fun DashboardPreview() {
             onFixListener = {},
             onFixBattery = {},
             onTestAnnouncement = {},
+            onLastPayment = {},
             onOpenPro = {},
         )
     }

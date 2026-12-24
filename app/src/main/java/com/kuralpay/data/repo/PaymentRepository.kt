@@ -99,6 +99,9 @@ class PaymentRepository @Inject constructor(
     fun observePaymentsSince(since: Long, limit: Int = 100): Flow<List<Payment>> =
         paymentDao.observeSince(since, limit).map { rows -> rows.map { it.toDomain() } }
 
+    /** The most recently received payment (any day), or null if none is saved. */
+    suspend fun latestPayment(): Payment? = paymentDao.latest()?.toDomain()
+
     suspend fun clearAll() = paymentDao.clear()
 
     fun pagedHistory(filter: HistoryFilter): Flow<PagingData<Payment>> {

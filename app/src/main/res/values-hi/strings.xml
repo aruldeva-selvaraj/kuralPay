@@ -260,6 +260,9 @@
     </plurals>
     <string name="dashboard_trial_ended">मुफ़्त ट्रायल खत्म: भुगतानों की घोषणा नहीं हो रही</string>
     <string name="dashboard_trial_action">सब्सक्राइब</string>
+    <string name="dashboard_last_payment">आखिरी भुगतान</string>
+    <string name="dashboard_no_payments_yet">अभी तक कोई भुगतान नहीं मिला</string>
+    <string name="dashboard_last_payment_pro">आखिरी भुगतान Pro सुविधा है</string>
     <string name="settings_section_voice">आवाज़</string>
     <string name="settings_section_voice_desc">भाषा, गति, पिच और वॉल्यूम</string>
     <string name="settings_section_filters">फ़िल्टर</string>

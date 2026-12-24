@@ -26,7 +26,10 @@ enum class SpeakResult {
     /** It could not be played (engine error, stopped). Safe to retry. */
     FAILED,
 
-    /** Accepted but no completion within the timeout. It may still play, so don't retry. */
+    /**
+     * No completion within the timeout (a hung or very slow engine). The utterance was
+     * stopped and the engine reset, so it is safe to retry without it playing twice.
+     */
     TIMED_OUT,
 }
 
@@ -34,6 +37,10 @@ enum class SpeakResult {
  * Coroutine wrapper around Android [TextToSpeech].
  *
  * - One engine for the app's lifetime, created lazily and re-created after errors.
+ * - The chosen language is remembered and re-applied whenever the engine is re-created, so a
+ *   rebuilt engine never falls back to the phone's default voice.
+ * - An offline voice is preferred: Google's Tamil and Hindi voices can be "network" voices,
+ *   which fail without a connection, so the chime plays but no voice follows.
  * - [speak] suspends until the utterance finishes (or fails or times out), which is
  *   what lets the Announcer queue announcements one after another.
  */
@@ -43,6 +50,9 @@ class TtsEngine @Inject constructor(
 ) {
     private val lock = Mutex()
     private var tts: TextToSpeech? = null
+
+    /** The language last selected by [prepare]; re-applied to a re-created engine. */
+    @Volatile private var language: VoiceLanguage? = null
 
     /** Completes with true when an utterance finished playing, false when it failed or was stopped. */
     private val pending = ConcurrentHashMap<String, CompletableDeferred<Boolean>>()
@@ -67,8 +77,12 @@ class TtsEngine @Inject constructor(
      */
     suspend fun prepare(language: VoiceLanguage): VoiceLanguage? {
         val engine = engine() ?: return null
-        if (setLanguage(engine, language)) return language
+        if (setLanguage(engine, language)) {
+            this.language = language
+            return language
+        }
         if (language != VoiceLanguage.ENGLISH && setLanguage(engine, VoiceLanguage.ENGLISH)) {
+            this.language = VoiceLanguage.ENGLISH
             return VoiceLanguage.ENGLISH
         }
         return null
@@ -83,7 +97,9 @@ class TtsEngine @Inject constructor(
         val id = UUID.randomUUID().toString()
         val done = CompletableDeferred<Boolean>()
         pending[id] = done
-        val result = engine.speak(text, TextToSpeech.QUEUE_ADD, null, id)
+        // FLUSH: the Announcer plays one sentence at a time, so anything still queued inside the
+        // engine is stale (for example a sentence that hung earlier) and must not delay this one.
+        val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
         if (result != TextToSpeech.SUCCESS) {
             pending.remove(id)
             Log.w(TAG, "speak() returned $result; resetting engine")
@@ -99,15 +115,42 @@ class TtsEngine @Inject constructor(
                 SpeakResult.FAILED
             }
             null -> {
-                Log.w(TAG, "Utterance timed out")
+                // A hung engine would stay silent for every later payment too: stop and rebuild it.
+                Log.w(TAG, "Utterance timed out; resetting engine")
+                runCatching { engine.stop() }
+                reset()
                 SpeakResult.TIMED_OUT
             }
         }
     }
 
     private fun setLanguage(engine: TextToSpeech, language: VoiceLanguage): Boolean {
-        val result = engine.setLanguage(Locale.forLanguageTag(language.localeTag))
-        return result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED
+        val locale = Locale.forLanguageTag(language.localeTag)
+        val result = engine.setLanguage(locale)
+        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) return false
+        preferOfflineVoice(engine, locale)
+        return true
+    }
+
+    /**
+     * Switches to an installed offline voice for [locale] when the current one needs the network.
+     * If only network voices exist, the current one stays (nothing better is available).
+     */
+    private fun preferOfflineVoice(engine: TextToSpeech, locale: Locale) {
+        try {
+            val current = engine.voice
+            if (current != null && !current.isNetworkConnectionRequired) return
+            val offline = engine.voices.orEmpty().filter {
+                it.locale.language == locale.language &&
+                    !it.isNetworkConnectionRequired &&
+                    it.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) != true
+            }
+            val best = offline.firstOrNull { it.locale.country == locale.country } ?: offline.firstOrNull() ?: return
+            engine.setVoice(best)
+        } catch (e: Exception) {
+            // Some engines throw on voice queries; the language default still works.
+            Log.w(TAG, "Could not choose an offline voice", e)
+        }
     }
 
     private suspend fun engine(): TextToSpeech? = lock.withLock {
@@ -126,6 +169,8 @@ class TtsEngine @Inject constructor(
         }
         instance.setAudioAttributes(AudioOutput.attributes)
         instance.setOnUtteranceProgressListener(progressListener)
+        // A rebuilt engine starts on the phone's default voice: put the chosen language back.
+        language?.let { setLanguage(instance, it) }
         tts = instance
         instance
     }
@@ -140,6 +185,6 @@ class TtsEngine @Inject constructor(
     private companion object {
         const val TAG = "KuralTts"
         const val INIT_TIMEOUT_MS = 10_000L
-        const val SPEAK_TIMEOUT_MS = 20_000L
+        const val SPEAK_TIMEOUT_MS = 15_000L
     }
 }

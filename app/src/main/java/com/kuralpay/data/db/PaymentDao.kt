@@ -40,6 +40,10 @@ interface PaymentDao {
     @Query("SELECT * FROM payments WHERE timestamp >= :since ORDER BY timestamp DESC, id DESC LIMIT :limit")
     fun observeSince(since: Long, limit: Int): Flow<List<PaymentEntity>>
 
+    /** The most recently received payment, or null if there are none. */
+    @Query("SELECT * FROM payments ORDER BY timestamp DESC, id DESC LIMIT 1")
+    suspend fun latest(): PaymentEntity?
+
     @Query("DELETE FROM payments")
     suspend fun clear()
 

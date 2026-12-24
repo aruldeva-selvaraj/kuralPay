@@ -133,7 +133,7 @@ class BillingManager @Inject constructor(
 
     private suspend fun connect(): Boolean = connectLock.withLock {
         if (client.isReady) return true
-        suspendCancellableCoroutine { cont ->
+        suspendCancellableCoroutine<Boolean> { cont ->
             try {
                 client.startConnection(object : BillingClientStateListener {
                     override fun onBillingSetupFinished(result: BillingResult) {
@@ -163,7 +163,8 @@ class BillingManager @Inject constructor(
                 ),
             )
             .build()
-        val details = suspendCancellableCoroutine { cont ->
+        // Explicit type: without it Kotlin infers Nothing? from the callback and the rest fails.
+        val details = suspendCancellableCoroutine<ProductDetails?> { cont ->
             client.queryProductDetailsAsync(params) { result, queryResult ->
                 val list = if (result.responseCode == BillingResponseCode.OK) queryResult.productDetailsList else emptyList()
                 if (cont.isActive) cont.resume(list.firstOrNull())
@@ -193,7 +194,7 @@ class BillingManager @Inject constructor(
         )
     }
 
-    private suspend fun queryPurchases(type: String): List<Purchase>? = suspendCancellableCoroutine { cont ->
+    private suspend fun queryPurchases(type: String): List<Purchase>? = suspendCancellableCoroutine<List<Purchase>?> { cont ->
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { result, list ->
             if (cont.isActive) cont.resume(if (result.responseCode == BillingResponseCode.OK) list else null)
         }
@@ -201,7 +202,7 @@ class BillingManager @Inject constructor(
 
     private suspend fun acknowledge(purchase: Purchase) {
         val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
-        suspendCancellableCoroutine { cont ->
+        suspendCancellableCoroutine<Unit> { cont ->
             client.acknowledgePurchase(params) { result ->
                 if (result.responseCode != BillingResponseCode.OK) Log.w(TAG, "Acknowledge failed: ${result.responseCode}")
                 if (cont.isActive) cont.resume(Unit)

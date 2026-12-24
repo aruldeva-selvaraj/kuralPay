@@ -267,6 +267,9 @@
     </plurals>
     <string name="dashboard_trial_ended">Free trial ended: payments are not being announced</string>
     <string name="dashboard_trial_action">Subscribe</string>
+    <string name="dashboard_last_payment">Last payment</string>
+    <string name="dashboard_no_payments_yet">No payments received yet</string>
+    <string name="dashboard_last_payment_pro">Last payment is a Pro feature</string>
     <string name="settings_section_voice">Voice</string>
     <string name="settings_section_voice_desc">Language, speed, pitch and volume</string>
     <string name="settings_section_filters">Filters</string>
